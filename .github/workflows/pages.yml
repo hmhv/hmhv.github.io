@@ -5,11 +5,18 @@ on:
     branches:
       - basecode  # default branch
 
+permissions:
+  contents: read
+
 jobs:
   pages:
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - name: Use Node.js 24.x
         uses: actions/setup-node@v7
@@ -17,17 +24,30 @@ jobs:
           node-version: '24'
           cache: 'pnpm'
       - name: Install Dependencies
-        run: pnpm install
-      - name: setup git config
+        run: pnpm install --frozen-lockfile
+      - name: Build
         run: |
+          pnpm hb
+          touch public/.nojekyll
+          rm -rf "${RUNNER_TEMP}/site"
+          mv public "${RUNNER_TEMP}/site"
+      - name: Checkout publish branch
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          path: _deploy
+          fetch-depth: 1
+      - name: Deploy
+        working-directory: _deploy
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "${RUNNER_TEMP}/site/." .
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-      - name: Build
-        run: pnpm hb
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          publish_branch: master  # default: gh-pages
-
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "deploy: ${SOURCE_SHA}"
+            git push origin HEAD:master
+          fi
