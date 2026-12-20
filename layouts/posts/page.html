@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{ $date := .Date.Format "2006.01.02" }}
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · {{ $date }}</div>
+      <h1>{{ .Title }}</h1>
+      <div class="post-meta">
+        <span>{{ $date }}</span>
+          <span>·</span>
+          <span>{{ partial "readmin.html" . }} min read</span>
+        {{ range .GetTerms "tags" }}<a class="chip" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
+      </div>
+    </div>
+
+    <article class="prose">
+      {{ .Content }}
+    </article>
+
+    {{ $newer := .NextInSection }}{{ $older := .PrevInSection }}
+    {{ if or $newer $older }}
+    <div class="post-nav">
+      {{ with $newer }}
+        <a class="card" href="{{ .RelPermalink }}">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">{{ .Title }}</div>
+        </a>
+      {{ else }}<span></span>{{ end }}
+      {{ with $older }}
+        <a class="card pn-right" href="{{ .RelPermalink }}">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">{{ .Title }}</div>
+        </a>
+      {{ else }}<span></span>{{ end }}
+    </div>
+    {{ end }}
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+{{ end }}

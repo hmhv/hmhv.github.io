@@ -1,0 +1,5 @@
+{{- $lang := lower (.Type | default "plaintext") -}}
+{{- $code := strings.TrimRight "\n" .Inner -}}
+{{- $n := len (split $code "\n") -}}
+{{- $hl := transform.HighlightCodeBlock . (dict "noClasses" false) -}}
+<figure class="highlight {{ $lang }}">{{ with .Attributes.title }}<figcaption><span>{{ . }}</span></figcaption>{{ end }}<table><tr><td class="gutter"><pre>{{ range seq $n }}<span class="line">{{ . }}</span><br>{{ end }}</pre></td><td class="code"><pre>{{ $hl.Inner }}</pre></td></tr></table></figure>

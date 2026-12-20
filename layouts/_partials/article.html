@@ -1,0 +1,10 @@
+<a class="card" href="{{ .RelPermalink }}">
+  <div class="card-meta">
+    <span>{{ .Date.Format "2006.01.02" }}</span>
+    <span>·</span>
+    <span>{{ partial "readmin.html" . }} min</span>
+    {{ range .GetTerms "tags" }}<span class="chip">#{{ .Title }}</span>{{ end }}
+  </div>
+  <h3 class="card-title">{{ .Title }}</h3>
+  {{ with partial "excerpt.html" . }}<p class="card-excerpt">{{ . }}</p>{{ end }}
+</a>

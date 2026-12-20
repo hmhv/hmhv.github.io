@@ -1,0 +1,5 @@
+<div class="tagcloud">
+  {{ range site.Taxonomies.tags.ByCount }}
+    <a class="chip" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<span class="chip-count">{{ .Count }}</span></a>
+  {{ end }}
+</div>

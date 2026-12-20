@@ -1,0 +1,3 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $ext := and (in (slice "http" "https") $u.Scheme) (ne $u.Host "hmhv.info") -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>

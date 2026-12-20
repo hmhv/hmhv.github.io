@@ -1,0 +1,38 @@
+{{ define "main" }}
+<main class="site">
+  <div class="reader">
+    <div class="app-hd">
+      <img class="app-icon" src="{{ .Params.icon }}" alt="{{ .Title }}" width="112" height="112">
+      <div class="app-hd-text">
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="app-sub">{{ . }}</p>{{ end }}
+        {{ with .Params.status }}<p class="app-status">{{ . }}</p>{{ end }}
+        {{ with .Params.appstore }}
+        <a class="app-store" href="{{ . }}" target="_blank" rel="noopener"><img src="/images/appstore.png" alt="App Store からダウンロード"></a>
+        {{ end }}
+      </div>
+    </div>
+    <div class="app-gallery">
+      {{ $page := . }}
+      {{ range slice (slice "iPhone" .Params.screenshots) (slice "iPhone Duo" .Params.duo_screenshots) }}
+      {{ $label := index . 0 }}
+      {{ with index . 1 }}
+      <h2 class="app-shots-hd">{{ $label }}</h2>
+      <div class="app-shots">
+        {{ range $i, $src := . }}
+        <img src="{{ $src }}" alt="{{ $page.Title }} の {{ $label }} スクリーンショット {{ add $i 1 }}" loading="lazy">
+        {{ end }}
+      </div>
+      {{ end }}
+      {{ end }}
+    </div>
+    <article class="prose">
+      {{ .Content }}
+      {{ with .Params.privacy }}
+      <h2>プライバシー</h2>
+      <p>{{ . }}</p>
+      {{ end }}
+    </article>
+  </div>
+</main>
+{{ end }}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<main class="site">
+  <div class="reader">
+    <div class="post-hd">
+      <div class="eyebrow">{{ .Params.eyebrow | default (upper .Title) }}</div>
+      <h1>{{ .Title }}</h1>
+    </div>
+    <article class="prose">
+      {{ .Content }}
+    </article>
+  </div>
+</main>
+{{ end }}

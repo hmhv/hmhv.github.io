@@ -1,0 +1,6 @@
+{{- if eq .Kind "404" -}}page
+{{- else if and .IsPage (eq .Section "posts") -}}post
+{{- else if .IsPage -}}{{ .Layout | default "page" }}
+{{- else if eq .Kind "section" -}}{{ if ne .Section "archives" }}page{{ end }}
+{{- else if eq .Kind "taxonomy" -}}{{ .Layout }}
+{{- end -}}

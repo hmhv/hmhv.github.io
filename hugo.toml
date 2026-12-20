@@ -1,0 +1,31 @@
+baseURL = 'https://hmhv.info/'
+title = 'hmhv'
+disablePathToLower = true
+disableKinds = ['rss', 'sitemap']
+capitalizeListTitles = false
+
+[pagination]
+  pagerSize = 10
+  path = 'page'
+  disableAliases = true
+
+[permalinks.page]
+  posts = '/:year/:month/:contentbasename/'
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[params]
+  description = "hmhv's blog & app galary"
+  author = 'hmhv'
+
+[markup.goldmark.renderer]
+  hardWraps = true
+  unsafe = true
+
+[markup.highlight]
+  noClasses = false
+
+[security]
+  allowContent = ['! ^text/org$']

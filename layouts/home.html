@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $pag := .Paginate $posts }}
+<main class="site">
+
+  <div class="section-head">
+    <h2>最近の<span class="marker">記録</span></h2>
+    <div class="side">recent · {{ len $posts }} posts</div>
+  </div>
+
+  <div class="col-list">
+    {{ range $pag.Pages }}
+      {{ partial "article.html" . }}
+    {{ end }}
+  </div>
+
+  {{ partial "paginator.html" $pag }}
+
+  {{ if eq $pag.PageNumber 1 }}
+    <div class="section-head">
+      <h2>tags</h2>
+      <div class="side">browse by topic</div>
+    </div>
+    {{ partial "tagcloud.html" . }}
+  {{ end }}
+
+</main>
+{{ end }}

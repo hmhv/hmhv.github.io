@@ -1,0 +1,2 @@
+{{- $n := math.Max 1 (math.Round (div (float (strings.RuneCount .RawContent)) 500)) | int -}}
+{{- return $n -}}

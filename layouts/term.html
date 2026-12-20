@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ $eyebrow := cond (eq .Data.Plural "tags") "TAG" "CATEGORY" }}
+{{ $title := cond (eq .Data.Plural "tags") (printf "#%s" .Title) .Title }}
+{{ partial "archive.html" (dict "pag" (.Paginate .Pages) "eyebrow" $eyebrow "title" $title "count" (len .Pages)) }}
+{{ end }}

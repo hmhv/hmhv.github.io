@@ -1,0 +1,26 @@
+{{ $pag := .pag }}
+<main class="site">
+
+  <div class="archive-hd">
+    <div class="eyebrow-xs">{{ .eyebrow }}</div>
+    <h1 class="archive-title">{{ .title }}</h1>
+    <p class="archive-sub">{{ .count }} posts · 2026 –</p>
+  </div>
+
+  {{ range $pag.Pages.GroupByDate "2006" }}
+    <div class="year-group">
+      <div class="year-label">{{ .Key }}</div>
+      {{ range .Pages }}
+      {{ $tn := "" }}{{ with .GetTerms "tags" }}{{ $tn = (index . 0).Title }}{{ end }}
+      <a class="arc-row" href="{{ .RelPermalink }}">
+        <div class="d">{{ .Date.Format "2006.01.02" }}</div>
+        <div class="t">{{ .Title }}</div>
+        {{ if $tn }}<span class="chip">#{{ $tn }}</span>{{ else }}<span></span>{{ end }}
+      </a>
+      {{ end }}
+    </div>
+  {{ end }}
+
+  {{ partial "paginator.html" $pag }}
+
+</main>

@@ -1,9 +1,8 @@
 .DS_Store
 Thumbs.db
-db.json
 *.log
 .env*
 .dev.vars*
-node_modules/
 public/
-.deploy*/
+resources/
+.hugo_build.lock

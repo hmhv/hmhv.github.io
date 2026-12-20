@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ partial "archive.html" (dict "pag" (.Paginate $posts) "eyebrow" "ARCHIVE" "title" (safeHTML `全ての<span class="marker">記録</span>`) "count" (len $posts)) }}
+{{ end }}

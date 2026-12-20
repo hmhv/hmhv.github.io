@@ -1,0 +1,7 @@
+{{ if gt .TotalPages 1 }}
+<nav class="paginator">
+  {{ if .HasPrev }}<a class="btn btn-outline" href="{{ .Prev.URL }}">← newer</a>{{ else }}<span></span>{{ end }}
+  <div class="pg-idx">{{ .PageNumber }} / {{ .TotalPages }}</div>
+  {{ if .HasNext }}<a class="btn btn-outline" href="{{ .Next.URL }}">older →</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{ end }}

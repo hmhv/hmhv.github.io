@@ -1,0 +1,11 @@
+{{ define "main" }}
+<main class="site">
+  <div class="archive-hd">
+    <div class="eyebrow-xs">TAG</div>
+    <h1 class="archive-title">{{ .Title | default "tags" }}</h1>
+    <p class="archive-sub">{{ len site.Taxonomies.tags }} tags</p>
+  </div>
+
+  {{ partial "tagcloud.html" . }}
+</main>
+{{ end }}
