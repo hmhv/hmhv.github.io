@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2018-01-10T23:57:19.000Z">
+
+<meta property="og:title" content="UITextViewタップ時にlinkかの確認">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+UITextViewタップ時にlinkかの確認 — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2018.01.10</div>
+      <h1>UITextViewタップ時にlinkかの確認</h1>
+      <div class="post-meta">
+        <span>2018.01.10</span>
+          <span>·</span>
+          <span>3 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/UITextView/">#UITextView</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <p>UITextViewでのタップがattributedTextでNSLinkAttributeNameを指定したリンク文のタップか確認</p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">touchesBegan:</span><span class="p">(</span><span class="n">NSSet</span><span class="o">&lt;</span><span class="n">UITouch</span> <span class="o">*&gt;</span> <span class="o">*</span><span class="p">)</span><span class="nv">touches</span> <span class="nf">withEvent:</span><span class="p">(</span><span class="n">UIEvent</span> <span class="o">*</span><span class="p">)</span><span class="nv">event</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">touches</span><span class="p">.</span><span class="n">count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">UITouch</span> <span class="o">*</span><span class="n">touch</span> <span class="o">=</span> <span class="n">touches</span><span class="p">.</span><span class="n">anyObject</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">CGPoint</span> <span class="n">point</span> <span class="o">=</span> <span class="p">[</span><span class="n">touch</span> <span class="nl">locationInView</span><span class="p">:</span><span class="nb">self</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kt">BOOL</span> <span class="n">linkTouched</span> <span class="o">=</span> <span class="p">[</span><span class="nb">self</span> <span class="nl">checkTouchedPoint</span><span class="p">:</span><span class="n">point</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">checkTouchedPoint:</span><span class="p">(</span><span class="n">CGPoint</span><span class="p">)</span><span class="nv">point</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSUInteger</span> <span class="n">touchedLocation</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSURL</span> <span class="o">*</span><span class="n">touchedUrl</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">UITextPosition</span> <span class="o">*</span><span class="n">postion</span> <span class="o">=</span> <span class="p">[</span><span class="nb">self</span> <span class="nl">closestPositionToPoint</span><span class="p">:</span><span class="n">point</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="n">UITextRange</span> <span class="o">*</span><span class="n">range</span> <span class="o">=</span> <span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">tokenizer</span> <span class="nl">rangeEnclosingPosition</span><span class="p">:</span><span class="n">postion</span> <span class="nl">withGranularity</span><span class="p">:</span><span class="n">UITextGranularityCharacter</span> <span class="nl">inDirection</span><span class="p">:</span><span class="n">UITextLayoutDirectionLeft</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSInteger</span> <span class="n">offset</span> <span class="o">=</span> <span class="p">[</span><span class="nb">self</span> <span class="nl">offsetFromPosition</span><span class="p">:</span><span class="nb">self</span><span class="p">.</span><span class="n">beginningOfDocument</span> <span class="nl">toPosition</span><span class="p">:</span><span class="n">range</span><span class="p">.</span><span class="n">start</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">id</span> <span class="n">value</span> <span class="o">=</span> <span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">attributedText</span> <span class="nl">attribute</span><span class="p">:</span><span class="n">NSLinkAttributeName</span> <span class="nl">atIndex</span><span class="p">:</span><span class="n">offset</span> <span class="nl">effectiveRange</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSURL</span> <span class="o">*</span><span class="n">url</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSURL</span> <span class="nl">URLWithString</span><span class="p">:</span><span class="n">value</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">__block</span> <span class="kt">BOOL</span> <span class="n">isLink</span> <span class="o">=</span> <span class="nb">NO</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">NSUInteger</span> <span class="n">glyphIndex</span> <span class="o">=</span> <span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">layoutManager</span> <span class="nl">glyphIndexForCharacterAtIndex</span><span class="p">:</span><span class="n">offset</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">layoutManager</span> <span class="nl">enumerateLineFragmentsForGlyphRange</span><span class="p">:</span><span class="n">NSMakeRange</span><span class="p">(</span><span class="n">glyphIndex</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="nl">usingBlock</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">CGRect</span> <span class="n">rect</span><span class="p">,</span> <span class="n">CGRect</span> <span class="n">usedRect</span><span class="p">,</span> <span class="n">NSTextContainer</span> <span class="o">*</span> <span class="n">_Nonnull</span> <span class="n">textContainer</span><span class="p">,</span> <span class="n">NSRange</span> <span class="n">glyphRange</span><span class="p">,</span> <span class="kt">BOOL</span> <span class="o">*</span> <span class="n">_Nonnull</span> <span class="n">stop</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">CGRectContainsPoint</span><span class="p">(</span><span class="n">usedRect</span><span class="p">,</span> <span class="n">point</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="n">isLink</span> <span class="o">=</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">                <span class="o">*</span><span class="n">stop</span> <span class="o">=</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}];</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">isLink</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">touchedUrl</span> <span class="o">=</span> <span class="n">url</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="n">touchedLocation</span> <span class="o">=</span> <span class="n">offset</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">NO</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2018/01/avplayer-seektotime/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">iosのAVPlayerでlive動画を最新に維持する方法</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2018/01/disable-uitextvew-drag/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">UITextViewのDragを無効にする</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

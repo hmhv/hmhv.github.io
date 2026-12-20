@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2015-05-16T10:35:41.000Z">
+
+<meta property="og:title" content="iOSデバッグ時に有用なメソッド">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+iOSデバッグ時に有用なメソッド — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2015.05.16</div>
+      <h1>iOSデバッグ時に有用なメソッド</h1>
+      <div class="post-meta">
+        <span>2015.05.16</span>
+          <span>·</span>
+          <span>46 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/debug/">#debug</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <table>
+	<thead>
+			<tr>
+					<th>メソッド</th>
+					<th>説明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>-[NSObject _ivarDescription]</td>
+					<td>インスタンス変数をすべて表示</td>
+			</tr>
+			<tr>
+					<td>-[NSObject _shortMethodDescription]</td>
+					<td>オブジェクトのメソッドをすべて表示</td>
+			</tr>
+			<tr>
+					<td>-[NSObject _methodDescription]</td>
+					<td>オブジェクトのメソッドをすべて表示(スーパークラス含む)</td>
+			</tr>
+			<tr>
+					<td>-[UIView recursiveDescription]</td>
+					<td>Viewの構造表示</td>
+			</tr>
+			<tr>
+					<td>-[UIView _autolayoutTrace]</td>
+					<td>ViewのAutoLayout関連情報表示</td>
+			</tr>
+			<tr>
+					<td>-[UIViewController _printHierarchy]</td>
+					<td>ViewControllerの構造表示</td>
+			</tr>
+			<tr>
+					<td>-[UIView constraintsAffectingLayoutForAxis:UILayoutConstraintAxisHorizontal]</td>
+					<td>Viewのx(又はy)軸のconstraints表示</td>
+			</tr>
+			<tr>
+					<td>-[UIView hasAmbiguousLayout]</td>
+					<td>ViewのLayoutが複数に可能か</td>
+			</tr>
+			<tr>
+					<td>-[UIView exerciseAmbiguityInLayout]</td>
+					<td>Viewの別のLayout表示を行う</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="使用例"><a href="#%e4%bd%bf%e7%94%a8%e4%be%8b" class="headerlink" title="使用例"></a>使用例</h2>
+<ul>
+<li>-[NSObject _ivarDescription]</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="o">(</span>lldb<span class="o">)</span> po <span class="o">[</span>self _ivarDescription<span class="o">]</span>
+</span></span><span class="line"><span class="cl">&lt;DetailViewController: 0x7fc94b637db0&gt;:
+</span></span><span class="line"><span class="cl">in DetailViewController:
+</span></span><span class="line"><span class="cl">in UIViewController:
+</span></span><span class="line"><span class="cl">	_view <span class="o">(</span>UIView*<span class="o">)</span>: &lt;UIView: 0x7fc94b63c360&gt;
+</span></span><span class="line"><span class="cl">	_tabBarItem <span class="o">(</span>UITabBarItem*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_navigationItem <span class="o">(</span>UINavigationItem*<span class="o">)</span>: &lt;UINavigationItem: 0x7fc94b63ae20&gt;
+</span></span><span class="line"><span class="cl">	_toolbarItems <span class="o">(</span>NSArray*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_title <span class="o">(</span>NSString*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_nibName <span class="o">(</span>NSString*<span class="o">)</span>: @<span class="s2">&#34;jAO-Jw-mTY-view-IBP-J8-Ec0&#34;</span>&lt;__NSCFString: 0x7fc94b6380e0&gt;
+</span></span><span class="line"><span class="cl">	_nibBundle <span class="o">(</span>NSBundle*<span class="o">)</span>: &lt;NSBundle: 0x7fc94b61bc40&gt;
+</span></span><span class="line"><span class="cl">	_parentViewController <span class="o">(</span>UIViewController*<span class="o">)</span>: &lt;UINavigationController: 0x7fc94b71dbc0&gt;
+</span></span><span class="line"><span class="cl">	_childModalViewController <span class="o">(</span>UIViewController*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_parentModalViewController <span class="o">(</span>UIViewController*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_previousRootViewController <span class="o">(</span>UIViewController*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_modalTransitionView <span class="o">(</span>UIView*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_modalPreservedFirstResponder <span class="o">(</span>UIResponder*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_dimmingView <span class="o">(</span>id<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_dropShadowView <span class="o">(</span>id<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_currentAction <span class="o">(</span>id<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_storyboard <span class="o">(</span>UIStoryboard*<span class="o">)</span>: &lt;UIStoryboard: 0x7fc94b716f50&gt;
+</span></span><span class="line"><span class="cl">	_storyboardSegueTemplates <span class="o">(</span>NSArray*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_externalObjectsTableForViewLoading <span class="o">(</span>NSDictionary*<span class="o">)</span>: &lt;__NSCFDictionary: 0x7fc94b6380a0&gt;
+</span></span><span class="line"><span class="cl">	_topLevelObjectsToKeepAliveFromStoryboard <span class="o">(</span>NSArray*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_savedHeaderSuperview <span class="o">(</span>UIView*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_savedFooterSuperview <span class="o">(</span>UIView*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_editButtonItem <span class="o">(</span>UIBarButtonItem*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_searchDisplayController <span class="o">(</span>UISearchDisplayController*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_modalTransitionStyle <span class="o">(</span>long<span class="o">)</span>: &lt;<span class="m">00000000</span> 00000000&gt;
+</span></span><span class="line"><span class="cl">	_modalPresentationStyle <span class="o">(</span>long<span class="o">)</span>: &lt;<span class="m">00000000</span> 00000000&gt;
+</span></span><span class="line"><span class="cl">	_lastKnownInterfaceOrientation <span class="o">(</span>long<span class="o">)</span>: &lt;<span class="m">00000000</span> 00000000&gt;
+</span></span><span class="line"><span class="cl">	_popoverController <span class="o">(</span>UIPopoverController*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_containerViewInSheet <span class="o">(</span>UIView*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_contentSizeForViewInPopover <span class="o">(</span>CGSize<span class="o">)</span>: <span class="o">{</span>0, 0<span class="o">}</span>
+</span></span><span class="line"><span class="cl">	_formSheetSize <span class="o">(</span>CGSize<span class="o">)</span>: <span class="o">{</span>540, 620<span class="o">}</span>
+</span></span><span class="line"><span class="cl">	_recordedContentScrollView <span class="o">(</span>UIScrollView*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_afterAppearance <span class="o">(</span>unknown <span class="nb">type</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">	_explicitAppearanceTransitionLevel <span class="o">(</span>long<span class="o">)</span>: &lt;<span class="m">00000000</span> 00000000&gt;
+</span></span><span class="line"><span class="cl">	_keyCommands <span class="o">(</span>NSArray*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_overrideTraitCollections <span class="o">(</span>NSMapTable*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_viewControllerFlags <span class="o">(</span>unknown <span class="nb">type</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">	_retainCount <span class="o">(</span>long<span class="o">)</span>: &lt;<span class="m">00000000</span> 00000000&gt;
+</span></span><span class="line"><span class="cl">	_ignoreAppSupportedOrientations <span class="o">(</span>BOOL<span class="o">)</span>: &lt;00&gt;
+</span></span><span class="line"><span class="cl">	_viewHostsLayoutEngine <span class="o">(</span>BOOL<span class="o">)</span>: &lt;00&gt;
+</span></span><span class="line"><span class="cl">	_storyboardIdentifier <span class="o">(</span>NSString*<span class="o">)</span>: @<span class="s2">&#34;UIViewController-jAO-Jw-mTY&#34;</span>&lt;__NSCFString: 0x7fc94b71d800&gt;
+</span></span><span class="line"><span class="cl">	_transitioningDelegate <span class="o">(</span>&lt;UIViewControllerTransitioningDelegate&gt;*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_modalPresentationCapturesStatusBarAppearance <span class="o">(</span>BOOL<span class="o">)</span>: &lt;00&gt;
+</span></span><span class="line"><span class="cl">	_childViewControllers <span class="o">(</span>NSMutableArray*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_customNavigationInteractiveTransitionDuration <span class="o">(</span>double<span class="o">)</span>: <span class="m">0</span>
+</span></span><span class="line"><span class="cl">	_customNavigationInteractiveTransitionPercentComplete <span class="o">(</span>double<span class="o">)</span>: <span class="m">0</span>
+</span></span><span class="line"><span class="cl">	_customTransitioningView <span class="o">(</span>UITransitionView*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_lastNotifiedTraitCollection <span class="o">(</span>UITraitCollection*<span class="o">)</span>: &lt;UITraitCollection: 0x7fc94b48a440&gt;
+</span></span><span class="line"><span class="cl">	_presentationController <span class="o">(</span>UIPresentationController*<span class="o">)</span>: nil
+</span></span><span class="line"><span class="cl">	_navigationControllerContentOffsetAdjustment <span class="o">(</span>double<span class="o">)</span>: <span class="m">0</span>
+</span></span><span class="line"><span class="cl">	_contentMargin <span class="o">(</span>double<span class="o">)</span>: <span class="m">16</span>
+</span></span><span class="line"><span class="cl">	_topLayoutGuide <span class="o">(</span>_UILayoutGuide*<span class="o">)</span>: &lt;_UILayoutGuide: 0x7fc94b63d3e0&gt;
+</span></span><span class="line"><span class="cl">	_bottomLayoutGuide <span class="o">(</span>_UILayoutGuide*<span class="o">)</span>: &lt;_UILayoutGuide: 0x7fc94b63d6c0&gt;
+</span></span><span class="line"><span class="cl">	_topBarInsetGuideConstraint <span class="o">(</span>NSLayoutConstraint*<span class="o">)</span>: &lt;_UILayoutSupportConstraint: 0x7fc94b63cc20&gt;
+</span></span><span class="line"><span class="cl">	_bottomBarInsetGuideConstraint <span class="o">(</span>NSLayoutConstraint*<span class="o">)</span>: &lt;_UILayoutSupportConstraint: 0x7fc94b63a950&gt;
+</span></span><span class="line"><span class="cl">以下省略</span></span></pre></td></tr></table></figure>
+<ul>
+<li>-[NSObject _shortMethodDescription]</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="o">(</span>lldb<span class="o">)</span> po <span class="o">[</span>self _shortMethodDescription<span class="o">]</span>
+</span></span><span class="line"><span class="cl">&lt;DetailViewController: 0x7fc94b637db0&gt;:
+</span></span><span class="line"><span class="cl">in DetailViewController:
+</span></span><span class="line"><span class="cl">	Instance Methods:
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> PrintDebugLog:<span class="o">(</span>id<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10e2c9df0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> didReceiveMemoryWarning<span class="p">;</span> <span class="o">(</span>0x10e2c9db0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> viewDidLoad<span class="p">;</span> <span class="o">(</span>0x10e2c9d70<span class="o">)</span>
+</span></span><span class="line"><span class="cl"><span class="o">(</span>UIViewController ...<span class="o">)</span></span></span></pre></td></tr></table></figure>
+<ul>
+<li>-[NSObject _methodDescription]</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="o">(</span>lldb<span class="o">)</span> po <span class="o">[</span>self _methodDescription<span class="o">]</span>
+</span></span><span class="line"><span class="cl">&lt;DetailViewController: 0x7fc94b637db0&gt;:
+</span></span><span class="line"><span class="cl">in DetailViewController:
+</span></span><span class="line"><span class="cl">	Instance Methods:
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> PrintDebugLog:<span class="o">(</span>id<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10e2c9df0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> didReceiveMemoryWarning<span class="p">;</span> <span class="o">(</span>0x10e2c9db0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> viewDidLoad<span class="p">;</span> <span class="o">(</span>0x10e2c9d70<span class="o">)</span>
+</span></span><span class="line"><span class="cl">in UIViewController:
+</span></span><span class="line"><span class="cl">	Class Methods:
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> initialize<span class="p">;</span> <span class="o">(</span>0x10f0859c2<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _currentStatusBarStyleViewController<span class="p">;</span> <span class="o">(</span>0x10f0a2630<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _currentStatusBarHiddenViewController<span class="p">;</span> <span class="o">(</span>0x10f0a2671<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _performWithoutDeferringTransitions:<span class="o">(</span>^block<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f096163<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _traverseViewControllerHierarchyWithDelayedRelease:<span class="o">(</span>^block<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f0919d0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> viewControllerForView:<span class="o">(</span>id<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f091287<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _viewControllerForFullScreenPresentationFromView:<span class="o">(</span>id<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f09d2ad<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _allViewControllersInArray:<span class="o">(</span>id<span class="o">)</span>arg1 allowAutorotationToInterfaceOrientation:<span class="o">(</span>long<span class="o">)</span>arg2 predicate:<span class="o">(</span>^block<span class="o">)</span>arg3<span class="p">;</span> <span class="o">(</span>0x10f09f5ec<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>double<span class="o">)</span> _slimHorizontalContentMargin<span class="p">;</span> <span class="o">(</span>0x10f08563f<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _preventsAppearanceProxyCustomization<span class="p">;</span> <span class="o">(</span>0x10f0899e3<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>double<span class="o">)</span> durationForTransition:<span class="o">(</span>int<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f09d79c<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>double<span class="o">)</span> _standardHorizontalContentMargin<span class="p">;</span> <span class="o">(</span>0x10f0855cc<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _scheduleTransition:<span class="o">(</span>^block<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f0961f9<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _traitCollectionWithParentTraitCollection:<span class="o">(</span>id<span class="o">)</span>arg1 overrideTraitCollection:<span class="o">(</span>id<span class="o">)</span>arg2<span class="p">;</span> <span class="o">(</span>0x10f08a14b<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _directlySetsContentOverlayInsetsForChildren<span class="p">;</span> <span class="o">(</span>0x10f0849c0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> doesOverrideViewControllerMethod:<span class="o">(</span>SEL<span class="o">)</span>arg1 inBaseClass:<span class="o">(</span>Class<span class="o">)</span>arg2<span class="p">;</span> <span class="o">(</span>0x10f085c23<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>CGSize<span class="o">)</span> defaultFormSheetSize<span class="p">;</span> <span class="o">(</span>0x10f08612a<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> doesOverrideSupportedInterfaceOrientations<span class="p">;</span> <span class="o">(</span>0x10f085cec<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _isNestedViewControllerSupportDisabled<span class="p">;</span> <span class="o">(</span>0x10f085bbb<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _synthesizeSupportedInterfaceOrientationsFromShouldAutorotateToInterfaceOrientation<span class="p">;</span> <span class="o">(</span>0x10f086c62<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _frameIsNotResizedForDoubleHeightStatusBarChanges:<span class="o">(</span>id<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f087463<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> setViewController:<span class="o">(</span>id<span class="o">)</span>arg1 forView:<span class="o">(</span>id<span class="o">)</span>arg2<span class="p">;</span> <span class="o">(</span>0x10f0912d9<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> existingNibNameMatchingClassName:<span class="o">(</span>id<span class="o">)</span>arg1 bundle:<span class="o">(</span>id<span class="o">)</span>arg2<span class="p">;</span> <span class="o">(</span>0x10f08a80f<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _doesOverrideLegacyFullScreenLayout<span class="p">;</span> <span class="o">(</span>0x10f0929dd<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _isViewSizeFullScreen:<span class="o">(</span>id<span class="o">)</span>arg1 inWindow:<span class="o">(</span>id<span class="o">)</span>arg2 ignoreInWindowCheck:<span class="o">(</span>BOOL<span class="o">)</span>arg3<span class="p">;</span> <span class="o">(</span>0x10f0929e5<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> doesOverrideViewControllerMethod:<span class="o">(</span>SEL<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f085c5a<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _shouldUseRootViewControllerAutopromotion<span class="p">;</span> <span class="o">(</span>0x10f085a1c<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _traverseViewControllerHierarchyWithDelayedReleaseArray:<span class="o">(</span>const void**<span class="o">)</span>arg1 block:<span class="o">(</span>^block<span class="o">)</span>arg2<span class="p">;</span> <span class="o">(</span>0x10f09161c<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _traverseViewControllerHierarchy:<span class="o">(</span>^block<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f091acf<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _printHierarchy<span class="p">;</span> <span class="o">(</span>0x10f0920a7<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _shouldUseLegacyModalViewControllers<span class="p">;</span> <span class="o">(</span>0x10f085bef<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _isViewSizeFullScreen:<span class="o">(</span>id<span class="o">)</span>arg1 inWindow:<span class="o">(</span>id<span class="o">)</span>arg2<span class="p">;</span> <span class="o">(</span>0x10f093280<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>int<span class="o">)</span> _keyboardDirectionForTransition:<span class="o">(</span>int<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f08d1e3<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _shouldDeferTransitions<span class="p">;</span> <span class="o">(</span>0x10f096157<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _setShouldDeferTransitions:<span class="o">(</span>BOOL<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f09614b<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _shouldSendLegacyMethodsFromViewWillTransitionToSize<span class="p">;</span> <span class="o">(</span>0x10f09d998<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _shouldForwardViewWillTransitionToSize<span class="p">;</span> <span class="o">(</span>0x10f09e301<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> doesOverridePreferredInterfaceOrientationForPresentation<span class="p">;</span> <span class="o">(</span>0x10f085ca1<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _doesOverrideLegacyShouldAutorotateMethod<span class="p">;</span> <span class="o">(</span>0x10f09ebcf<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _forceLegacyModalViewControllers:<span class="o">(</span>BOOL<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f085ba3<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _disableNestedViewControllerSupport:<span class="o">(</span>BOOL<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f085baf<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> removeViewControllerForView:<span class="o">(</span>id<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f09129c<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _allDescriptions<span class="p">;</span> <span class="o">(</span>0x10f091d43<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _optsOutOfPopoverControllerHierarchyCheck<span class="p">;</span> <span class="o">(</span>0x10f0939e9<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> _setShouldUseLegacyPresentations:<span class="o">(</span>BOOL<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f096145<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> setCustomTransitionDuration:<span class="o">(</span>double<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f09d750<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>double<span class="o">)</span> customTransitionDuration<span class="p">;</span> <span class="o">(</span>0x10f09d75e<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>void<span class="o">)</span> attemptRotationToDeviceOrientation<span class="p">;</span> <span class="o">(</span>0x10f09ebe8<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _exportedInterface<span class="p">;</span> <span class="o">(</span>0x10f563e91<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> _remoteViewControllerInterface<span class="p">;</span> <span class="o">(</span>0x10f563e89<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>id<span class="o">)</span> XPCInterface<span class="p">;</span> <span class="o">(</span>0x10f564033<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _isSecureForRemoteViewService<span class="p">;</span> <span class="o">(</span>0x10f563e03<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		+ <span class="o">(</span>BOOL<span class="o">)</span> _initializedByViewServices<span class="p">;</span> <span class="o">(</span>0x10f5b860b<span class="o">)</span>
+</span></span><span class="line"><span class="cl">	Properties:
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UITabBarItem* tabBarItem<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> UITabBarController* tabBarController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> UISplitViewController* splitViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> UINavigationItem* navigationItem<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL hidesBottomBarWhenPushed<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> UINavigationController* navigationController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> NSArray* childViewControllers<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIView* _embeddedView<span class="p">;</span>  <span class="o">(</span>@dynamic _embeddedView<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> &lt;_UIViewControllerContentViewEmbedding&gt;* _embeddedDelegate<span class="p">;</span>  <span class="o">(</span>@dynamic _embeddedDelegate<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> CGSize preferedContentSizeInModalItem<span class="p">;</span>  <span class="o">(</span>@dynamic preferedContentSizeInModalItem<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span><span class="nb">readonly</span><span class="o">)</span> unsigned long hash<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span><span class="nb">readonly</span><span class="o">)</span> Class superclass<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, copy<span class="o">)</span> NSString* description<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, copy<span class="o">)</span> NSString* debugDescription<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> NSExtensionContext* extensionContext<span class="p">;</span>  <span class="o">(</span>@dynamic extensionContext<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span><span class="nb">readonly</span><span class="o">)</span> unsigned long hash<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span><span class="nb">readonly</span><span class="o">)</span> Class superclass<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, copy<span class="o">)</span> NSString* description<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, copy<span class="o">)</span> NSString* debugDescription<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UIView* view<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>copy, nonatomic<span class="o">)</span> NSString* nibName<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">nibName</span> <span class="o">=</span> _nibName<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> NSBundle* nibBundle<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">nibBundle</span> <span class="o">=</span> _nibBundle<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UIStoryboard* storyboard<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">storyboard</span> <span class="o">=</span> _storyboard<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>copy, nonatomic<span class="o">)</span> NSString* title<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">title</span> <span class="o">=</span> _title<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> UIViewController* parentViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIViewController* modalViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIViewController* presentedViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIViewController* presentingViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL definesPresentationContext<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL providesPresentationContextTransitionStyle<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> long modalTransitionStyle<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">modalTransitionStyle</span> <span class="o">=</span> _modalTransitionStyle<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> long modalPresentationStyle<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">modalPresentationStyle</span> <span class="o">=</span> _modalPresentationStyle<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL modalPresentationCapturesStatusBarAppearance<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">modalPresentationCapturesStatusBarAppearance</span> <span class="o">=</span> _modalPresentationCapturesStatusBarAppearance<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL wantsFullScreenLayout<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> unsigned long edgesForExtendedLayout<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">edgesForExtendedLayout</span> <span class="o">=</span> _edgesForExtendedLayout<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL extendedLayoutIncludesOpaqueBars<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL automaticallyAdjustsScrollViewInsets<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> CGSize preferredContentSize<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">preferredContentSize</span> <span class="o">=</span> _preferredContentSize<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> NSArray* storyboardSegueTemplates<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">storyboardSegueTemplates</span> <span class="o">=</span> _storyboardSegueTemplates<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setSourceViewControllerIfPresentedViaPopoverSegue:<span class="o">)</span> UIViewController* _sourceViewControllerIfPresentedViaPopoverSegue<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_sourceViewControllerIfPresentedViaPopoverSegue</span> <span class="o">=</span> _sourceViewControllerIfPresentedViaPopoverSegue<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setModalSourceViewController:<span class="o">)</span> UIViewController* _modalSourceViewController<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_modalSourceViewController</span> <span class="o">=</span> _modalSourceViewController<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UITransitionView* modalTransitionView<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIViewController* _parentViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIViewController* _parentModalViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> NSMutableArray* mutableChildViewControllers<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">mutableChildViewControllers</span> <span class="o">=</span> _childViewControllers<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> unsigned long childViewControllersCount<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setEmbeddedView:<span class="o">)</span> UIView* _embeddedView<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_embeddedView</span> <span class="o">=</span> __embeddedView<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setEmbeddingView:<span class="o">)</span> UIView* _embeddingView<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_embeddingView</span> <span class="o">=</span> __embeddingView<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setEmbeddedViewFrame:<span class="o">)</span> CGRect _embeddedViewFrame<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_embeddedViewFrame</span> <span class="o">=</span> __embeddedViewFrame<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setEmbeddedDelegate:<span class="o">)</span> &lt;_UIViewControllerContentViewEmbedding&gt;* _embeddedDelegate<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_embeddedDelegate</span> <span class="o">=</span> __embeddedDelegate<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setLastNotifiedTraitCollection:<span class="o">)</span> UITraitCollection* _lastNotifiedTraitCollection<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_lastNotifiedTraitCollection</span> <span class="o">=</span> _lastNotifiedTraitCollection<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> long _horizontalSizeClass<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> long _verticalSizeClass<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> ? __sizeClassPair<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIView* savedHeaderSuperview<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">savedHeaderSuperview</span> <span class="o">=</span> _savedHeaderSuperview<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UIViewController* childModalViewController<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> UIViewController* parentModalViewController<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">parentModalViewController</span> <span class="o">=</span> _parentModalViewController<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UISearchDisplayController* searchDisplayController<span class="p">;</span>  <span class="o">(</span>@dynamic searchDisplayController<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL searchBarHidNavBar<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UIDropShadowView* dropShadowView<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">dropShadowView</span> <span class="o">=</span> _dropShadowView<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL _isModalSheet<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL _isPresentedFormSheet<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL _isInSheetPresentation<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setPresentationController:<span class="o">)</span> UIPresentationController* _presentationController<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_presentationController</span> <span class="o">=</span> _presentationController<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">getter</span><span class="o">=</span>_presentationSizeClassPair, <span class="nv">setter</span><span class="o">=</span>_setPresentationSizeClassPair:<span class="o">)</span> ? presentationSizeClassPair<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">presentationSizeClassPair</span> <span class="o">=</span> _presentationSizeClassPair<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">getter</span><span class="o">=</span>_originalPresentationController, <span class="nv">setter</span><span class="o">=</span>_setOriginalPresentationController:<span class="o">)</span> UIPresentationController* originalPresentationController<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">originalPresentationController</span> <span class="o">=</span> _originalPresentationController<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">getter</span><span class="o">=</span>_temporaryPresentationController, <span class="nv">setter</span><span class="o">=</span>_setTemporaryPresentationController:<span class="o">)</span> UIPresentationController* temporaryPresentationController<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">temporaryPresentationController</span> <span class="o">=</span> _temporaryPresentationController<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL _useSheetRotation<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL _isDimmingBackground<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL isSettingAppearState<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>copy, nonatomic<span class="o">)</span> ^block afterAppearanceBlock<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">afterAppearanceBlock</span> <span class="o">=</span> _afterAppearance<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> CGSize contentSizeForViewInPopover<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">contentSizeForViewInPopover</span> <span class="o">=</span> _contentSizeForViewInPopover<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL modalInPopover<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">getter</span><span class="o">=</span>isInWillRotateCallback<span class="o">)</span> BOOL inWillRotateCallback<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">getter</span><span class="o">=</span>isInAnimatedVCTransition<span class="o">)</span> BOOL inAnimatedVCTransition<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL inExplicitAppearanceTransition<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL appearanceTransitionsAreDisabled<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL disableRootPromotion<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> BOOL needsDidMoveCleanup<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">getter</span><span class="o">=</span>isFinishingModalTransition<span class="o">)</span> BOOL finishingModalTransition<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> double customNavigationInteractiveTransitionDuration<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">customNavigationInteractiveTransitionDuration</span> <span class="o">=</span> _customNavigationInteractiveTransitionDuration<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic<span class="o">)</span> double customNavigationInteractiveTransitionPercentComplete<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">customNavigationInteractiveTransitionPercentComplete</span> <span class="o">=</span> _customNavigationInteractiveTransitionPercentComplete<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic<span class="o">)</span> UITransitionView* customTransitioningView<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">customTransitioningView</span> <span class="o">=</span> _customTransitioningView<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic, <span class="nv">getter</span><span class="o">=</span>_window<span class="o">)</span> UIWindow* window<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> BOOL _monitorsSystemLayoutFittingSize<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setPreviousFittingSizeInfo:<span class="o">)</span> NSDictionary* _previousFittingSizeInfo<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setNavigationControllerContentInsetAdjustment:<span class="o">)</span> UIEdgeInsets _navigationControllerContentInsetAdjustment<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_navigationControllerContentInsetAdjustment</span> <span class="o">=</span> _navigationControllerContentInsetAdjustment<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setNavigationControllerContentOffsetAdjustment:<span class="o">)</span> double _navigationControllerContentOffsetAdjustment<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_navigationControllerContentOffsetAdjustment</span> <span class="o">=</span> _navigationControllerContentOffsetAdjustment<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setContentOverlayInsets:<span class="o">)</span> UIEdgeInsets _contentOverlayInsets<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_contentOverlayInsets</span> <span class="o">=</span> _contentOverlayInsets<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>nonatomic, <span class="nv">setter</span><span class="o">=</span>_setContentMargin:<span class="o">)</span> double _contentMargin<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_contentMargin</span> <span class="o">=</span> _contentMargin<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setPresentedStatusBarViewController:<span class="o">)</span> UIViewController* _presentedStatusBarViewController<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_presentedStatusBarViewController</span> <span class="o">=</span> _presentedStatusBarViewController<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> _UILayoutGuide* topLayoutGuide<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">topLayoutGuide</span> <span class="o">=</span> _topLayoutGuide<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> _UILayoutGuide* bottomLayoutGuide<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">bottomLayoutGuide</span> <span class="o">=</span> _bottomLayoutGuide<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> _UILayoutGuide* _leftLayoutGuide<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_leftLayoutGuide</span> <span class="o">=</span> _leftLayoutGuide<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> _UILayoutGuide* _rightLayoutGuide<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_rightLayoutGuide</span> <span class="o">=</span> _rightLayoutGuide<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> NSLayoutConstraint* _topBarInsetGuideConstraint<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_topBarInsetGuideConstraint</span> <span class="o">=</span> _topBarInsetGuideConstraint<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> NSLayoutConstraint* _bottomBarInsetGuideConstraint<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_bottomBarInsetGuideConstraint</span> <span class="o">=</span> _bottomBarInsetGuideConstraint<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> NSLayoutConstraint* _leftMarginGuideConstraint<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_leftMarginGuideConstraint</span> <span class="o">=</span> _leftMarginGuideConstraint<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, retain, nonatomic<span class="o">)</span> NSLayoutConstraint* _rightMarginGuideConstraint<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_rightMarginGuideConstraint</span> <span class="o">=</span> _rightMarginGuideConstraint<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setExtensionContext:<span class="o">)</span> NSExtensionContext* extensionContext<span class="p">;</span>  <span class="o">(</span>@dynamic extensionContext<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>retain, nonatomic, <span class="nv">setter</span><span class="o">=</span>_setChildControllerToIgnoreWhileLookingForTransitionCoordinator:<span class="o">)</span> UIViewController* _childControllerToIgnoreWhileLookingForTransitionCoordinator<span class="p">;</span>  <span class="o">(</span>@synthesize <span class="nv">_childControllerToIgnoreWhileLookingForTransitionCoordinator</span> <span class="o">=</span> __childControllerToIgnoreWhileLookingForTransitionCoordinator<span class="p">;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span><span class="nb">readonly</span><span class="o">)</span> unsigned long hash<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span><span class="nb">readonly</span><span class="o">)</span> Class superclass<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, copy<span class="o">)</span> NSString* description<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, copy<span class="o">)</span> NSString* debugDescription<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UITraitCollection* traitCollection<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> &lt;UIFocusContainer&gt;* preferredFocusedItem<span class="p">;</span>
+</span></span><span class="line"><span class="cl">		@property <span class="o">(</span>readonly, nonatomic<span class="o">)</span> UIView* focusedView<span class="p">;</span>
+</span></span><span class="line"><span class="cl">	Instance Methods:
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>^block<span class="o">)</span> _completionBlock<span class="p">;</span> <span class="o">(</span>0x10f09382b<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>id<span class="o">)</span> retain<span class="p">;</span> <span class="o">(</span>0x10f085d37<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>oneway void<span class="o">)</span> release<span class="p">;</span> <span class="o">(</span>0x10f085d5a<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>unsigned long<span class="o">)</span> retainCount<span class="p">;</span> <span class="o">(</span>0x10f085dd7<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> dealloc<span class="p">;</span> <span class="o">(</span>0x10f088c75<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>BOOL<span class="o">)</span> _tryRetain<span class="p">;</span> <span class="o">(</span>0x10f085def<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>BOOL<span class="o">)</span> _isDeallocating<span class="p">;</span> <span class="o">(</span>0x10f085e2a<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>id<span class="o">)</span> invalidate<span class="p">;</span> <span class="o">(</span>0x10f563f3f<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>id<span class="o">)</span> _screen<span class="p">;</span> <span class="o">(</span>0x10f0a27c1<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> _setInCustomTransition:<span class="o">(</span>BOOL<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f086d57<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>BOOL<span class="o">)</span> isViewLoaded<span class="p">;</span> <span class="o">(</span>0x10f08ba00<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>id<span class="o">)</span> searchDisplayController<span class="p">;</span> <span class="o">(</span>0x10f0a2800<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>id<span class="o">)</span> navigationItem<span class="p">;</span> <span class="o">(</span>0x10f0a38f2<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>void<span class="o">)</span> applicationWillSuspend<span class="p">;</span> <span class="o">(</span>0x10f09273c<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>BOOL<span class="o">)</span> _tryBecomeRootViewControllerInWindow:<span class="o">(</span>id<span class="o">)</span>arg1<span class="p">;</span> <span class="o">(</span>0x10f08fc15<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>id<span class="o">)</span> _preferredStatusBarStyleAnimationParameters<span class="p">;</span> <span class="o">(</span>0x10f0a2598<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>id<span class="o">)</span> _preferredStatusBarHideAnimationParameters<span class="p">;</span> <span class="o">(</span>0x10f0a25a0<span class="o">)</span>
+</span></span><span class="line"><span class="cl">		- <span class="o">(</span>long<span class="o">)</span> preferredStatusBarStyle<span class="p">;</span> <span class="o">(</span>0x10f0a252f<span class="o">)</span>
+</span></span><span class="line"><span class="cl">以下省略</span></span></pre></td></tr></table></figure>
+<ul>
+<li>-[UIView recursiveDescription]</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="o">(</span>lldb<span class="o">)</span> po <span class="o">[</span>self.view recursiveDescription<span class="o">]</span>
+</span></span><span class="line"><span class="cl">&lt;UIView: 0x7fc94b63c360<span class="p">;</span> <span class="nv">frame</span> <span class="o">=</span> <span class="o">(</span><span class="m">0</span> 0<span class="p">;</span> <span class="m">375</span> 667<span class="o">)</span><span class="p">;</span> <span class="nv">autoresize</span> <span class="o">=</span> W+H<span class="p">;</span> <span class="nv">layer</span> <span class="o">=</span> &lt;CALayer: 0x7fc94b63c340&gt;&gt;
+</span></span><span class="line"><span class="cl">   <span class="p">|</span> &lt;UIView: 0x7fc94b63c470<span class="p">;</span> <span class="nv">frame</span> <span class="o">=</span> <span class="o">(</span><span class="m">0</span> 0<span class="p">;</span> <span class="m">375</span> 667<span class="o">)</span><span class="p">;</span> <span class="nv">autoresize</span> <span class="o">=</span> RM+BM<span class="p">;</span> <span class="nv">layer</span> <span class="o">=</span> &lt;CALayer: 0x7fc94b63c580&gt;&gt;
+</span></span><span class="line"><span class="cl">   <span class="p">|</span>    <span class="p">|</span> &lt;UILabel: 0x7fc94b63c5a0<span class="p">;</span> <span class="nv">frame</span> <span class="o">=</span> <span class="o">(</span>166.5 110<span class="p">;</span> <span class="m">42</span> 20.5<span class="o">)</span><span class="p">;</span> <span class="nv">text</span> <span class="o">=</span> <span class="s1">&#39;Label&#39;</span><span class="p">;</span> <span class="nv">opaque</span> <span class="o">=</span> NO<span class="p">;</span> <span class="nv">autoresize</span> <span class="o">=</span> RM+BM<span class="p">;</span> <span class="nv">userInteractionEnabled</span> <span class="o">=</span> NO<span class="p">;</span> <span class="nv">layer</span> <span class="o">=</span> &lt;_UILabelLayer: 0x7fc94b63c9d0&gt;&gt;
+</span></span><span class="line"><span class="cl">   <span class="p">|</span>    <span class="p">|</span> &lt;UIButton: 0x7fc94b63b7c0<span class="p">;</span> <span class="nv">frame</span> <span class="o">=</span> <span class="o">(</span>164.5 318.5<span class="p">;</span> <span class="m">46</span> 30<span class="o">)</span><span class="p">;</span> <span class="nv">opaque</span> <span class="o">=</span> NO<span class="p">;</span> <span class="nv">autoresize</span> <span class="o">=</span> RM+BM<span class="p">;</span> <span class="nv">layer</span> <span class="o">=</span> &lt;CALayer: 0x7fc94b63a930&gt;&gt;
+</span></span><span class="line"><span class="cl">   <span class="p">|</span>    <span class="p">|</span>    <span class="p">|</span> &lt;UIButtonLabel: 0x7fc94b647df0<span class="p">;</span> <span class="nv">frame</span> <span class="o">=</span> <span class="o">(</span><span class="m">0</span> 6<span class="p">;</span> <span class="m">46</span> 18<span class="o">)</span><span class="p">;</span> <span class="nv">text</span> <span class="o">=</span> <span class="s1">&#39;Button&#39;</span><span class="p">;</span> <span class="nv">alpha</span> <span class="o">=</span> 0.2<span class="p">;</span> <span class="nv">opaque</span> <span class="o">=</span> NO<span class="p">;</span> <span class="nv">userInteractionEnabled</span> <span class="o">=</span> NO<span class="p">;</span> <span class="nv">layer</span> <span class="o">=</span> &lt;_UILabelLayer: 0x7fc94b646690&gt;&gt;
+</span></span><span class="line"><span class="cl">   <span class="p">|</span> &lt;_UILayoutGuide: 0x7fc94b63d3e0<span class="p">;</span> <span class="nv">frame</span> <span class="o">=</span> <span class="o">(</span><span class="m">0</span> 0<span class="p">;</span> <span class="m">0</span> 64<span class="o">)</span><span class="p">;</span> <span class="nv">hidden</span> <span class="o">=</span> YES<span class="p">;</span> <span class="nv">layer</span> <span class="o">=</span> &lt;CALayer: 0x7fc94b63ae00&gt;&gt;
+</span></span><span class="line"><span class="cl">   <span class="p">|</span> &lt;_UILayoutGuide: 0x7fc94b63d6c0<span class="p">;</span> <span class="nv">frame</span> <span class="o">=</span> <span class="o">(</span><span class="m">0</span> 667<span class="p">;</span> <span class="m">0</span> 0<span class="o">)</span><span class="p">;</span> <span class="nv">hidden</span> <span class="o">=</span> YES<span class="p">;</span> <span class="nv">layer</span> <span class="o">=</span> &lt;CALayer: 0x7fc94b63ac30&gt;&gt;</span></span></pre></td></tr></table></figure>
+<ul>
+<li>-[UIView _autolayoutTrace]</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="o">(</span>lldb<span class="o">)</span> po <span class="o">[</span>self.view _autolayoutTrace<span class="o">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">UIWindow:0x7fc94b735440
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   UILayoutContainerView:0x7fc94b469c40
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   UINavigationTransitionView:0x7fc94b477530
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   UIViewControllerWrapperView:0x7fc94b48e3c0
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   •UIView:0x7fc94b63c360
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   *UIView:0x7fc94b63c470
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   *UILabel:0x7fc94b63c5a0<span class="s1">&#39;Label&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   *UIButton:0x7fc94b63b7c0<span class="s1">&#39;Button&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   UIButtonLabel:0x7fc94b647df0<span class="s1">&#39;Button&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   *_UILayoutGuide:0x7fc94b63d3e0
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   *_UILayoutGuide:0x7fc94b63d6c0
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   UINavigationBar:0x7fc94b72bbe0
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   _UINavigationBarBackground:0x7fc94b7357e0
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   _UIBackdropView:0x7fc94b4817d0
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   _UIBackdropEffectView:0x7fc94b486150
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   UIView:0x7fc94b487700
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   UIImageView:0x7fc94b735ee0
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   UINavigationItemButtonView:0x7fc94b629c30<span class="s1">&#39;Back&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   UILabel:0x7fc94b63bbe0<span class="s1">&#39;Back&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="p">|</span>   <span class="p">|</span>   <span class="p">|</span>   _UINavigationBarBackIndicatorView:0x7fc94b4768c0</span></span></pre></td></tr></table></figure>
+<ul>
+<li>-[UIViewController _printHierarchy]</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="o">(</span>lldb<span class="o">)</span> po <span class="o">[</span>self.navigationController _printHierarchy<span class="o">]</span>
+</span></span><span class="line"><span class="cl">&lt;UINavigationController 0x7fc94b71dbc0&gt;, state: appeared, view: &lt;UILayoutContainerView 0x7fc94b469c40&gt;
+</span></span><span class="line"><span class="cl">   <span class="p">|</span> &lt;ViewController 0x7fc94b71e090&gt;, state: disappeared, view: &lt;UIView 0x7fc94b48cf00&gt; not in the window
+</span></span><span class="line"><span class="cl">   <span class="p">|</span> &lt;DetailViewController 0x7fc94b637db0&gt;, state: appeared, view: &lt;UIView 0x7fc94b63c360&gt;</span></span></pre></td></tr></table></figure>
+<p>参考<br>
+<a href="http://lithium3141.com/resources/2014/12/debugging-cheat-sheet.pdf" target="_blank" rel="noopener">http://lithium3141.com/resources/2014/12/debugging-cheat-sheet.pdf</a>
+<br>
+<a href="http://bou.io/ExtendedTypeInfoInObjC.html" target="_blank" rel="noopener">http://bou.io/ExtendedTypeInfoInObjC.html</a>
+</p>
+<p>この内容はqiitaにも投稿しました。<br>
+<a href="http://qiita.com/hongmhoon/items/6c60d8e165d4204f1a74" target="_blank" rel="noopener">http://qiita.com/hongmhoon/items/6c60d8e165d4204f1a74</a>
+</p>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2015/05/ios-wikis/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">iOS関連wikiまとめ</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2015/03/apppreview-for-appstore/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">App Preview For AppStore</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

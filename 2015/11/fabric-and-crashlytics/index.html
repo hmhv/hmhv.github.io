@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2015-11-10T21:38:53.000Z">
+
+<meta property="og:title" content="Fabric、Crashlyticsでエラー">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+Fabric、Crashlyticsでエラー — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2015.11.10</div>
+      <h1>Fabric、Crashlyticsでエラー</h1>
+      <div class="post-meta">
+        <span>2015.11.10</span>
+          <span>·</span>
+          <span>3 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/Fabric/">#Fabric</a><a class="chip" href="/tags/Crashlytics/">#Crashlytics</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h4 id="Fabricのフレームワーク自動更新とgitブランチ移動のタイミングがよくなかった場合など"><a href="#Fabric%e3%81%ae%e3%83%95%e3%83%ac%e3%83%bc%e3%83%a0%e3%83%af%e3%83%bc%e3%82%af%e8%87%aa%e5%8b%95%e6%9b%b4%e6%96%b0%e3%81%a8git%e3%83%96%e3%83%a9%e3%83%b3%e3%83%81%e7%a7%bb%e5%8b%95%e3%81%ae%e3%82%bf%e3%82%a4%e3%83%9f%e3%83%b3%e3%82%b0%e3%81%8c%e3%82%88%e3%81%8f%e3%81%aa%e3%81%8b%e3%81%a3%e3%81%9f%e5%a0%b4%e5%90%88%e3%81%aa%e3%81%a9" class="headerlink" title="Fabricのフレームワーク自動更新とgitブランチ移動のタイミングがよくなかった場合など"></a>Fabricのフレームワーク自動更新とgitブランチ移動のタイミングがよくなかった場合など</h4>
+<h4 id="Fabric、Crashlytics-frameworkがちゃんとあるのにエラーになる時の解決策"><a href="#Fabric%e3%80%81Crashlytics-framework%e3%81%8c%e3%81%a1%e3%82%83%e3%82%93%e3%81%a8%e3%81%82%e3%82%8b%e3%81%ae%e3%81%ab%e3%82%a8%e3%83%a9%e3%83%bc%e3%81%ab%e3%81%aa%e3%82%8b%e6%99%82%e3%81%ae%e8%a7%a3%e6%b1%ba%e7%ad%96" class="headerlink" title="Fabric、Crashlytics.frameworkがちゃんとあるのにエラーになる時の解決策"></a>Fabric、Crashlytics.frameworkがちゃんとあるのにエラーになる時の解決策</h4>
+<p><code>ld: framework not found Crashlytics</code></p>
+<ol>
+<li>
+<p>プロジェクトからFabric、Crashlytics.frameworkを削除</p>
+</li>
+<li>
+<p>以下のコマンドでFabric、Crashlytics.frameworkをデスクトップへコピー</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">ditto -xk ~/Library/Caches/com.crashlytics.mac/5b91b14e832a7b1c29441ec5ba109810/sdks/ios/com.twitter.crashlytics.ios-default.zip ~/Desktop/﻿
+</span></span><span class="line"><span class="cl">ditto -xk ~/Library/Caches/com.crashlytics.mac/5b91b14e832a7b1c29441ec5ba109810/sdks/ios/io.fabric.sdk.ios-default.zip ~/Desktop/</span></span></pre></td></tr></table></figure>
+</li>
+<li>
+<p>コピーしたFabric、Crashlytics.frameworkをプロジェクトへ追加</p>
+</li>
+</ol>
+<h4 id="SourceTree使用でtypechangeが更新できない場合"><a href="#SourceTree%e4%bd%bf%e7%94%a8%e3%81%a7typechange%e3%81%8c%e6%9b%b4%e6%96%b0%e3%81%a7%e3%81%8d%e3%81%aa%e3%81%84%e5%a0%b4%e5%90%88" class="headerlink" title="SourceTree使用でtypechangeが更新できない場合"></a>SourceTree使用でtypechangeが更新できない場合</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ git status
+</span></span><span class="line"><span class="cl">Changes not staged <span class="k">for</span> commit:
+</span></span><span class="line"><span class="cl">  <span class="o">(</span>use <span class="s2">&#34;git add &lt;file&gt;...&#34;</span> to update what will be committed<span class="o">)</span>
+</span></span><span class="line"><span class="cl">  <span class="o">(</span>use <span class="s2">&#34;git checkout -- &lt;file&gt;...&#34;</span> to discard changes in working directory<span class="o">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	typechange: app/platforms/ios/Crashlytics.framework/Crashlytics
+</span></span><span class="line"><span class="cl">	typechange: app/platforms/ios/Fabric.framework/Fabric
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">no changes added to commit <span class="o">(</span>use <span class="s2">&#34;git add&#34;</span> and/or <span class="s2">&#34;git commit -a&#34;</span><span class="o">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">$ git add .
+</span></span><span class="line"><span class="cl">$ git status
+</span></span><span class="line"><span class="cl">On branch feature/Update_Crashlytics_Framework
+</span></span><span class="line"><span class="cl">Your branch is up-to-date with <span class="s1">&#39;origin/feature/Update_Crashlytics_Framework&#39;</span>.
+</span></span><span class="line"><span class="cl">Changes to be committed:
+</span></span><span class="line"><span class="cl">  <span class="o">(</span>use <span class="s2">&#34;git reset HEAD &lt;file&gt;...&#34;</span> to unstage<span class="o">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	typechange: app/platforms/ios/Crashlytics.framework/Crashlytics
+</span></span><span class="line"><span class="cl">	typechange: app/platforms/ios/Fabric.framework/Fabric
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">$ git commit -m <span class="s1">&#39;Commit typechanges&#39;</span></span></span></pre></td></tr></table></figure>
+<p>参考：<br>
+<a href="https://twittercommunity.com/t/error-upgrading-from-crashlytics-on-ios/36196/2" target="_blank" rel="noopener">https://twittercommunity.com/t/error-upgrading-from-crashlytics-on-ios/36196/2</a>
+<br>
+<a href="https://twittercommunity.com/t/getting-linker-error-framework-not-found-crashlytics/38185/20" target="_blank" rel="noopener">https://twittercommunity.com/t/getting-linker-error-framework-not-found-crashlytics/38185/20</a>
+</p>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2015/11/crashlytics-with-more-info/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">Crashlyticsへの追加情報</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2015/10/3d-touch-on-ios9/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">iOS9からの3D Touch実装の簡単メモ</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

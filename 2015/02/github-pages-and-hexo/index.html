@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2015-02-01T00:00:00.000Z">
+
+<meta property="og:title" content="Github Pages &amp; Hexo 로 블로그 시작">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+Github Pages &amp; Hexo 로 블로그 시작 — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2015.02.01</div>
+      <h1>Github Pages &amp; Hexo 로 블로그 시작</h1>
+      <div class="post-meta">
+        <span>2015.02.01</span>
+          <span>·</span>
+          <span>3 min read</span>
+        <a class="chip" href="/tags/Github-Pages/">#Github Pages</a><a class="chip" href="/tags/Hexo/">#Hexo</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h3 id="Github-Pages-란"><a href="#Github-Pages-%eb%9e%80" class="headerlink" title="Github Pages 란?"></a>Github Pages 란?</h3>
+<p><a href="https://pages.github.com/" target="_blank" rel="noopener">Github Pages</a>
+는 <a href="http://git-scm.com/book/ko/v1" target="_blank" rel="noopener">git</a>
+호스팅 서비스로 유명한 <a href="https://github.com/" target="_blank" rel="noopener">Github</a>
+에서 제공하는 무료 웹사이트 서비스다.<br>
+용량, 트레픽, 광고등의 제약도 없다. 커스텀 URL도 무료로 제공된다. 다만 서버쪽 처리나 데이터베이스등은 제공되지 않는다.</p>
+<p>예를들어 유저의 웹사이트를 만들 경우 Github에 자신의 유저명을 포함한 <code>유저명.github.io</code> 라는 리포지토리를 만들고<br>
+그 리포지토리에 html, js, css, 이미지파일등을 올려놓으면 그 내용이 <code>http://유저명.github.io</code> 에 표시된다.</p>
+<p>또한 표준으로 루비로 만들어진 <a href="http://jekyllrb.com/" target="_blank" rel="noopener">jekyll</a>
+를 이용하여 웹사이트나 블로그등을 보다 쉽게 관리할수 있는 기능도 제공한다.</p>
+<h3 id="Hexo-란"><a href="#Hexo-%eb%9e%80" class="headerlink" title="Hexo 란?"></a>Hexo 란?</h3>
+<p><a href="http://hexo.io/" target="_blank" rel="noopener">Hexo</a>
+는 <a href="http://nodejs.org/" target="_blank" rel="noopener">node.js</a>
+를 기반으로 만들어진 블로그 프레임워크다.<br>
+<a href="http://getbootstrap.com/" target="_blank" rel="noopener">Bootstrap</a>
+을 이용한 테마등 나름 다양한 <a href="https://github.com/hexojs/hexo/wiki/themes" target="_blank" rel="noopener">테마</a>
+가 제공된다.</p>
+<h3 id="Github-Pages-Hexo-로-하는-이유"><a href="#Github-Pages-Hexo-%eb%a1%9c-%ed%95%98%eb%8a%94-%ec%9d%b4%ec%9c%a0" class="headerlink" title="Github Pages &amp; Hexo 로 하는 이유"></a>Github Pages &amp; Hexo 로 하는 이유</h3>
+<p>가장 큰 이유는 <a href="http://ko.wikipedia.org/wiki/%EB%A7%88%ED%81%AC%EB%8B%A4%EC%9A%B4" target="_blank" rel="noopener">마크다운</a>
+을 사용하여 블로그를 작성하고 싶어서이다.<br>
+기존 티스토리의 경우 마크다운으로 작성하려 하면 결국 HTML로 수동 변환을 한후 작성해야하는데 <a href="https://pages.github.com/" target="_blank" rel="noopener">Github Pages</a>
+용 블로그 툴들은 대부분 마크다운을 지원하고 그 외에도 제한이 적은 느낌이다.<br>
+또한 루비기반의 <a href="http://jekyllrb.com/" target="_blank" rel="noopener">jekyll</a>
+나 <a href="http://octopress.org/" target="_blank" rel="noopener">Octopress</a>
+등 보다 유명하고 널리 사용되는 툴이 아닌 <a href="http://hexo.io/" target="_blank" rel="noopener">Hexo</a>
+를 선택한 이유는 <a href="http://nodejs.org/" target="_blank" rel="noopener">node.js</a>
+기반의 툴로 하고 싶다는 단순한 이유에서다.</p>
+<p>참고로 <a href="https://staticsitegenerators.net/" target="_blank" rel="noopener">Static Site Generators</a>
+에서 각 언어별 정적 사이트 작성툴의 인기를 확인할 수 있다.</p>
+<p>Github Pages &amp; Hexo 조합으로 블로그를 운영할 경우 <a href="http://git-scm.com/book/ko/v1" target="_blank" rel="noopener">git</a>
+, <a href="https://github.com/" target="_blank" rel="noopener">Github</a>
+, <a href="http://nodejs.org/" target="_blank" rel="noopener">node.js</a>
+, <a href="http://hexo.io/" target="_blank" rel="noopener">Hexo</a>
+등 개발관련 기반 지식이 필요하지만 기존 블로그 서비스들 보다 훨씬 자유로운 블로깅이 가능할듯 하다.</p>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2015/02/github-pages-with-hexo/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">Github Pages &amp; Hexoでブログ開始</div>
+        </a>
+      
+      <span></span>
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-06-05T11:44:48.000Z">
+
+<meta property="og:title" content="SwiftUIでビューが表示されたタイミングでasync functionを実行する">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+SwiftUIでビューが表示されたタイミングでasync functionを実行する — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2022.06.05</div>
+      <h1>SwiftUIでビューが表示されたタイミングでasync functionを実行する</h1>
+      <div class="post-meta">
+        <span>2022.06.05</span>
+          <span>·</span>
+          <span>3 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/Swift/">#Swift</a><a class="chip" href="/tags/SwiftUI/">#SwiftUI</a><a class="chip" href="/tags/Concurrency/">#Concurrency</a><a class="chip" href="/tags/Task/">#Task</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <p>SwiftUIのViewのメソッドの<a href="https://developer.apple.com/documentation/swiftui/view/task%28priority:_:%29" target="_blank" rel="noopener"><code>.task()</code></a>
+の中の処理はViewが表示されると非同期で実行されて、もしViewが非表示になるまでTaskが実行中ならそのTaskは自動でcancelされる。<br>
+もし自動でcancelされないようにしたい場合は<code>.onAppear()</code>の中で<code>Task</code>を直接に生成する。</p>
+<p>サンプルコードのログをみるとTaskViewを表示してRequestが完了する前にビューを非表示にすると<code>.task()</code>からの<code>Task</code>はcancelされるが<code>.onAppear()</code>からの<code>Task</code>はcancelされないことがわかる。</p>
+<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">struct</span> <span class="nc">TaskView</span><span class="p">:</span> <span class="n">View</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">var</span> <span class="nv">body</span><span class="p">:</span> <span class="n">some</span> <span class="n">View</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Circle</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="p">.</span><span class="n">task</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="n">await</span> <span class="n">fetch</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="s">&#34;from .task: &#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">.</span><span class="n">onAppear</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="bp">print</span><span class="p">(</span><span class="s">&#34;onAppear&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="n">Task</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">await</span> <span class="n">fetch</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="s">&#34;from onAppear::Task: &#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">.</span><span class="n">onDisappear</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="bp">print</span><span class="p">(</span><span class="s">&#34;onDisappear&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kd">func</span> <span class="nf">fetch</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="nb">String</span><span class="p">)</span> <span class="n">async</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">print</span><span class="p">(</span><span class="s">&#34;</span><span class="si">\(</span><span class="n">title</span><span class="si">)</span><span class="s"> Started&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="kd">let</span> <span class="nv">request</span> <span class="p">=</span> <span class="n">URLRequest</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="n">URL</span><span class="p">(</span><span class="n">string</span><span class="p">:</span> <span class="s">&#34;https://hmhv.info&#34;</span><span class="p">)</span><span class="o">!</span><span class="p">,</span> <span class="n">cachePolicy</span><span class="p">:</span> <span class="p">.</span><span class="n">reloadIgnoringLocalAndRemoteCacheData</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="kd">let</span> <span class="p">(</span><span class="kc">_</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span> <span class="p">=</span> <span class="k">try</span> <span class="n">await</span> <span class="n">URLSession</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">data</span><span class="p">(</span><span class="k">for</span><span class="p">:</span> <span class="n">request</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">print</span><span class="p">(</span><span class="s">&#34;</span><span class="si">\(</span><span class="n">title</span><span class="si">)</span><span class="s"> </span><span class="si">\((</span><span class="n">response</span> <span class="k">as</span><span class="p">!</span> <span class="n">HTTPURLResponse</span><span class="si">)</span><span class="p">.</span><span class="n">statusCode</span><span class="si">)</span><span class="s">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">print</span><span class="p">(</span><span class="s">&#34;</span><span class="si">\(</span><span class="n">title</span><span class="si">)</span><span class="s"> Error : </span><span class="si">\(</span><span class="n">error</span><span class="p">.</span><span class="n">localizedDescription</span><span class="si">)</span><span class="s">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="bp">print</span><span class="p">(</span><span class="s">&#34;</span><span class="si">\(</span><span class="n">title</span><span class="si">)</span><span class="s"> Finished&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">onAppear
+</span></span><span class="line"><span class="cl">from .task:  Started
+</span></span><span class="line"><span class="cl">from onAppear::Task:  Started
+</span></span><span class="line"><span class="cl">onDisappear
+</span></span><span class="line"><span class="cl">from .task:  Error : cancelled
+</span></span><span class="line"><span class="cl">from .task:  Finished
+</span></span><span class="line"><span class="cl">from onAppear::Task:  <span class="m">200</span>
+</span></span><span class="line"><span class="cl">from onAppear::Task:  Finished</span></span></pre></td></tr></table></figure>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2022/07/reset-ios-simulator/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">iOSシミュレーターとコピペができなくなった時対応方法</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2022/05/editor-shortcut-for-xcode-and-vscode/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">XcodeとVSCodeで入力中に使いたいけどいつもわすれるショートカットキー</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2015-09-15T18:14:25.000Z">
+
+<meta property="og:title" content="iOS9のSearch APIs簡単まとめ">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+iOS9のSearch APIs簡単まとめ — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2015.09.15</div>
+      <h1>iOS9のSearch APIs簡単まとめ</h1>
+      <div class="post-meta">
+        <span>2015.09.15</span>
+          <span>·</span>
+          <span>7 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/Search-APIs/">#Search APIs</a><a class="chip" href="/tags/Objectivc-C/">#Objectivc-C</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h3 id="Search-APIsとは"><a href="#Search-APIs%e3%81%a8%e3%81%af" class="headerlink" title="Search APIsとは"></a>Search APIsとは</h3>
+<p>アプリの内容をSpotlightから検索し、検索結果からアプリに移動できる機能</p>
+<h3 id="Search-APIsの種類"><a href="#Search-APIs%e3%81%ae%e7%a8%ae%e9%a1%9e" class="headerlink" title="Search APIsの種類"></a>Search APIsの種類</h3>
+<ul>
+<li>NSUserActivity API</li>
+</ul>
+<blockquote>
+<p>iOS8で追加されたHandoff用の<code>NSUserActivity</code>クラスを利用する</p>
+</blockquote>
+<ul>
+<li>CoreSpotlight API</li>
+</ul>
+<blockquote>
+<p>iOS9で追加された<code>CoreSpotlight.framework</code>を利用する</p>
+</blockquote>
+<ul>
+<li>Web Markup API</li>
+</ul>
+<blockquote>
+<p>アプリ側の対応ではなく関連ウェブページで対応</p>
+</blockquote>
+<h3 id="NSUserActivity-APIの実装例"><a href="#NSUserActivity-API%e3%81%ae%e5%ae%9f%e8%a3%85%e4%be%8b" class="headerlink" title="NSUserActivity APIの実装例"></a>NSUserActivity APIの実装例</h3>
+<p>まず検索インデックスに登録</p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">addToSearchableIndex</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">NSClassFromString</span><span class="p">(</span><span class="s">@&#34;NSUserActivity&#34;</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">NSUserActivity</span> <span class="o">*</span><span class="n">activity</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NSUserActivity</span> <span class="n">alloc</span><span class="p">]</span> <span class="nl">initWithActivityType</span><span class="p">:</span><span class="s">@&#34;info.hmhv.myapp.search&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">activity</span><span class="p">.</span><span class="n">title</span> <span class="o">=</span> <span class="s">@&#34;タイトル&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">activity</span><span class="p">.</span><span class="n">webpageURL</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSURL</span> <span class="nl">URLWithString</span><span class="p">:</span><span class="s">@&#34;http://hmhv.info&#34;</span><span class="p">];;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">([</span><span class="n">activity</span> <span class="nl">respondsToSelector</span><span class="p">:</span><span class="k">@selector</span><span class="p">(</span><span class="nl">setEligibleForSearch</span><span class="p">:)])</span>
+</span></span><span class="line"><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">activity</span><span class="p">.</span><span class="n">eligibleForSearch</span> <span class="o">=</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="n">activity</span><span class="p">.</span><span class="n">keywords</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSSet</span> <span class="nl">setWithArray</span><span class="p">:</span><span class="l">@[</span><span class="s">@&#34;keyword1&#34;</span><span class="p">,</span> <span class="s">@&#34;keyword2&#34;</span><span class="l">]</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="n">activity</span><span class="p">.</span><span class="n">needsSave</span> <span class="o">=</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">//このuserInfoが重要
+</span></span></span><span class="line"><span class="cl">            <span class="n">activity</span><span class="p">.</span><span class="n">userInfo</span> <span class="o">=</span> <span class="l">@{</span><span class="s">@&#34;key1&#34;</span> <span class="o">:</span> <span class="s">@&#34;value1&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                  <span class="s">@&#34;key2&#34;</span> <span class="o">:</span> <span class="s">@&#34;value2&#34;</span><span class="l">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="n">activity</span><span class="p">.</span><span class="n">requiredUserInfoKeys</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSSet</span> <span class="nl">setWithArray</span><span class="p">:</span><span class="l">@[</span><span class="s">@&#34;key1&#34;</span><span class="p">,</span> <span class="s">@&#34;key2&#34;</span><span class="l">]</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// 30日間有効
+</span></span></span><span class="line"><span class="cl">            <span class="n">activity</span><span class="p">.</span><span class="n">expirationDate</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSDate</span> <span class="nl">dateWithTimeIntervalSinceNow</span><span class="p">:(</span><span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)];</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="p">[</span><span class="n">activity</span> <span class="n">becomeCurrent</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">self</span><span class="p">.</span><span class="n">userActivity</span> <span class="o">=</span> <span class="n">activity</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<p>検索結果がタップされたら<code>AppDelegate</code>で処理する</p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">application:</span><span class="p">(</span><span class="n">UIApplication</span> <span class="o">*</span><span class="p">)</span><span class="nv">application</span> <span class="nf">continueUserActivity:</span><span class="p">(</span><span class="n">NSUserActivity</span> <span class="o">*</span><span class="p">)</span><span class="nv">userActivity</span> <span class="nf">restorationHandler:</span><span class="p">(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSArray</span> <span class="o">*</span> <span class="n">_Nullable</span><span class="p">))</span><span class="nv">restorationHandler</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">([</span><span class="n">userActivity</span><span class="p">.</span><span class="n">activityType</span> <span class="nl">isEqualToString</span><span class="p">:</span><span class="s">@&#34;info.hmhv.myapp.search&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">//userActivity.userInfoを用いて画面表示
+</span></span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">NO</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<h3 id="CoreSpotlight-APIの実装例"><a href="#CoreSpotlight-API%e3%81%ae%e5%ae%9f%e8%a3%85%e4%be%8b" class="headerlink" title="CoreSpotlight APIの実装例"></a>CoreSpotlight APIの実装例</h3>
+<p>まず検索インデックスに登録</p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="cp">#import &lt;CoreSpotlight/CoreSpotlight.h&gt;
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">addToSearchableIndex</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">CSSearchableItemAttributeSet</span> <span class="o">*</span><span class="n">attributeSet</span> <span class="o">=</span> <span class="p">[[</span><span class="n">CSSearchableItemAttributeSet</span> <span class="n">alloc</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                                                  <span class="nl">initWithItemContentType</span><span class="p">:(</span><span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="n">kUTTypeText</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="n">attributeSet</span><span class="p">.</span><span class="n">title</span> <span class="o">=</span> <span class="s">@&#34;タイトル&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">attributeSet</span><span class="p">.</span><span class="n">contentDescription</span> <span class="o">=</span> <span class="s">@&#34;説明文&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">attributeSet</span><span class="p">.</span><span class="n">keywords</span> <span class="o">=</span> <span class="l">@[</span><span class="s">@&#34;keyword1&#34;</span><span class="p">,</span> <span class="s">@&#34;keyword2&#34;</span><span class="l">]</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">//このuniqueIdentifierが重要
+</span></span></span><span class="line"><span class="cl">    <span class="n">NSString</span> <span class="o">*</span><span class="n">uniqueIdentifier</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSString</span> <span class="nl">stringWithFormat</span><span class="p">:</span><span class="s">@&#34;myapp://hmhv.info/%@&#34;</span><span class="p">,</span> <span class="nb">self</span><span class="p">.</span><span class="n">recordId</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">CSSearchableItem</span> <span class="o">*</span><span class="n">item</span> <span class="o">=</span> <span class="p">[[</span><span class="n">CSSearchableItem</span> <span class="n">alloc</span><span class="p">]</span> <span class="nl">initWithUniqueIdentifier</span><span class="p">:</span><span class="n">uniqueIdentifier</span>
+</span></span><span class="line"><span class="cl">                                                               <span class="nl">domainIdentifier</span><span class="p">:</span><span class="s">@&#34;info.hmhv.myapp.search&#34;</span>
+</span></span><span class="line"><span class="cl">                                                                   <span class="nl">attributeSet</span><span class="p">:</span><span class="n">attributeSet</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">CSSearchableIndex</span> <span class="n">defaultSearchableIndex</span><span class="p">]</span> <span class="nl">indexSearchableItems</span><span class="p">:</span><span class="l">@[</span><span class="n">item</span><span class="l">]</span>
+</span></span><span class="line"><span class="cl">                                                   <span class="nl">completionHandler</span><span class="p">:</span> <span class="o">^</span><span class="p">(</span><span class="n">NSError</span> <span class="o">*</span> <span class="n">__nullable</span> <span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">NSLog</span><span class="p">(</span><span class="s">@&#34;Search item indexed (%@)&#34;</span><span class="p">,</span> <span class="n">error</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<p>検索結果がタップされたら<code>AppDelegate</code>で処理する</p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">application:</span><span class="p">(</span><span class="n">UIApplication</span> <span class="o">*</span><span class="p">)</span><span class="nv">application</span> <span class="nf">continueUserActivity:</span><span class="p">(</span><span class="n">NSUserActivity</span> <span class="o">*</span><span class="p">)</span><span class="nv">userActivity</span> <span class="nf">restorationHandler:</span><span class="p">(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSArray</span> <span class="o">*</span> <span class="n">_Nullable</span><span class="p">))</span><span class="nv">restorationHandler</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">([</span><span class="n">userActivity</span><span class="p">.</span><span class="n">activityType</span> <span class="nl">isEqualToString</span><span class="p">:</span><span class="n">CSSearchableItemActionType</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">//検索インデックスに登録時に指定したuniqueIdentifierを取得
+</span></span></span><span class="line"><span class="cl">        <span class="n">NSString</span> <span class="o">*</span><span class="n">uniqueIdentifier</span> <span class="o">=</span> <span class="n">userActivity</span><span class="p">.</span><span class="n">userInfo</span><span class="p">[</span><span class="n">CSSearchableItemActivityIdentifier</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1">//uniqueIdentifierを用いて画面表示
+</span></span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">NO</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<p><a href="https://developer.apple.com/library/prerelease/ios/technotes/tn2416/_index.html" target="_blank" rel="noopener">参考：iOS Search API Best Practices and FAQs</a>
+</p>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2015/09/hackcars-days-2015/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">HackCars Days 2015に参加</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2015/09/about-appthinning/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">iOS9のApp Thinning簡単まとめ</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

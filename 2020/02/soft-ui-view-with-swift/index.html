@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2020-02-08T23:06:30.000Z">
+
+<meta property="og:title" content="Soft-UI(Neumorphism)をSwiftで作って見る">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+Soft-UI(Neumorphism)をSwiftで作って見る — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2020.02.08</div>
+      <h1>Soft-UI(Neumorphism)をSwiftで作って見る</h1>
+      <div class="post-meta">
+        <span>2020.02.08</span>
+          <span>·</span>
+          <span>7 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/Soft-UI/">#Soft-UI</a><a class="chip" href="/tags/Neumorphism/">#Neumorphism</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h3 id="1-Soft-UI-Neumorphism-とは"><a href="#1-Soft-UI-Neumorphism-%e3%81%a8%e3%81%af" class="headerlink" title="1. Soft-UI(Neumorphism)とは"></a>1. Soft-UI(Neumorphism)とは</h3>
+<p>New skeuomorphismというUI designの新しいトレンドっぽい<br>
+<a href="https://uxdesign.cc/neumorphism-in-user-interfaces-b47cef3bf3a6" target="_blank" rel="noopener">Soft-UI(Neumorphism)</a>
+</p>
+<p><a class="fancybox" rel="gallery0"><img src="https://miro.medium.com/max/2644/1*BO4cJTJyGovxXwaNJRoS-w.jpeg" style="max-width: 100%"></a></p>
+<p><a class="fancybox" rel="gallery0"><img src="https://raw.githubusercontent.com/hmhv/SoftUIView/master/assets/softuiview.png" style="max-width: 100%"></a></p>
+<h3 id="2-コード実装"><a href="#2-%e3%82%b3%e3%83%bc%e3%83%89%e5%ae%9f%e8%a3%85" class="headerlink" title="2. コード実装"></a>2. コード実装</h3>
+<p>基本凸を表示するためにOuter Shadowを２つ、凹を表示するためにInner Shadowを２つ作って実装</p>
+<h4 id="Outer-Shadow"><a href="#Outer-Shadow" class="headerlink" title="Outer Shadow"></a>Outer Shadow</h4>
+<p>Outer ShadowはCAShapeLayerでcornerRadiusに合わせたpathで影を作る<br>
+shadowColorとshadowOffsetを逆にして２つ作る</p>
+<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="n">lightOuterShadowLayer</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">shadowLayer</span> <span class="p">=</span> <span class="n">createOuterShadowLayer</span><span class="p">(</span><span class="n">shadowColor</span><span class="p">:</span> <span class="n">lightShadowColor</span><span class="p">,</span> <span class="n">shadowOffset</span><span class="p">:</span> <span class="n">shadowOffset</span><span class="p">.</span><span class="n">inverse</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">addSublayer</span><span class="p">(</span><span class="n">shadowLayer</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">shadowLayer</span>
+</span></span><span class="line"><span class="cl"><span class="p">}()</span>
+</span></span><span class="line"><span class="cl"><span class="n">darkOuterShadowLayer</span><span class="p">.</span><span class="n">path</span> <span class="p">=</span> <span class="n">createOuterShadowPath</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">darkOuterShadowLayer</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">shadowLayer</span> <span class="p">=</span> <span class="n">createOuterShadowLayer</span><span class="p">(</span><span class="n">shadowColor</span><span class="p">:</span> <span class="n">darkShadowColor</span><span class="p">,</span> <span class="n">shadowOffset</span><span class="p">:</span> <span class="n">shadowOffset</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">addSublayer</span><span class="p">(</span><span class="n">shadowLayer</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">shadowLayer</span>
+</span></span><span class="line"><span class="cl"><span class="p">}()</span>
+</span></span><span class="line"><span class="cl"><span class="n">lightOuterShadowLayer</span><span class="p">.</span><span class="n">path</span> <span class="p">=</span> <span class="n">createOuterShadowPath</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">createOuterShadowLayer</span><span class="p">(</span><span class="n">shadowColor</span><span class="p">:</span> <span class="n">CGColor</span><span class="p">,</span> <span class="n">shadowOffset</span><span class="p">:</span> <span class="n">CGSize</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">CAShapeLayer</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">layer</span> <span class="p">=</span> <span class="n">CAShapeLayer</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">backgroundColor</span> <span class="p">=</span> <span class="n">UIColor</span><span class="p">.</span><span class="n">clear</span><span class="p">.</span><span class="n">cgColor</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">fillColor</span> <span class="p">=</span> <span class="n">mainColor</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowColor</span> <span class="p">=</span> <span class="n">shadowColor</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowOffset</span> <span class="p">=</span> <span class="n">shadowOffset</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowOpacity</span> <span class="p">=</span> <span class="n">shadowOpacity</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowRadius</span> <span class="p">=</span> <span class="n">shadowRadius</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">layer</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">createOuterShadowPath</span><span class="p">()</span> <span class="p">-&gt;</span> <span class="n">CGPath</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">UIBezierPath</span><span class="p">(</span><span class="n">roundedRect</span><span class="p">:</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">cornerRadius</span><span class="p">:</span> <span class="n">cornerRadius</span><span class="p">).</span><span class="n">cgPath</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<h4 id="Inner-Shadow"><a href="#Inner-Shadow" class="headerlink" title="Inner Shadow"></a>Inner Shadow</h4>
+<p>Inner ShadowもCAShapeLayerでcornerRadiusに合わせたpathとより大きいpathを合わせて影を作りmaskで外側には表示されないようにする<br>
+shadowColorとshadowOffsetを逆にして２つ作る</p>
+<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">darkInnerShadowLayer</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">shadowLayer</span> <span class="p">=</span> <span class="n">createInnerShadowLayer</span><span class="p">(</span><span class="n">shadowColor</span><span class="p">:</span> <span class="n">darkShadowColor</span><span class="p">,</span> <span class="n">shadowOffset</span><span class="p">:</span> <span class="n">shadowOffset</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">addSublayer</span><span class="p">(</span><span class="n">shadowLayer</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shadowLayer</span><span class="p">.</span><span class="n">isHidden</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">shadowLayer</span>
+</span></span><span class="line"><span class="cl"><span class="p">}()</span>
+</span></span><span class="line"><span class="cl"><span class="n">darkInnerShadowLayer</span><span class="p">.</span><span class="n">path</span> <span class="p">=</span> <span class="n">createInnerShadowPath</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">darkInnerShadowLayer</span><span class="p">.</span><span class="n">mask</span> <span class="p">=</span> <span class="n">createInnerShadowMask</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">lightInnerShadowLayer</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">shadowLayer</span> <span class="p">=</span> <span class="n">createInnerShadowLayer</span><span class="p">(</span><span class="n">shadowColor</span><span class="p">:</span> <span class="n">lightShadowColor</span><span class="p">,</span> <span class="n">shadowOffset</span><span class="p">:</span> <span class="n">shadowOffset</span><span class="p">.</span><span class="n">inverse</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">addSublayer</span><span class="p">(</span><span class="n">shadowLayer</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shadowLayer</span><span class="p">.</span><span class="n">isHidden</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">shadowLayer</span>
+</span></span><span class="line"><span class="cl"><span class="p">}()</span>
+</span></span><span class="line"><span class="cl"><span class="n">lightInnerShadowLayer</span><span class="p">.</span><span class="n">path</span> <span class="p">=</span> <span class="n">createInnerShadowPath</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">lightInnerShadowLayer</span><span class="p">.</span><span class="n">mask</span> <span class="p">=</span> <span class="n">createInnerShadowMask</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">createInnerShadowLayer</span><span class="p">(</span><span class="n">shadowColor</span><span class="p">:</span> <span class="n">CGColor</span><span class="p">,</span> <span class="n">shadowOffset</span><span class="p">:</span> <span class="n">CGSize</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">CAShapeLayer</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">layer</span> <span class="p">=</span> <span class="n">CAShapeLayer</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">backgroundColor</span> <span class="p">=</span> <span class="n">UIColor</span><span class="p">.</span><span class="n">clear</span><span class="p">.</span><span class="n">cgColor</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">fillColor</span> <span class="p">=</span> <span class="n">mainColor</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowColor</span> <span class="p">=</span> <span class="n">shadowColor</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowOffset</span> <span class="p">=</span> <span class="n">shadowOffset</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowOpacity</span> <span class="p">=</span> <span class="n">shadowOpacity</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">shadowRadius</span> <span class="p">=</span> <span class="n">shadowRadius</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">fillRule</span> <span class="p">=</span> <span class="p">.</span><span class="n">evenOdd</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">layer</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">createInnerShadowPath</span><span class="p">()</span> <span class="p">-&gt;</span> <span class="n">CGPath</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">path</span> <span class="p">=</span> <span class="n">UIBezierPath</span><span class="p">(</span><span class="n">roundedRect</span><span class="p">:</span> <span class="n">bounds</span><span class="p">.</span><span class="n">insetBy</span><span class="p">(</span><span class="n">dx</span><span class="p">:</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="o">-</span><span class="mi">100</span><span class="p">),</span> <span class="n">cornerRadius</span><span class="p">:</span> <span class="n">cornerRadius</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">path</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">UIBezierPath</span><span class="p">(</span><span class="n">roundedRect</span><span class="p">:</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">cornerRadius</span><span class="p">:</span> <span class="n">cornerRadius</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">path</span><span class="p">.</span><span class="n">cgPath</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">createInnerShadowMask</span><span class="p">()</span> <span class="p">-&gt;</span> <span class="n">CALayer</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">layer</span> <span class="p">=</span> <span class="n">CAShapeLayer</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span><span class="p">.</span><span class="n">path</span> <span class="p">=</span> <span class="n">UIBezierPath</span><span class="p">(</span><span class="n">roundedRect</span><span class="p">:</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">cornerRadius</span><span class="p">:</span> <span class="n">cornerRadius</span><span class="p">).</span><span class="n">cgPath</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">layer</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<h4 id="Example"><a href="#Example" class="headerlink" title="Example"></a>Example</h4>
+<p>全ソースコードはこちらに<br>
+<a href="https://github.com/hmhv/SoftUIView" target="_blank" rel="noopener">https://github.com/hmhv/SoftUIView</a>
+</p>
+<p><a class="fancybox" rel="gallery0"><img src="https://raw.githubusercontent.com/hmhv/SoftUIView/master/assets/softuiview.gif" style="max-width: 100%"></a></p>
+<h3 id="参考"><a href="#%e5%8f%82%e8%80%83" class="headerlink" title="参考"></a>参考</h3>
+<p><a href="https://neumorphism.io/#55b9f3" target="_blank" rel="noopener">https://neumorphism.io/#55b9f3</a>
+</p>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2020/02/flutter-today-extension-ios/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">flutterでiosのtoday-extensionを作って見る</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2019/11/sign-in-with-apple/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">Sign in with Apple実装</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

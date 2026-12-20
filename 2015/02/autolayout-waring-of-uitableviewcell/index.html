@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2015-02-24T15:02:16.000Z">
+
+<meta property="og:title" content="UITableViewCellのAutoLayoutの警告と回避策">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+UITableViewCellのAutoLayoutの警告と回避策 — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2015.02.24</div>
+      <h1>UITableViewCellのAutoLayoutの警告と回避策</h1>
+      <div class="post-meta">
+        <span>2015.02.24</span>
+          <span>·</span>
+          <span>5 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/AutoLayout/">#AutoLayout</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h4 id="警告内容"><a href="#%e8%ad%a6%e5%91%8a%e5%86%85%e5%ae%b9" class="headerlink" title="警告内容"></a>警告内容</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">CoreDataTest<span class="o">[</span>2010:60b<span class="o">]</span> Unable to simultaneously satisfy constraints.
+</span></span><span class="line"><span class="cl">	Probably at least one of the constraints in the following list is one you don<span class="s1">&#39;t want. Try this: (1) look at each constraint and try to figure out which you don&#39;</span>t expect<span class="p">;</span> <span class="o">(</span>2<span class="o">)</span> find the code that added the unwanted constraint or constraints and fix it. <span class="o">(</span>Note: If you<span class="s1">&#39;re seeing NSAutoresizingMaskLayoutConstraints that you don&#39;</span>t understand, refer to the documentation <span class="k">for</span> the UIView property translatesAutoresizingMaskIntoConstraints<span class="o">)</span> 
+</span></span><span class="line"><span class="cl"><span class="o">(</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&lt;NSLayoutConstraint:0x17ee8ba0 V:[UILabel:0x17efb790(20)]&gt;&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&lt;NSLayoutConstraint:0x17edd410 V:|-(2)-[UILabel:0x17efb790]   (Names: &#39;|&#39;:UITableViewCellContentView:0x17eeb260 )&gt;&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&lt;NSLayoutConstraint:0x17edf100 V:[UILabel:0x17ee4a70]-(0)-|   (Names: &#39;|&#39;:UITableViewCellContentView:0x17eeb260 )&gt;&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&lt;NSLayoutConstraint:0x17edec60 V:[UILabel:0x17efb790]-(2)-[UILabel:0x17ee4a70]&gt;&#34;</span>,
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&lt;NSAutoresizingMaskLayoutConstraint:0x17f33410 h=--&amp; v=--&amp; V:[UITableViewCellContentView:0x17eeb260(0)]&gt;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">)</span>
+</span></span><span class="line"><span class="cl">Will attempt to recover by breaking constraint 
+</span></span><span class="line"><span class="cl">&lt;NSLayoutConstraint:0x17ee8ba0 V:<span class="o">[</span>UILabel:0x17efb790<span class="o">(</span>20<span class="o">)]</span>&gt;
+</span></span><span class="line"><span class="cl">Break on objc_exception_throw to catch this in the debugger.
+</span></span><span class="line"><span class="cl">The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in &lt;UIKit/UIView.h&gt; may also be helpful.</span></span></pre></td></tr></table></figure>
+<p>　</p>
+<h4 id="発生条件"><a href="#%e7%99%ba%e7%94%9f%e6%9d%a1%e4%bb%b6" class="headerlink" title="発生条件"></a>発生条件</h4>
+<p>iOS7のみで発生する。<br>
+原因はUITableViewCellのcontentViewのframeに問題があるようだ。</p>
+<p>　</p>
+<h4 id="回避策"><a href="#%e5%9b%9e%e9%81%bf%e7%ad%96" class="headerlink" title="回避策"></a>回避策</h4>
+<ul>
+<li>ViewControllerの方法</li>
+</ul>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-(</span><span class="n">UITableViewCell</span> <span class="o">*</span><span class="p">)</span><span class="nf">tableView:</span><span class="p">(</span><span class="n">UITableView</span> <span class="o">*</span><span class="p">)</span><span class="nv">tableView</span> <span class="nf">cellForRowAtIndexPath:</span><span class="p">(</span><span class="n">NSIndexPath</span> <span class="o">*</span><span class="p">)</span><span class="nv">indexPath</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">static</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">cellID</span> <span class="o">=</span> <span class="s">@&#34;CellID&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">UITableViewCell</span> <span class="o">*</span><span class="n">cell</span> <span class="o">=</span> <span class="p">[</span><span class="n">tableView</span> <span class="nl">dequeueReusableCellWithIdentifier</span><span class="p">:</span><span class="n">cellID</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">NSFoundationVersionNumber</span> <span class="o">&lt;=</span> <span class="n">NSFoundationVersionNumber_iOS_7_1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cell</span><span class="p">.</span><span class="n">contentView</span><span class="p">.</span><span class="n">frame</span> <span class="o">=</span> <span class="n">cell</span><span class="p">.</span><span class="n">bounds</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cell</span><span class="p">.</span><span class="n">contentView</span><span class="p">.</span><span class="n">autoresizingMask</span> <span class="o">=</span> <span class="n">UIViewAutoresizingFlexibleWidth</span> <span class="o">|</span> <span class="n">UIViewAutoresizingFlexibleTopMargin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">//your code goes here
+</span></span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">cell</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<ul>
+<li>UITableViewCellのサブクラスでの方法</li>
+</ul>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">id</span><span class="p">)</span><span class="nf">initWithStyle:</span><span class="p">(</span><span class="n">UITableViewCellStyle</span><span class="p">)</span><span class="nv">style</span> <span class="nf">reuseIdentifier:</span><span class="p">(</span><span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="nv">reuseIdentifier</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">self</span> <span class="o">=</span> <span class="p">[</span><span class="nb">super</span> <span class="nl">initWithStyle</span><span class="p">:</span><span class="n">UITableViewCellStyleDefault</span> <span class="nl">reuseIdentifier</span><span class="p">:</span><span class="n">reuseIdentifier</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nb">self</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">self</span><span class="p">.</span><span class="n">contentView</span><span class="p">.</span><span class="n">autoresizingMask</span> <span class="o">=</span> <span class="n">UIViewAutoresizingFlexibleHeight</span><span class="o">|</span><span class="n">UIViewAutoresizingFlexibleWidth</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">[</span><span class="nb">self</span> <span class="n">loadViews</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="p">[</span><span class="nb">self</span> <span class="n">constrainViews</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">self</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<p><a href="http://stackoverflow.com/questions/19132908/auto-layout-constraints-issue-on-ios7-in-uitableviewcell" target="_blank" rel="noopener">参考 : auto-layout-constraints-issue-on-ios7-in-uitableviewcell</a>
+</p>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2015/02/add-library-to-cocoapods-k/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">자작 라이브러리를 CocoaPods에 등록</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2015/02/autolayout-waring-of-uilabel/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">UILableのAutoLayoutの警告と回避策</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

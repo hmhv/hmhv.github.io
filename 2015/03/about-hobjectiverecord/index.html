@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2015-03-09T11:56:46.000Z">
+
+<meta property="og:title" content="HobjectiveRecordの紹介">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+HobjectiveRecordの紹介 — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2015.03.09</div>
+      <h1>HobjectiveRecordの紹介</h1>
+      <div class="post-meta">
+        <span>2015.03.09</span>
+          <span>·</span>
+          <span>14 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/CoreData/">#CoreData</a><a class="chip" href="/tags/HobjectiveRecord/">#HobjectiveRecord</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h3 id="HobjectiveRecordとは"><a href="#HobjectiveRecord%e3%81%a8%e3%81%af" class="headerlink" title="HobjectiveRecordとは"></a>HobjectiveRecordとは</h3>
+<p><a href="https://github.com/hmhv/HobjectiveRecord" target="_blank" rel="noopener">HobjectiveRecord</a>
+はObjective-C製のCoreData用ライブラリーです。<br>
+オープンソースで<a href="https://github.com/hmhv/HobjectiveRecord" target="_blank" rel="noopener">Github</a>
+から自由に利用できます。</p>
+<h3 id="HobjectiveRecordの特徴"><a href="#HobjectiveRecord%e3%81%ae%e7%89%b9%e5%be%b4" class="headerlink" title="HobjectiveRecordの特徴"></a>HobjectiveRecordの特徴</h3>
+<p>短いコード量でCoreDataを自由に操作できます。<br>
+特にバッググラウンド処理をベースにしているのでUIスレッドをブロックせず使うことも可能です。</p>
+<blockquote>
+<p>CoreDataのバッググラウンド処理の詳細は以下の内容を参考してください。</p>
+<ul>
+<li><a href="http://quellish.tumblr.com/post/97430076027/a-real-guide-to-core-data-concurrency" target="_blank" rel="noopener">a-real-guide-to-core-data-concurrency</a>
+.</li>
+<li><a href="http://www.cocoanetics.com/2012/07/multi-context-coredata/" target="_blank" rel="noopener">Multi-Context CoreData</a>
+.</li>
+</ul>
+</blockquote>
+<h3 id="HobjectiveRecordを利用"><a href="#HobjectiveRecord%e3%82%92%e5%88%a9%e7%94%a8" class="headerlink" title="HobjectiveRecordを利用"></a>HobjectiveRecordを利用</h3>
+<h4 id="利用準備"><a href="#%e5%88%a9%e7%94%a8%e6%ba%96%e5%82%99" class="headerlink" title="利用準備"></a>利用準備</h4>
+<ol>
+<li><a href="https://github.com/hmhv/HobjectiveRecord" target="_blank" rel="noopener">Github -&gt; HobjectiveRecord</a>
+からダウンロードして<code>HobjectiveRecord</code>フォルダを利用するプロジェクトにコピー、<br>
+又は<a href="http://cocoapods.org" target="_blank" rel="noopener">CocoaPods</a>
+を利用 <code>pod 'HobjectiveRecord'</code></li>
+<li>必要なファイルに<code>#import &quot;HobjectiveRecord.h&quot;</code>を追加</li>
+</ol>
+<h4 id="初期化"><a href="#%e5%88%9d%e6%9c%9f%e5%8c%96" class="headerlink" title="初期化"></a>初期化</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">application:</span><span class="p">(</span><span class="n">UIApplication</span> <span class="o">*</span><span class="p">)</span><span class="nv">application</span> <span class="nf">didFinishLaunchingWithOptions:</span><span class="p">(</span><span class="n">NSDictionary</span> <span class="o">*</span><span class="p">)</span><span class="nv">launchOptions</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// まずCoreDataの利用前にストアを初期化
+</span></span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">NSPersistentStoreCoordinator</span> <span class="n">setupDefaultStore</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// your code here
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">YES</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (void)setupDefaultStore;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (void)setupDefaultStoreWithModelURL:(NSURL *)modelURL storeURL:(NSURL *)storeURL useInMemoryStore:(BOOL)useInMemoryStore;
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h3 id="Basic"><a href="#Basic" class="headerlink" title="Basic"></a>Basic</h3>
+<p>基本、全ての処理は<code>performBlock:</code>内で行う。</p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// your code here
+</span></span></span><span class="line"><span class="cl"><span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="n">NSManagedObjectContext</span> <span class="o">*</span><span class="n">childContext</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="n">createChildContext</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="n">childContext</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// your code here
+</span></span></span><span class="line"><span class="cl"><span class="p">}];</span></span></span></pre></td></tr></table></figure>
+<h4 id="Create-Save-Delete"><a href="#Create-Save-Delete" class="headerlink" title="Create / Save / Delete"></a>Create / Save / Delete</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Tweet</span> <span class="o">*</span><span class="n">tweet</span> <span class="o">=</span> <span class="p">[</span><span class="n">Tweet</span> <span class="n">create</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="n">tweet</span><span class="p">.</span><span class="n">text</span> <span class="o">=</span> <span class="s">@&#34;I am here&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">tweet</span> <span class="n">save</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">tweet</span> <span class="n">delete</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">tweet</span> <span class="o">=</span> <span class="p">[</span><span class="n">Tweet</span> <span class="nl">create</span><span class="p">:</span><span class="l">@{</span><span class="s">@&#34;text&#34;</span> <span class="o">:</span> <span class="s">@&#34;hello!!&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                            <span class="s">@&#34;lang&#34;</span> <span class="o">:</span> <span class="s">@&#34;en&#34;</span><span class="l">}</span> <span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">tweet</span> <span class="n">saveToStore</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">Tweet</span> <span class="n">deleteAll</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (instancetype)create;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (instancetype)create:(NSDictionary *)attributes;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (void)deleteAll;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (void)deleteWithCondition:(id)condition;
+</span></span></span><span class="line"><span class="cl"><span class="cm">- (void)save;
+</span></span></span><span class="line"><span class="cl"><span class="cm">- (void)saveToStore;
+</span></span></span><span class="line"><span class="cl"><span class="cm">- (void)delete;
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h4 id="Finders"><a href="#Finders" class="headerlink" title="Finders"></a>Finders</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">tweets</span> <span class="o">=</span> <span class="p">[</span><span class="n">Tweet</span> <span class="n">all</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">tweetsInEnglish</span> <span class="o">=</span> <span class="p">[</span><span class="n">Tweet</span> <span class="nl">find</span><span class="p">:</span><span class="s">@&#34;lang == &#39;en&#39;&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">User</span> <span class="o">*</span><span class="n">hmhv</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">first</span><span class="p">:</span><span class="s">@&#34;screenName == &#39;hmhv&#39;&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">englishMen</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">find</span><span class="p">:</span><span class="l">@{</span><span class="s">@&#34;lang&#34;</span> <span class="o">:</span> <span class="s">@&#34;en&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                       <span class="s">@&#34;timeZone&#34;</span> <span class="o">:</span> <span class="s">@&#34;London&#34;</span>
+</span></span><span class="line"><span class="cl">                                       <span class="l">}</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSPredicate</span> <span class="o">*</span><span class="n">predicate</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSPredicate</span> <span class="nl">predicateWithFormat</span><span class="p">:</span><span class="s">@&#34;friendsCount &gt; 100&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">manyFriendsUsers</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">find</span><span class="p">:</span><span class="n">predicate</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSArray *)all;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSArray *)find:(id)condition;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (instancetype)first:(id)condition;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (instancetype)firstOrCreate:(NSDictionary *)condition;
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h4 id="Order-and-Limit"><a href="#Order-and-Limit" class="headerlink" title="Order and Limit"></a>Order and Limit</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">sortedUsers</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">allWithOrder</span><span class="p">:</span><span class="s">@&#34;name&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">allUsers</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">allWithOrder</span><span class="p">:</span><span class="s">@&#34;screenName ASC, name DESC&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// or
+</span></span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">allUsers2</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">allWithOrder</span><span class="p">:</span><span class="s">@&#34;screenName A, name D&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// or
+</span></span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">allUsers3</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">allWithOrder</span><span class="p">:</span><span class="s">@&#34;screenName, name d&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">manyFriendsUsers</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">find</span><span class="p">:</span><span class="s">@&#34;friendsCount &gt; 100&#34;</span> <span class="nl">order</span><span class="p">:</span><span class="s">@&#34;screenName DESC&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">fiveEnglishUsers</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">find</span><span class="p">:</span><span class="s">@&#34;lang == &#39;en&#39;&#34;</span> <span class="nl">order</span><span class="p">:</span><span class="s">@&#34;screenName ASC&#34;</span> <span class="nl">limit</span><span class="p">:</span><span class="l">@(</span><span class="mi">5</span><span class="l">)</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSArray *)allWithOrder:(NSString *)order;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSArray *)find:(id)condition order:(NSString *)order;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSArray *)find:(id)condition limit:(NSNumber *)limit;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSArray *)find:(id)condition order:(NSString *)order limit:(NSNumber *)limit;
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h4 id="Aggregation"><a href="#Aggregation" class="headerlink" title="Aggregation"></a>Aggregation</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NSUInteger</span> <span class="n">allUserCount</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="n">count</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSUInteger</span> <span class="n">englishUserCount</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">countWithCondition</span><span class="p">:</span><span class="s">@&#34;lang == &#39;en&#39;&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSUInteger)count;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSUInteger)countWithCondition:(id)condition;
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h4 id="BatchUpdate"><a href="#BatchUpdate" class="headerlink" title="BatchUpdate"></a>BatchUpdate</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">User</span> <span class="nl">batchUpdateWithCondition</span><span class="p">:</span><span class="s">@&#34;friendsCount &gt; 10&#34;</span> <span class="nl">propertiesToUpdate</span><span class="p">:</span><span class="l">@{</span><span class="s">@&#34;friendsCount&#34;</span><span class="o">:</span> <span class="mi">@0</span><span class="l">}</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// update all entities
+</span></span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">User</span> <span class="nl">batchUpdateWithCondition</span><span class="p">:</span><span class="nb">nil</span> <span class="nl">propertiesToUpdate</span><span class="p">:</span><span class="l">@{</span><span class="s">@&#34;friendsCount&#34;</span><span class="o">:</span> <span class="mi">@100</span><span class="l">}</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSUInteger)batchUpdateWithCondition:(id)condition propertiesToUpdate:(NSDictionary *)propertiesToUpdate;
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSUInteger)batchUpdateWithCondition:(id)condition propertiesToUpdate:(NSDictionary *)propertiesToUpdate inContext:(NSManagedObjectContext *)context;
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h4 id="NSFetchedResultsController"><a href="#NSFetchedResultsController" class="headerlink" title="NSFetchedResultsController"></a>NSFetchedResultsController</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">NSFetchedResultsController</span> <span class="o">*</span><span class="n">frc</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">createFetchedResultsControllerWithCondition</span><span class="p">:</span><span class="nb">nil</span> <span class="nl">order</span><span class="p">:</span><span class="s">@&#34;name&#34;</span> <span class="nl">sectionNameKeyPath</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="n">frc</span><span class="p">.</span><span class="n">delegate</span> <span class="o">=</span> <span class="nb">self</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">NSError</span> <span class="o">*</span><span class="n">error</span> <span class="o">=</span> <span class="nb">nil</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">([</span><span class="n">frc</span> <span class="nl">performFetch</span><span class="p">:</span><span class="o">&amp;</span><span class="n">error</span><span class="p">])</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="nb">self</span> <span class="n">reloadData</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}];</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSFetchedResultsController *)createFetchedResultsControllerWithCondition:(id)condition order:(NSString *)order sectionNameKeyPath:(NSString *)sectionNameKeyPath;
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h4 id="Custom-ManagedObjectContext"><a href="#Custom-ManagedObjectContext" class="headerlink" title="Custom ManagedObjectContext"></a>Custom ManagedObjectContext</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="n">NSManagedObjectContext</span> <span class="o">*</span><span class="n">childContext</span> <span class="o">=</span> <span class="p">[[</span><span class="n">NSManagedObjectContext</span> <span class="n">defaultContext</span><span class="p">]</span> <span class="n">createChildContext</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="n">childContext</span> <span class="nl">performBlock</span><span class="p">:</span><span class="o">^</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">User</span> <span class="o">*</span><span class="n">john</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">createInContext</span><span class="p">:</span><span class="n">childContext</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="n">john</span><span class="p">.</span><span class="n">name</span> <span class="o">=</span> <span class="s">@&#34;John&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="n">john</span> <span class="n">save</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">john</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">first</span><span class="p">:</span><span class="s">@&#34;name == &#39;John&#39;&#34;</span> <span class="nl">inContext</span><span class="p">:</span><span class="n">childContext</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">manyFriendsUsers</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">find</span><span class="p">:</span><span class="s">@&#34;friendsCount &gt; 100&#34;</span> <span class="nl">order</span><span class="p">:</span><span class="s">@&#34;screenName DESC&#34;</span> <span class="nl">inContext</span><span class="p">:</span><span class="n">childContext</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">NSArray</span> <span class="o">*</span><span class="n">allUsers</span> <span class="o">=</span> <span class="p">[</span><span class="n">User</span> <span class="nl">allInContext</span><span class="p">:</span><span class="n">childContext</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">}];</span></span></span></pre></td></tr></table></figure>
+<h4 id="カスタムモデル、カスタムsqliteファイルの利用"><a href="#%e3%82%ab%e3%82%b9%e3%82%bf%e3%83%a0%e3%83%a2%e3%83%87%e3%83%ab%e3%80%81%e3%82%ab%e3%82%b9%e3%82%bf%e3%83%a0sqlite%e3%83%95%e3%82%a1%e3%82%a4%e3%83%ab%e3%81%ae%e5%88%a9%e7%94%a8" class="headerlink" title="カスタムモデル、カスタムsqliteファイルの利用"></a>カスタムモデル、カスタムsqliteファイルの利用</h4>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="n">NSURL</span> <span class="o">*</span><span class="n">modelURL</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSURL</span> <span class="nl">defaultModelURL</span><span class="p">:</span><span class="s">@&#34;model_name&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="n">NSPersistentStoreCoordinator</span> <span class="nl">setupDefaultStoreWithModelURL</span><span class="p">:</span><span class="n">modelURL</span> <span class="nl">storeURL</span><span class="p">:</span><span class="nb">nil</span> <span class="nl">useInMemoryStore</span><span class="p">:</span><span class="nb">NO</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl"><span class="c1">// or
+</span></span></span><span class="line"><span class="cl"><span class="n">NSURL</span> <span class="o">*</span><span class="n">storeURL</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSURL</span> <span class="nl">defaultStoreURL</span><span class="p">:</span><span class="s">@&#34;file_name.sqlite&#34;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="n">NSPersistentStoreCoordinator</span> <span class="nl">setupDefaultStoreWithModelURL</span><span class="p">:</span><span class="nb">nil</span> <span class="nl">storeURL</span><span class="p">:</span><span class="n">storeURL</span> <span class="nl">useInMemoryStore</span><span class="p">:</span><span class="nb">NO</span><span class="p">];</span></span></span></pre></td></tr></table></figure>
+<h4 id="マッピング"><a href="#%e3%83%9e%e3%83%83%e3%83%94%e3%83%b3%e3%82%b0" class="headerlink" title="マッピング"></a>マッピング</h4>
+<p>ウェブサービスからのJSONは<code>first_name</code>, <code>last_name</code>のようなスネークケースの場合が多いですが、<br>
+Objective-Cでは<code>firstName</code>, <code>lastName</code>のようにキャメルケースが主流です。<br>
+なのでスネークケースからキャメルケースへのマッピングは自動で行われます。<br>
+それ以外の特別な名前マッピングが必要な場合は各モデルスラスでmappingsをオーバライドして設定可能です。</p>
+<p><strong>!! Date, Transformableタイプはマッピング対象外です。 !!</strong></p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="c1">// just override +mappings in your NSManagedObject subclass
+</span></span></span><span class="line"><span class="cl"><span class="cp">#import &#34;User+Mappings.h&#34;
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">User</span> <span class="nl">(Mappings)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">+</span> <span class="p">(</span><span class="n">NSDictionary</span> <span class="o">*</span><span class="p">)</span><span class="nf">mappings</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="l">@{</span><span class="s">@&#34;description&#34;</span> <span class="o">:</span> <span class="s">@&#34;userDescription&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">             <span class="s">@&#34;name&#34;</span> <span class="o">:</span> <span class="s">@&#34;fullName&#34;</span><span class="l">}</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// first_name =&gt; firstNameは自動でマッピングされる。
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">@end</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSDictionary *)mappings
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (BOOL)useFindOrCreate
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (BOOL)returnsObjectsAsFaults
+</span></span></span><span class="line"><span class="cl"><span class="cm">+ (NSArray *)relationshipKeyPathsForPrefetching
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span></span></span></pre></td></tr></table></figure>
+<h4 id="テスト"><a href="#%e3%83%86%e3%82%b9%e3%83%88" class="headerlink" title="テスト"></a>テスト</h4>
+<p>HobjectiveRecordはメモリ内ストアを設定可能です。テストなどで利用すると便利です。</p>
+<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">[</span><span class="n">NSPersistentStoreCoordinator</span> <span class="nl">setupDefaultStoreWithModelURL</span><span class="p">:</span><span class="nb">nil</span> <span class="nl">storeURL</span><span class="p">:</span><span class="nb">nil</span> <span class="nl">useInMemoryStore</span><span class="p">:</span><span class="nb">YES</span><span class="p">];</span></span></span></pre></td></tr></table></figure>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2015/03/about-sobjectiverecord/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">SobjectiveRecordの紹介</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2015/03/about-sobjectiverecord-k/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">SobjectiveRecord의 소개</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="author" content="hmhv">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2019-11-24T17:30:40.000Z">
+
+<meta property="og:title" content="Sign in with Apple実装">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:site_name" content="hmhv">
+
+<title>
+Sign in with Apple実装 — hmhv
+</title>
+
+<link rel="icon" href="/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap">
+
+<script>
+(function(){try{var s=localStorage.getItem('hmhv-theme');var m=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body data-layout="post">
+  <header class="hdr">
+  <div class="site hdr-inner">
+    <a class="hdr-logo" href="/">
+      <span class="wm">hmhv</span>
+    </a>
+    <nav class="hdr-nav">
+        <a class="" href="/">Home</a>
+        <a class="" href="/archives/">Archives</a>
+        <a class="" href="/tags/">Tags</a>
+        <a class="" href="/apps/">Apps</a>
+        <a class="" href="/about/">About</a>
+      <button type="button" id="theme-toggle" class="theme-toggle theme-toggle-nav" aria-label="Toggle theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  
+
+<main class="site">
+  <div class="reader">
+    <a class="back" href="/">← back</a>
+
+    <div class="post-hd">
+      <div class="eyebrow">JOURNAL · 2019.11.24</div>
+      <h1>Sign in with Apple実装</h1>
+      <div class="post-meta">
+        <span>2019.11.24</span>
+          <span>·</span>
+          <span>6 min read</span>
+        <a class="chip" href="/tags/iOS/">#iOS</a><a class="chip" href="/tags/Sign-in-with-Apple/">#Sign in with Apple</a>
+      </div>
+    </div>
+
+    <article class="prose">
+      <h3 id="1-アプリのcapabilityでSign-in-with-Apple-を選択"><a href="#1-%e3%82%a2%e3%83%97%e3%83%aa%e3%81%aecapability%e3%81%a7Sign-in-with-Apple-%e3%82%92%e9%81%b8%e6%8a%9e" class="headerlink" title="1. アプリのcapabilityでSign in with Apple を選択"></a>1. アプリのcapabilityで<code>Sign in with Apple</code> を選択</h3>
+<ul>
+<li>Xcodeで選択</li>
+</ul>
+<p><a class="fancybox" rel="gallery0"><img src="../../../images/as-xcode.png" style="max-width: 100%"></a></p>
+<ul>
+<li>Apple Developerサイトで選択</li>
+</ul>
+<p><a class="fancybox" rel="gallery0"><img src="../../../images/as-web.png" style="max-width: 100%"></a></p>
+<h3 id="2-コード実装"><a href="#2-%e3%82%b3%e3%83%bc%e3%83%89%e5%ae%9f%e8%a3%85" class="headerlink" title="2. コード実装"></a>2. コード実装</h3>
+<ul>
+<li>Sign in with Apple用ボタン＆ハンドラ作成</li>
+</ul>
+<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">setupProviderLoginView</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">authorizationButton</span> <span class="p">=</span> <span class="n">ASAuthorizationAppleIDButton</span><span class="p">(</span><span class="n">authorizationButtonType</span><span class="p">:</span> <span class="p">.</span><span class="n">signIn</span><span class="p">,</span> <span class="n">authorizationButtonStyle</span><span class="p">:</span> <span class="p">.</span><span class="n">whiteOutline</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">authorizationButton</span><span class="p">.</span><span class="n">addTarget</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="k">#selector</span><span class="p">(</span><span class="n">handleAuthorizationAppleIDButtonPress</span><span class="p">),</span> <span class="k">for</span><span class="p">:</span> <span class="p">.</span><span class="n">touchUpInside</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">authorizationButton</span><span class="p">.</span><span class="n">cornerRadius</span> <span class="p">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl">    <span class="n">appleBaseView</span><span class="p">.</span><span class="n">addSubview</span><span class="p">(</span><span class="n">authorizationButton</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">@objc</span>
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">handleAuthorizationAppleIDButtonPress</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">appleIDProvider</span> <span class="p">=</span> <span class="n">ASAuthorizationAppleIDProvider</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">request</span> <span class="p">=</span> <span class="n">appleIDProvider</span><span class="p">.</span><span class="n">createRequest</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">request</span><span class="p">.</span><span class="n">requestedScopes</span> <span class="p">=</span> <span class="p">[.</span><span class="n">fullName</span><span class="p">,</span> <span class="p">.</span><span class="n">email</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">authorizationController</span> <span class="p">=</span> <span class="n">ASAuthorizationController</span><span class="p">(</span><span class="n">authorizationRequests</span><span class="p">:</span> <span class="p">[</span><span class="n">request</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">authorizationController</span><span class="p">.</span><span class="n">delegate</span> <span class="p">=</span> <span class="kc">self</span>
+</span></span><span class="line"><span class="cl">    <span class="n">authorizationController</span><span class="p">.</span><span class="n">presentationContextProvider</span> <span class="p">=</span> <span class="kc">self</span>
+</span></span><span class="line"><span class="cl">    <span class="n">authorizationController</span><span class="p">.</span><span class="n">performRequests</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<ul>
+<li>Sign in with Apple用Delegate実装</li>
+</ul>
+<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">extension</span> <span class="nc">LoginViewController</span><span class="p">:</span> <span class="n">ASAuthorizationControllerDelegate</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">func</span> <span class="nf">authorizationController</span><span class="p">(</span><span class="n">controller</span><span class="p">:</span> <span class="n">ASAuthorizationController</span><span class="p">,</span> <span class="n">didCompleteWithAuthorization</span> <span class="n">authorization</span><span class="p">:</span> <span class="n">ASAuthorization</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="kd">let</span> <span class="nv">appleIDCredential</span> <span class="p">=</span> <span class="n">authorization</span><span class="p">.</span><span class="n">credential</span> <span class="k">as</span><span class="p">?</span> <span class="n">ASAuthorizationAppleIDCredential</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">            <span class="kd">let</span> <span class="nv">userIdentifier</span> <span class="p">=</span> <span class="n">appleIDCredential</span><span class="p">.</span><span class="n">user</span>
+</span></span><span class="line"><span class="cl">            <span class="kd">let</span> <span class="nv">fullName</span> <span class="p">=</span> <span class="n">appleIDCredential</span><span class="p">.</span><span class="n">fullName</span>
+</span></span><span class="line"><span class="cl">            <span class="kd">let</span> <span class="nv">email</span> <span class="p">=</span> <span class="n">appleIDCredential</span><span class="p">.</span><span class="n">email</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">            <span class="bp">debugPrint</span><span class="p">(</span><span class="s">&#34;userIdentifier : </span><span class="si">\(</span><span class="n">userIdentifier</span><span class="si">)</span><span class="s">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">debugPrint</span><span class="p">(</span><span class="s">&#34;fullName : </span><span class="si">\(</span><span class="nb">String</span><span class="si">(</span><span class="n">describing</span><span class="p">:</span> <span class="n">fullName</span><span class="si">))</span><span class="s">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">debugPrint</span><span class="p">(</span><span class="s">&#34;email : </span><span class="si">\(</span><span class="nb">String</span><span class="si">(</span><span class="n">describing</span><span class="p">:</span> <span class="n">email</span><span class="si">))</span><span class="s">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="kd">func</span> <span class="nf">authorizationController</span><span class="p">(</span><span class="n">controller</span><span class="p">:</span> <span class="n">ASAuthorizationController</span><span class="p">,</span> <span class="n">didCompleteWithError</span> <span class="n">error</span><span class="p">:</span> <span class="n">Error</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">debugPrint</span><span class="p">(</span><span class="s">&#34;didCompleteWithError : </span><span class="si">\(</span><span class="n">error</span><span class="si">)</span><span class="s">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">extension</span> <span class="nc">LoginViewController</span><span class="p">:</span> <span class="n">ASAuthorizationControllerPresentationContextProviding</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">func</span> <span class="nf">presentationAnchor</span><span class="p">(</span><span class="k">for</span> <span class="n">controller</span><span class="p">:</span> <span class="n">ASAuthorizationController</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">ASPresentationAnchor</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">window</span><span class="p">!</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+<ul>
+<li>Sign in成功時のログ例</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="s2">&#34;userIdentifier : 000000.00000000000000000000000000000000.0000&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;fullName : Optional(givenName: XXXXXXX familyName: XXXXX )&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;email : Optional(\&#34;xxxxxxxxx@privaterelay.appleid.com\&#34;)&#34;</span></span></span></pre></td></tr></table></figure>
+<h3 id="3-xxxxxxxxx-privaterelay-appleid-com-へメールを送信"><a href="#3-xxxxxxxxx-privaterelay-appleid-com-%e3%81%b8%e3%83%a1%e3%83%bc%e3%83%ab%e3%82%92%e9%80%81%e4%bf%a1" class="headerlink" title="3.  xxxxxxxxx@privaterelay.appleid.com へメールを送信"></a>3.  <code>xxxxxxxxx@privaterelay.appleid.com</code> へメールを送信</h3>
+<p>こちらのメアドは以下の設定なしでは送信しても届かない</p>
+<ul>
+<li>Apple Developerサイトで設定</li>
+</ul>
+<p><a class="fancybox" rel="gallery0"><img src="../../../images/as-config1.png" style="max-width: 100%"></a></p>
+<ul>
+<li>ドメインとメアドの登録</li>
+</ul>
+<p><a class="fancybox" rel="gallery0"><img src="../../../images/as-config2.png" style="max-width: 100%"></a></p>
+<h3 id="4-Sign-out方法"><a href="#4-Sign-out%e6%96%b9%e6%b3%95" class="headerlink" title="4. Sign out方法"></a>4. Sign out方法</h3>
+<p>設定アプリ -&gt; パスワードとセキュリティ -&gt; Apple IDを使用中のApp -&gt; アプリを選択 -&gt; 停止ボタンを選択<br>
+<a href="https://stackoverflow.com/questions/58018184/how-to-revoke-sign-in-with-apple-credentials-for-a-specific-app" target="_blank" rel="noopener">https://stackoverflow.com/questions/58018184/how-to-revoke-sign-in-with-apple-credentials-for-a-specific-app</a>
+</p>
+<h3 id="参考"><a href="#%e5%8f%82%e8%80%83" class="headerlink" title="参考"></a>参考</h3>
+<p><a href="https://developer.apple.com/documentation/authenticationservices" target="_blank" rel="noopener">https://developer.apple.com/documentation/authenticationservices</a>
+<br>
+<a href="https://help.apple.com/developer-account/?lang=en#/devde676e696" target="_blank" rel="noopener">https://help.apple.com/developer-account/?lang=en#/devde676e696</a>
+</p>
+
+    </article>
+
+    
+    
+    <div class="post-nav">
+      
+        <a class="card" href="/2020/02/soft-ui-view-with-swift/">
+          <div class="pn-lbl">← newer</div>
+          <div class="pn-ttl">Soft-UI(Neumorphism)をSwiftで作って見る</div>
+        </a>
+      
+      
+        <a class="card pn-right" href="/2018/01/avplayer-seektotime/">
+          <div class="pn-lbl">older →</div>
+          <div class="pn-ttl">iosのAVPlayerでlive動画を最新に維持する方法</div>
+        </a>
+      
+    </div>
+    
+
+    <a class="back" href="/">← back to home</a>
+  </div>
+</main>
+
+  <footer class="ftr site">
+  <div class="ftr-row">
+    <div class="ftr-cr">
+      <div>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a></div>
+      <div>&copy; 2015 - 2026&nbsp;&nbsp;hmhv</div>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>
