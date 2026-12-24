@@ -1,5 +1,6 @@
 baseURL = 'https://hmhv.info/'
 title = 'hmhv'
+timeZone = 'Asia/Tokyo'
 disablePathToLower = true
 disableKinds = ['rss', 'sitemap']
 buildFuture = true

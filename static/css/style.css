@@ -102,7 +102,7 @@ body {
 
 a { color: var(--pastel-sky-d); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 
-.site { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.site { max-width: 1120px; margin: 0 auto; padding-inline: 32px; }
 .reader { max-width: 100%; margin: 0; }
 
 /* ========== HEADER ========== */
@@ -314,6 +314,7 @@ a { color: var(--pastel-sky-d); text-underline-offset: 3px; text-decoration-thic
 .prose ul, .prose ol { font-family: var(--font-jp); font-size: 18px; line-height: 1.95; color: var(--ink); padding-left: 1.4em; }
 .prose ul li, .prose ol li { margin-bottom: 0.4em; }
 .prose hr { border: none; border-top: 1px dashed var(--line); margin: 3em 0; }
+.prose h4, .prose h5 { font-family: var(--font-jp); font-weight: 700; font-size: 17px; margin: 1.4em 0 0.4em; color: var(--ink); }
 .prose a { color: var(--pastel-sky-d); text-decoration-color: var(--pastel-sky-bg); }
 .prose a:hover { text-decoration-color: var(--pastel-sky-d); }
 
