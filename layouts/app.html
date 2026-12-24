@@ -18,9 +18,10 @@
       {{ $label := index . 0 }}
       {{ with index . 1 }}
       <h2 class="app-shots-hd">{{ $label }}</h2>
-      <div class="app-shots">
+      <div class="app-shots{{ if eq $label "iPhone Duo" }} app-shots-duo{{ end }}">
         {{ range $i, $src := . }}
-        <img src="{{ $src }}" alt="{{ $page.Title }} の {{ $label }} スクリーンショット {{ add $i 1 }}" loading="lazy">
+        {{ $size := images.Config (print "static" $src) }}
+        <img src="{{ $src }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ $page.Title }} の {{ $label }} スクリーンショット {{ add $i 1 }}" loading="lazy">
         {{ end }}
       </div>
       {{ end }}
