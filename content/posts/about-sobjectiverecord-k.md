@@ -7,6 +7,7 @@ tags:
 - iOS
 - CoreData
 - SobjectiveRecord
+htmlLang: ko
 ---
 ### SobjectiveRecordとは
 

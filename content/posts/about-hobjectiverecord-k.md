@@ -7,6 +7,7 @@ tags:
 - iOS
 - CoreData
 - HobjectiveRecord
+htmlLang: ko
 ---
 ### HobjectiveRecord란
 

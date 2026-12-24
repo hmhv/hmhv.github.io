@@ -6,6 +6,7 @@ date: 2015-02-28 01:00:17
 tags:
 - CocoaPods
 - HobjectiveRecord
+htmlLang: ko
 ---
 [HobjectiveRecord](https://github.com/hmhv/HobjectiveRecord)라는 CoreData용 라이브러리를GitHub에 공개하고
 CocoaPods에도 등록한 메모

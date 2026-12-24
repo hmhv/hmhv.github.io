@@ -6,6 +6,7 @@ Hugo のブログ（テンプレートは `layouts/`、CSS・JS・画像は `sta
 
 - `content/posts/<英小文字とハイフンの名前>.md` を作る。URL は `/年/月/<名前>/`。
 - 先頭は README.md のひな形（title / categories / tags / date）。
+- 韓国語の記事は front matter に `htmlLang: ko` を書く（無ければ日本語として出る）。
 - 画像は `static/images/` に置き、`/images/...` で参照する。
 - `hugo` で書き出しが通ることを確かめる。手元で見るときは `hugo server`。
 

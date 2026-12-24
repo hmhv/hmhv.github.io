@@ -1,10 +1,13 @@
 {{ $pag := .pag }}
+{{ $byDate := .pages.ByDate }}
+{{ $from := (index $byDate 0).Date.Year }}
+{{ $to := (index $byDate.Reverse 0).Date.Year }}
 <main class="site">
 
   <div class="archive-hd">
     <div class="eyebrow-xs">{{ .eyebrow }}</div>
     <h1 class="archive-title">{{ .title }}</h1>
-    <p class="archive-sub">{{ .count }} posts · 2026 –</p>
+    <p class="archive-sub">{{ len .pages }} posts · {{ $from }}{{ if ne $from $to }} – {{ $to }}{{ end }}</p>
   </div>
 
   {{ range $pag.Pages.GroupByDate "2006" }}

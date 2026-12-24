@@ -6,6 +6,7 @@ date: 2015-02-21 07:08:25
 tags:
 - iOS
 - Objectivc-C
+htmlLang: ko
 ---
 1. `+ (void)initialize`를 이용
 2. `+ (void)load`를 이용

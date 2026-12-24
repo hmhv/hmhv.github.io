@@ -7,6 +7,7 @@ tags:
   - Swift
   - MobS
 date: 2020-05-03 10:36:42
+htmlLang: ko
 ---
 
 ## MobS란?

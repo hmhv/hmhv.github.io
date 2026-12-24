@@ -6,6 +6,7 @@ date: 2015-02-10 20:00:00
 tags:
 - iOS
 - Xcode
+htmlLang: ko
 ---
 ### CoreData 관련
 
