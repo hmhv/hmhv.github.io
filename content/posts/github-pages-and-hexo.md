@@ -6,6 +6,7 @@ date: 2015-02-01
 tags:
 - Github Pages
 - Hexo
+htmlLang: ko
 ---
 ### Github Pages 란?
 [Github Pages](https://pages.github.com/)는 [git](http://git-scm.com/book/ko/v1)호스팅 서비스로 유명한 [Github](https://github.com/)에서 제공하는 무료 웹사이트 서비스다.

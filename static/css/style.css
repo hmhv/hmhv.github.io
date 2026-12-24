@@ -447,6 +447,8 @@ a { color: var(--pastel-sky-d); text-underline-offset: 3px; text-decoration-thic
   .prose blockquote { font-size: 18px; }
   .prose pre,
   .prose figure.highlight { font-size: 13px; }
+  .prose figure.highlight > .code-scroll:first-child { padding-top: 24px; }
+  .prose figure.highlight td.code { padding-right: 20px; }
   .archive-title { font-size: 30px; }
   .arc-row { grid-template-columns: 90px 1fr; gap: 12px; }
   .arc-row .chip { grid-column: 2; justify-self: start; }
