@@ -1,3 +1,5 @@
 {{- $text := .PlainText | htmlUnescape | strings.TrimSpace -}}
 {{- $id := replaceRE `[\x00-\x1f]` "" $text | replaceRE "[\\s~`!@#$%^&*()\\-_+=\\[\\]{}|\\\\;:\"'<>,.?/]+" "-" | replaceRE `-{2,}` "-" | replaceRE `^-+|-+$` "" -}}
+{{- $dup := strings.TrimPrefix (anchorize .PlainText) .Anchor -}}
+{{- if findRE `^-\d+$` $dup }}{{ $id = print $id $dup }}{{ end -}}
 <h{{ .Level }} id="{{ $id }}"><a href="#{{ $id }}" class="headerlink" title="{{ $text }}"></a>{{ .Text }}</h{{ .Level }}>

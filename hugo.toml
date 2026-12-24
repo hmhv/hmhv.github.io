@@ -2,6 +2,7 @@ baseURL = 'https://hmhv.info/'
 title = 'hmhv'
 disablePathToLower = true
 disableKinds = ['rss', 'sitemap']
+buildFuture = true
 capitalizeListTitles = false
 
 [pagination]
