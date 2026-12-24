@@ -1,4 +1,4 @@
-<a class="card" href="{{ .RelPermalink }}">
+<a class="card" href="{{ .RelPermalink }}"{{ with .Params.htmlLang }} lang="{{ . }}"{{ end }}>
   <div class="card-meta">
     <span>{{ .Date.Format "2006.01.02" }}</span>
     <span>·</span>

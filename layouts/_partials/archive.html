@@ -15,7 +15,7 @@
       <div class="year-label">{{ .Key }}</div>
       {{ range .Pages }}
       {{ $tn := "" }}{{ with .GetTerms "tags" }}{{ $tn = (index . 0).Title }}{{ end }}
-      <a class="arc-row" href="{{ .RelPermalink }}">
+      <a class="arc-row" href="{{ .RelPermalink }}"{{ with .Params.htmlLang }} lang="{{ . }}"{{ end }}>
         <div class="d">{{ .Date.Format "2006.01.02" }}</div>
         <div class="t">{{ .Title }}</div>
         {{ if $tn }}<span class="chip">#{{ $tn }}</span>{{ else }}<span></span>{{ end }}
