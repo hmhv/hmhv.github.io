@@ -276,7 +276,7 @@ a { color: var(--pastel-sky-d); text-underline-offset: 3px; text-decoration-thic
 .prose { padding: 16px 0 40px; overflow-wrap: break-word; }
 .prose > p, .prose > ul, .prose > ol, .prose > blockquote { max-width: 800px; }
 .prose :is(h1, h2, h3, h4, h5, h6) { position: relative; scroll-margin-top: 84px; }
-.prose .headerlink::before { content: "#"; position: absolute; left: -0.8em; opacity: 0; }
+.prose .headerlink::before { content: "#" / ""; position: absolute; left: -0.8em; opacity: 0; }
 .prose :is(h1, h2, h3, h4, h5, h6):hover .headerlink::before,
 .prose .headerlink:focus-visible::before { opacity: 1; }
 .prose > table { display: block; width: max-content; max-width: 100%; overflow-x: auto; margin: 1.6em 0; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
