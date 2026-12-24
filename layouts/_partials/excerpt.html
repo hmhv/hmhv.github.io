@@ -5,9 +5,9 @@
 {{- $ex := "" -}}
 {{- $gutter := `(?s)<td class="gutter">.*?</td>` -}}
 {{- if gt (len $blocks) 2 -}}
-  {{- $ex = delimit (first 2 $blocks) "\n\n" | replaceRE `(?m)^#{1,6}\s+` "" | $.Page.RenderString (dict "display" "block") | replaceRE $gutter "" | replaceRE `<br>\s*` "" | replaceRE `<[^>]*>` "" | htmlUnescape | strings.TrimSpace -}}
+  {{- $ex = delimit (first 2 $blocks) "\n\n" | replaceRE `(?m)^#{1,6}\s+` "" | $.Page.RenderString (dict "display" "block") | replaceRE $gutter "" | replaceRE `<br>\s*` " " | replaceRE `<[^>]*>` "" | htmlUnescape | strings.TrimSpace -}}
 {{- end -}}
 {{- if not $ex -}}
-  {{- $ex = .Description | default (substr (.Content | replaceRE $gutter "" | replaceRE `<br>\s*` "" | replaceRE `<[^>]*>` "" | htmlUnescape) 0 80) -}}
+  {{- $ex = .Description | default (substr (.Content | replaceRE $gutter "" | replaceRE `<br>\s*` " " | replaceRE `<[^>]*>` "" | htmlUnescape) 0 80) -}}
 {{- end -}}
 {{- return $ex -}}
