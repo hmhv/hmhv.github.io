@@ -4,7 +4,7 @@
   <div class="archive-hd">
     <div class="eyebrow-xs">{{ .eyebrow }}</div>
     <h1 class="archive-title">{{ .title }}</h1>
-    <p class="archive-sub">{{ .count }} posts · 2026 –</p>
+    <p class="archive-sub">{{ .count }} {{ if eq .count 1 }}post{{ else }}posts{{ end }}</p>
   </div>
 
   {{ range $pag.Pages.GroupByDate "2006" }}

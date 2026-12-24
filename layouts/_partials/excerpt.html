@@ -1,12 +1,13 @@
+{{- $code := `(?s)<figure class="highlight.*?</figure>|<div class="highlight.*?</div>|<pre.*?</pre>|<table.*?</table>` -}}
 {{- $blocks := slice -}}
 {{- range split (replaceRE `\r\n` "\n" .RawContent) "\n\n" -}}
   {{- if strings.TrimSpace . }}{{ $blocks = $blocks | append . }}{{ end -}}
 {{- end -}}
 {{- $ex := "" -}}
 {{- if gt (len $blocks) 2 -}}
-  {{- $ex = delimit (first 2 $blocks) "\n\n" | replaceRE `(?m)^#{1,6}\s+` "" | $.Page.RenderString (dict "display" "block") | replaceRE `<br>\s*` "" | replaceRE `<[^>]*>` "" | htmlUnescape | strings.TrimSpace -}}
+  {{- $ex = delimit (first 2 $blocks) "\n\n" | replaceRE `(?m)^#{1,6}\s+` "" | $.Page.RenderString (dict "display" "block") | replaceRE $code "" | replaceRE `<br>\s*` "" | replaceRE `<[^>]*>` "" | htmlUnescape | strings.TrimSpace -}}
 {{- end -}}
 {{- if not $ex -}}
-  {{- $ex = .Description | default (substr (.Content | replaceRE `<br>\s*` "" | replaceRE `<[^>]*>` "" | htmlUnescape) 0 80) -}}
+  {{- $ex = .Description | default (substr (.Content | replaceRE $code "" | replaceRE `<br>\s*` "" | replaceRE `<[^>]*>` "" | htmlUnescape) 0 80) -}}
 {{- end -}}
 {{- return $ex -}}

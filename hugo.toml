@@ -1,5 +1,6 @@
 baseURL = 'https://hmhv.info/'
 title = 'hmhv'
+timeZone = 'Asia/Tokyo'
 disablePathToLower = true
 disableKinds = ['rss', 'sitemap']
 capitalizeListTitles = false
@@ -17,7 +18,7 @@ capitalizeListTitles = false
   category = 'categories'
 
 [params]
-  description = "hmhv's blog & app galary"
+  description = "hmhv's blog & app gallery"
   author = 'hmhv'
 
 [markup.goldmark.renderer]
