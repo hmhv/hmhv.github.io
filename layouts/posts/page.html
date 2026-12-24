@@ -25,13 +25,13 @@
       {{ with $newer }}
         <a class="card" href="{{ .RelPermalink }}">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl"{{ with .Params.htmlLang }} lang="{{ . }}"{{ end }}>{{ .Title }}</div>
+          <div class="pn-ttl" lang="{{ .Params.htmlLang | default "ja" }}">{{ .Title }}</div>
         </a>
       {{ else }}<span></span>{{ end }}
       {{ with $older }}
         <a class="card pn-right" href="{{ .RelPermalink }}">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl"{{ with .Params.htmlLang }} lang="{{ . }}"{{ end }}>{{ .Title }}</div>
+          <div class="pn-ttl" lang="{{ .Params.htmlLang | default "ja" }}">{{ .Title }}</div>
         </a>
       {{ else }}<span></span>{{ end }}
     </div>
