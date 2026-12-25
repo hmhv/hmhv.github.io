@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="hmhv&#39;s blog &amp; app gallery">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="website">
 
 <meta property="og:title" content="hmhv">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="hmhv&#39;s blog &amp; app gallery">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -62,7 +62,7 @@ hmhv
 
   <div class="col-list">
     
-      <a class="card" href="/2020/05/about-mobs-k/">
+      <a class="card" href="/2020/05/about-mobs-k/" lang="ko">
   <div class="card-meta">
     <span>2020.05.03</span>
     <span>·</span>
@@ -71,10 +71,7 @@ hmhv
   </div>
   <h3 class="card-title">MobS 소개</h3>
   <p class="card-excerpt">MobS란?
-MobS는 MobX
-, RxSwift
-, Combine
-로부터 인스피레이션을 얻은、__SIMPLE &amp; SAFE__을 목표로 하는 Swift 리엑티브 라이프러리 입니다.</p>
+MobS는 MobX, RxSwift, Combine로부터 인스피레이션을 얻은、 __SIMPLE &amp; SAFE__을 목표로 하는 Swift 리엑티브 라이프러리 입니다.</p>
 </a>
 
     
@@ -86,9 +83,7 @@ MobS는 MobX
     <span class="chip">#iOS</span><span class="chip">#Swift</span><span class="chip">#AssociatedObjectOwner</span><span class="chip">#objc_getAssociatedObject</span><span class="chip">#objc_setAssociatedObject</span>
   </div>
   <h3 class="card-title">AssociatedObjectOwnerでobjc_g(s)etAssociatedObjectを利用</h3>
-  <p class="card-excerpt">AssociatedObjectOwnerの利用
-12class TestClass {
-}</p>
+  <p class="card-excerpt">AssociatedObjectOwnerの利用</p>
 </a>
 
     
@@ -114,7 +109,7 @@ MobS는 MobX
   <h3 class="card-title">Soft-UI(Neumorphism)をSwiftで作って見る</h3>
   <p class="card-excerpt">Soft-UI(Neumorphism)とは
 
-New skeuomorphismというUI designの新しいトレンドっぽいSoft-UI(Neumorphism)</p>
+New skeuomorphismというUI designの新しいトレンドっぽい Soft-UI(Neumorphism)</p>
 </a>
 
     
@@ -141,9 +136,7 @@ Xcodeで選択</p>
     <span class="chip">#iOS</span><span class="chip">#AVPlayer</span>
   </div>
   <h3 class="card-title">iosのAVPlayerでlive動画を最新に維持する方法</h3>
-  <p class="card-excerpt">AVPlayer のautomaticallyWaitsToMinimizeStallingをNOにしても通信環境などによっては遅延が発生して再生される。そのときは直接seekToTime で最新にする
-12 double time = MAXFLOAT;
- [player seekToTime: CMTimeMakeWithSeconds(time, NSEC_PER_SEC)];</p>
+  <p class="card-excerpt">AVPlayer のautomaticallyWaitsToMinimizeStallingをNOにしても通信環境などによっては 遅延が発生して再生される。そのときは直接seekToTime で最新にする</p>
 </a>
 
     
@@ -155,14 +148,7 @@ Xcodeで選択</p>
     <span class="chip">#iOS</span><span class="chip">#UITextView</span>
   </div>
   <h3 class="card-title">UITextViewタップ時にlinkかの確認</h3>
-  <p class="card-excerpt">UITextViewでのタップがattributedTextでNSLinkAttributeNameを指定したリンク文のタップか確認
-1234567- (void)touchesBegan:(NSSet&lt;UITouch *&gt; *)touches withEvent:(UIEvent *)event
-{
-    if (touches.count &gt; 1) {
-        return;
-    }
-    UITouch *touch = touches.anyObject;
-    CGPoint point = [touch locationInView:self];</p>
+  <p class="card-excerpt">UITextViewでのタップがattributedTextでNSLinkAttributeNameを指定したリンク文のタップか確認</p>
 </a>
 
     
@@ -174,15 +160,7 @@ Xcodeで選択</p>
     <span class="chip">#iOS</span><span class="chip">#UITextView</span><span class="chip">#UITextDragDelegate</span>
   </div>
   <h3 class="card-title">UITextViewのDragを無効にする</h3>
-  <p class="card-excerpt">UITextViewのUITextDragDelegateのメッソド[textDraggableView: textDraggableView: itemsForDrag:dragRequest]で空配列を返すiOS10以下も対応中なら@available(iOS 11.0, *),  NS_AVAILABLE_IOS(11.0) も追加
-12345678- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    self.textView = [[UITextView alloc] initWithFrame:CGRectZero];
-    if (@available(iOS 11.0, *)) {
-        self.textView.textDragDelegate = self;
-    }
-}</p>
+  <p class="card-excerpt">UITextViewのUITextDragDelegateのメッソド[textDraggableView: textDraggableView: itemsForDrag:dragRequest]で空配列を返す iOS10以下も対応中なら@available(iOS 11.0, *),  NS_AVAILABLE_IOS(11.0) も追加</p>
 </a>
 
     
@@ -194,7 +172,7 @@ Xcodeで選択</p>
     <span class="chip">#iOS</span><span class="chip">#Crashlytics</span>
   </div>
   <h3 class="card-title">Crashlyticsへの追加情報</h3>
-  <p class="card-excerpt">Crashlyticsは入れておくだけでクラッシュ時のコールスタックが表示されるので調査に便利また追加情報も送信できる仕組みもある。
+  <p class="card-excerpt">Crashlyticsは入れておくだけでクラッシュ時のコールスタックが表示されるので調査に便利 また追加情報も送信できる仕組みもある。
 
 ユーザ情報を送る</p>
 </a>
@@ -208,7 +186,7 @@ Xcodeで選択</p>
     <span class="chip">#iOS</span><span class="chip">#Fabric</span><span class="chip">#Crashlytics</span>
   </div>
   <h3 class="card-title">Fabric、Crashlyticsでエラー</h3>
-  <p class="card-excerpt">Fabricのフレームワーク自動更新とgitブランチ移動のタイミングがよくなかった場合などFabric、Crashlytics.frameworkがちゃんとあるのにエラーになる時の解決策ld: framework not found Crashlytics
+  <p class="card-excerpt">Fabricのフレームワーク自動更新とgitブランチ移動のタイミングがよくなかった場合など Fabric、Crashlytics.frameworkがちゃんとあるのにエラーになる時の解決策 ld: framework not found Crashlytics
 
 プロジェクトからFabric、Crashlytics.frameworkを削除</p>
 </a>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="上の順で呼ばれるので必要なところに処理を入れる">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-06-18T07:24:25.000Z">
+<meta property="article:published_time" content="2015-06-17T22:24:25.000Z">
 
 <meta property="og:title" content="Objective-Cのメッセージフォワード順">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="上の順で呼ばれるので必要なところに処理を入れる">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -68,13 +68,13 @@ Objective-Cのメッセージフォワード順 — hmhv
     </div>
 
     <article class="prose">
-      <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre>resolveInstanceMethod - nono
+      <figure class="highlight plaintext"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre>resolveInstanceMethod - nono
 forwardingTargetForSelector - nono
 methodSignatureForSelector - nono
 forwardInvocation - nono
-doesNotRecognizeSelector - nono</pre></td></tr></table></figure>
+doesNotRecognizeSelector - nono</pre></td></tr></table></div></figure>
 <p>上の順で呼ばれるので必要なところに処理を入れる</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre>@interface TestObject : NSObject
+<figure class="highlight plaintext"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre>@interface TestObject : NSObject
 @end
 @implementation TestObject
 + (BOOL)resolveInstanceMethod:(SEL)sel
@@ -117,7 +117,7 @@ doesNotRecognizeSelector - nono</pre></td></tr></table></figure>
     [to performSelector:NSSelectorFromString(@&#34;nono&#34;)];
     return YES;
 }
-@end</pre></td></tr></table></figure>
+@end</pre></td></tr></table></div></figure>
 
     </article>
 
@@ -127,13 +127,13 @@ doesNotRecognizeSelector - nono</pre></td></tr></table></figure>
       
         <a class="card" href="/2015/09/about-appthinning/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">iOS9のApp Thinning簡単まとめ</div>
+          <div class="pn-ttl" lang="ja">iOS9のApp Thinning簡単まとめ</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/05/import-module-when-ios-debug/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">iOSデバッグ時のモジュールインポート</div>
+          <div class="pn-ttl" lang="ja">iOSデバッグ時のモジュールインポート</div>
         </a>
       
     </div>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="AVPlayer のautomaticallyWaitsToMinimizeStallingをNOにしても通信環境などによっては 遅延が発生して再生される。そのときは直接seekToTime で最新にする">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2018-01-17T20:57:19.000Z">
+<meta property="article:published_time" content="2018-01-17T11:57:19.000Z">
 
 <meta property="og:title" content="iosのAVPlayerでlive動画を最新に維持する方法">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="AVPlayer のautomaticallyWaitsToMinimizeStallingをNOにしても通信環境などによっては 遅延が発生して再生される。そのときは直接seekToTime で最新にする">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -70,12 +70,10 @@ iosのAVPlayerでlive動画を最新に維持する方法 — hmhv
     <article class="prose">
       <p>AVPlayer の<code>automaticallyWaitsToMinimizeStalling</code>を<code>NO</code>にしても通信環境などによっては<br>
 遅延が発生して再生される。そのときは直接<code>seekToTime </code>で最新にする</p>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"> <span class="kt">double</span> <span class="n">time</span> <span class="o">=</span> <span class="n">MAXFLOAT</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"> <span class="p">[</span><span class="n">player</span> <span class="nl">seekToTime</span><span class="p">:</span> <span class="n">CMTimeMakeWithSeconds</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">NSEC_PER_SEC</span><span class="p">)];</span></span></span></pre></td></tr></table></figure>
-<p><a href="https://developer.apple.com/documentation/avfoundation/avplayer/1643482-automaticallywaitstominimizestal" target="_blank" rel="noopener">https://developer.apple.com/documentation/avfoundation/avplayer/1643482-automaticallywaitstominimizestal</a>
-<br>
-<a href="https://stackoverflow.com/questions/13145048/hls-avplayer-on-ios-return-to-live" target="_blank" rel="noopener">https://stackoverflow.com/questions/13145048/hls-avplayer-on-ios-return-to-live</a>
-</p>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"> <span class="kt">double</span> <span class="n">time</span> <span class="o">=</span> <span class="n">MAXFLOAT</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"> <span class="p">[</span><span class="n">player</span> <span class="nl">seekToTime</span><span class="p">:</span> <span class="n">CMTimeMakeWithSeconds</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">NSEC_PER_SEC</span><span class="p">)];</span></span></span></pre></td></tr></table></div></figure>
+<p><a href="https://developer.apple.com/documentation/avfoundation/avplayer/1643482-automaticallywaitstominimizestal" target="_blank" rel="noopener">https://developer.apple.com/documentation/avfoundation/avplayer/1643482-automaticallywaitstominimizestal</a><br>
+<a href="https://stackoverflow.com/questions/13145048/hls-avplayer-on-ios-return-to-live" target="_blank" rel="noopener">https://stackoverflow.com/questions/13145048/hls-avplayer-on-ios-return-to-live</a></p>
 
     </article>
 
@@ -85,13 +83,13 @@ iosのAVPlayerでlive動画を最新に維持する方法 — hmhv
       
         <a class="card" href="/2019/11/sign-in-with-apple/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">Sign in with Apple実装</div>
+          <div class="pn-ttl" lang="ja">Sign in with Apple実装</div>
         </a>
       
       
         <a class="card pn-right" href="/2018/01/uitextview-link-check/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">UITextViewタップ時にlinkかの確認</div>
+          <div class="pn-ttl" lang="ja">UITextViewタップ時にlinkかの確認</div>
         </a>
       
     </div>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="AssociatedObjectOwnerの利用">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2020-04-27T13:15:09.000Z">
+<meta property="article:published_time" content="2020-04-27T04:15:09.000Z">
 
 <meta property="og:title" content="AssociatedObjectOwnerでobjc_g(s)etAssociatedObjectを利用">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="AssociatedObjectOwnerの利用">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -69,7 +69,7 @@ AssociatedObjectOwnerでobjc_g(s)etAssociatedObjectを利用 — hmhv
 
     <article class="prose">
       <h2 id="AssociatedObjectOwnerの利用"><a href="#AssociatedObjectOwner%e3%81%ae%e5%88%a9%e7%94%a8" class="headerlink" title="AssociatedObjectOwnerの利用"></a>AssociatedObjectOwnerの利用</h2>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">class</span> <span class="nc">TestClass</span> <span class="p">{</span>
+<figure class="highlight swift"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">class</span> <span class="nc">TestClass</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">extension</span> <span class="nc">TestClass</span><span class="p">:</span> <span class="n">AssociatedObjectOwner</span> <span class="p">{</span>
@@ -86,9 +86,9 @@ AssociatedObjectOwnerでobjc_g(s)etAssociatedObjectを利用 — hmhv
 </span></span><span class="line"><span class="cl">        <span class="kr">set</span> <span class="p">{</span> <span class="n">setAssociatedObject</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="p">&amp;</span><span class="n">TestClass</span><span class="p">.</span><span class="n">test2Key</span><span class="p">,</span> <span class="n">object</span><span class="p">:</span> <span class="n">newValue</span><span class="p">)</span> <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <h2 id="AssociatedObjectOwner定義"><a href="#AssociatedObjectOwner%e5%ae%9a%e7%be%a9" class="headerlink" title="AssociatedObjectOwner定義"></a>AssociatedObjectOwner定義</h2>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">protocol</span> <span class="nc">AssociatedObjectOwner</span><span class="p">:</span> <span class="nb">AnyObject</span> <span class="p">{</span>
+<figure class="highlight swift"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">protocol</span> <span class="nc">AssociatedObjectOwner</span><span class="p">:</span> <span class="nb">AnyObject</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kd">func</span> <span class="nf">getAssociatedObject</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;(</span><span class="n">key</span><span class="p">:</span> <span class="n">UnsafeRawPointer</span><span class="p">,</span> <span class="n">initialObject</span><span class="p">:</span> <span class="kr">@autoclosure</span> <span class="p">()</span> <span class="p">-&gt;</span> <span class="n">T</span><span class="p">)</span> <span class="p">-&gt;</span> <span class="n">T</span>
 </span></span><span class="line"><span class="cl">    <span class="kd">func</span> <span class="nf">setAssociatedObject</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;(</span><span class="n">key</span><span class="p">:</span> <span class="n">UnsafeRawPointer</span><span class="p">,</span> <span class="n">object</span><span class="p">:</span> <span class="n">T</span><span class="p">?)</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -108,7 +108,7 @@ AssociatedObjectOwnerでobjc_g(s)etAssociatedObjectを利用 — hmhv
 </span></span><span class="line"><span class="cl">        <span class="n">objc_setAssociatedObject</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">object</span><span class="p">,</span> <span class="p">.</span><span class="n">OBJC_ASSOCIATION_RETAIN_NONATOMIC</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 
     </article>
 
@@ -118,13 +118,13 @@ AssociatedObjectOwnerでobjc_g(s)etAssociatedObjectを利用 — hmhv
       
         <a class="card" href="/2020/05/about-mobs-k/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">MobS 소개</div>
+          <div class="pn-ttl" lang="ko">MobS 소개</div>
         </a>
       
       
         <a class="card pn-right" href="/2020/02/flutter-today-extension-ios/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">flutterでiosのtoday-extensionを作って見る</div>
+          <div class="pn-ttl" lang="ja">flutterでiosのtoday-extensionを作って見る</div>
         </a>
       
     </div>

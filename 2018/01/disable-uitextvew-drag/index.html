@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="UITextViewのUITextDragDelegateのメッソド[textDraggableView: textDraggableView: itemsForDrag:dragRequest]で空配列を返す iOS10以下も対応中なら …">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2018-01-10T23:47:19.000Z">
+<meta property="article:published_time" content="2018-01-10T14:47:19.000Z">
 
 <meta property="og:title" content="UITextViewのDragを無効にする">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="UITextViewのUITextDragDelegateのメッソド[textDraggableView: textDraggableView: itemsForDrag:dragRequest]で空配列を返す iOS10以下も対応中なら …">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -70,7 +70,7 @@ UITextViewのDragを無効にする — hmhv
     <article class="prose">
       <p>UITextViewのUITextDragDelegateのメッソド[textDraggableView: textDraggableView: itemsForDrag:dragRequest]で空配列を返す<br>
 iOS10以下も対応中なら<code>@available(iOS 11.0, *)</code>, <code> NS_AVAILABLE_IOS(11.0)</code> も追加</p>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidLoad</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidLoad</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nb">super</span> <span class="n">viewDidLoad</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">    <span class="nb">self</span><span class="p">.</span><span class="n">textView</span> <span class="o">=</span> <span class="p">[[</span><span class="n">UITextView</span> <span class="n">alloc</span><span class="p">]</span> <span class="nl">initWithFrame</span><span class="p">:</span><span class="n">CGRectZero</span><span class="p">];</span>
@@ -82,9 +82,8 @@ iOS10以下も対応中なら<code>@available(iOS 11.0, *)</code>, <code> NS_AVA
 </span></span><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="n">NSArray</span><span class="o">&lt;</span><span class="n">UIDragItem</span> <span class="o">*&gt;</span> <span class="o">*</span><span class="p">)</span><span class="nf">textDraggableView:</span><span class="p">(</span><span class="n">UIView</span><span class="o">&lt;</span><span class="n">UITextDraggable</span><span class="o">&gt;</span> <span class="o">*</span><span class="p">)</span><span class="nv">textDraggableView</span> <span class="nf">itemsForDrag:</span><span class="p">(</span><span class="kt">id</span><span class="o">&lt;</span><span class="n">UITextDragRequest</span><span class="o">&gt;</span><span class="p">)</span><span class="nv">dragRequest</span> <span class="n">NS_AVAILABLE_IOS</span><span class="p">(</span><span class="mf">11.0</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="l">@[]</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
-<p><a href="https://developer.apple.com/documentation/uikit/uitextdragdelegate/2890908-textdraggableview" target="_blank" rel="noopener">https://developer.apple.com/documentation/uikit/uitextdragdelegate/2890908-textdraggableview</a>
-</p>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
+<p><a href="https://developer.apple.com/documentation/uikit/uitextdragdelegate/2890908-textdraggableview" target="_blank" rel="noopener">https://developer.apple.com/documentation/uikit/uitextdragdelegate/2890908-textdraggableview</a></p>
 
     </article>
 
@@ -94,13 +93,13 @@ iOS10以下も対応中なら<code>@available(iOS 11.0, *)</code>, <code> NS_AVA
       
         <a class="card" href="/2018/01/uitextview-link-check/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">UITextViewタップ時にlinkかの確認</div>
+          <div class="pn-ttl" lang="ja">UITextViewタップ時にlinkかの確認</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/11/crashlytics-with-more-info/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">Crashlyticsへの追加情報</div>
+          <div class="pn-ttl" lang="ja">Crashlyticsへの追加情報</div>
         </a>
       
     </div>

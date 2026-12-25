@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="mitmproxy 通信内容(http(s))を覗いたり、編集したりするプログラム">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-10-03T07:07:37.000Z">
+<meta property="article:published_time" content="2015-10-02T22:07:37.000Z">
 
 <meta property="og:title" content="mitmproxyでiOS Simulatorを覗くためのメモ">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="mitmproxy 通信内容(http(s))を覗いたり、編集したりするプログラム">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -70,8 +70,7 @@ mitmproxyでiOS Simulatorを覗くためのメモ — hmhv
     <article class="prose">
       <h2 id="mitmproxy"><a href="#mitmproxy" class="headerlink" title="mitmproxy"></a>mitmproxy</h2>
 <p>通信内容(http(s))を覗いたり、編集したりするプログラム</p>
-<p><a href="https://mitmproxy.org/" target="_blank" rel="noopener">https://mitmproxy.org/</a>
-</p>
+<p><a href="https://mitmproxy.org/" target="_blank" rel="noopener">https://mitmproxy.org/</a></p>
 <p><a class="fancybox" rel="gallery0"><img src="https://mitmproxy.org/images/mitmproxy-small.png" style="max-width: 100%"></a></p>
 <blockquote>
 <p>An interactive console program that allows traffic flows to be intercepted, inspected, modified and replayed.</p>
@@ -80,31 +79,31 @@ mitmproxyでiOS Simulatorを覗くためのメモ — hmhv
 <ul>
 <li>mitmproxyのインストール</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ curl -O https://mitmproxy.org/download/osx-mitmproxy-0.13.tgz
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ curl -O https://mitmproxy.org/download/osx-mitmproxy-0.13.tgz
 </span></span><span class="line"><span class="cl">$ tar zxvf osx-mitmproxy-0.13.tgz 
 </span></span><span class="line"><span class="cl">$ mv ./mitmdump /usr/local/bin/
 </span></span><span class="line"><span class="cl">$ mv ./mitmproxy /usr/local/bin/
 </span></span><span class="line"><span class="cl">$ rm ./osx-mitmproxy-0.13.tgz 
-</span></span><span class="line"><span class="cl">$ mitmproxy</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">$ mitmproxy</span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>httpsのために証明書をインストール</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ curl -O https://raw.githubusercontent.com/ADVTOOLS/ADVTrustStore/master/iosCertTrustManager.py
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ curl -O https://raw.githubusercontent.com/ADVTOOLS/ADVTrustStore/master/iosCertTrustManager.py
 </span></span><span class="line"><span class="cl">$ chmod <span class="m">744</span> ./iosCertTrustManager.py
 </span></span><span class="line"><span class="cl">$ ./iosCertTrustManager.py -a ~/.mitmproxy/mitmproxy-ca-cert.pem
-</span></span><span class="line"><span class="cl">$ rm ./iosCertTrustManager.py </span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">$ rm ./iosCertTrustManager.py </span></span></pre></td></tr></table></div></figure>
 <h3 id="利用"><a href="#%e5%88%a9%e7%94%a8" class="headerlink" title="利用"></a>利用</h3>
 <ul>
 <li>スクリプト実行でWi-Fiネットワークのプロキシ設定をオンにしてmitmproxyを起動し、終了時にオフにする</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="cp">#!/bin/sh
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="cp">#!/bin/sh
 </span></span></span><span class="line"><span class="cl">sudo networksetup -setwebproxy Wi-Fi localhost <span class="m">8080</span>
 </span></span><span class="line"><span class="cl">sudo networksetup -setsecurewebproxy Wi-Fi localhost <span class="m">8080</span>
 </span></span><span class="line"><span class="cl">sudo networksetup -setwebproxystate Wi-Fi on
 </span></span><span class="line"><span class="cl">sudo networksetup -setsecurewebproxystate Wi-Fi on
 </span></span><span class="line"><span class="cl">mitmproxy
 </span></span><span class="line"><span class="cl">sudo networksetup -setwebproxystate Wi-Fi off
-</span></span><span class="line"><span class="cl">sudo networksetup -setsecurewebproxystate Wi-Fi off</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">sudo networksetup -setsecurewebproxystate Wi-Fi off</span></span></pre></td></tr></table></div></figure>
 
     </article>
 
@@ -114,13 +113,13 @@ mitmproxyでiOS Simulatorを覗くためのメモ — hmhv
       
         <a class="card" href="/2015/10/info-plist-for-ios9/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">iOS9からのinfo.plist</div>
+          <div class="pn-ttl" lang="ja">iOS9からのinfo.plist</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/09/hackcars-days-2015/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">HackCars Days 2015に参加</div>
+          <div class="pn-ttl" lang="ja">HackCars Days 2015に参加</div>
         </a>
       
     </div>

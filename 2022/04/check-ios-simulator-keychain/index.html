@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="何かしらの理由でiOSシミュレーターのキーチェーン情報を削除したい時のためのメモ シミュレーターのUUIDを取得">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2022-04-18T20:55:26.000Z">
+<meta property="article:published_time" content="2022-04-18T11:55:26.000Z">
 
 <meta property="og:title" content="iOSシミュレーターのキーチェーン情報削除">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="何かしらの理由でiOSシミュレーターのキーチェーン情報を削除したい時のためのメモ シミュレーターのUUIDを取得">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -70,45 +70,43 @@ iOSシミュレーターのキーチェーン情報削除 — hmhv
     <article class="prose">
       <p>何かしらの理由でiOSシミュレーターのキーチェーン情報を削除したい時のためのメモ</p>
 <h3 id="シミュレーターのUUIDを取得"><a href="#%e3%82%b7%e3%83%9f%e3%83%a5%e3%83%ac%e3%83%bc%e3%82%bf%e3%83%bc%e3%81%aeUUID%e3%82%92%e5%8f%96%e5%be%97" class="headerlink" title="シミュレーターのUUIDを取得"></a>シミュレーターのUUIDを取得</h3>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl list <span class="p">|</span> egrep <span class="s1">&#39;(Booted)&#39;</span>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl list <span class="p">|</span> egrep <span class="s1">&#39;(Booted)&#39;</span>
 </span></span><span class="line"><span class="cl">    iPhone <span class="m">13</span> Pro Max <span class="o">(</span>シミュレーターのUUID<span class="o">)</span> <span class="o">(</span>Booted<span class="o">)</span>
-</span></span><span class="line"><span class="cl">    Phone: iPhone <span class="m">13</span> Pro Max <span class="o">(</span>シミュレーターのUUID<span class="o">)</span> <span class="o">(</span>Booted<span class="o">)</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">    Phone: iPhone <span class="m">13</span> Pro Max <span class="o">(</span>シミュレーターのUUID<span class="o">)</span> <span class="o">(</span>Booted<span class="o">)</span></span></span></pre></td></tr></table></div></figure>
 <h3 id="ファイル確認"><a href="#%e3%83%95%e3%82%a1%e3%82%a4%e3%83%ab%e7%a2%ba%e8%aa%8d" class="headerlink" title="ファイル確認"></a>ファイル確認</h3>
 <p>キーチェーン情報は<code>SQLite</code>のファイルとして保存されている</p>
 <p>パス：<code>~/Library/Developer/CoreSimulator/Devices/(シミュレーターのUUID)/data/Library/Keychains</code><br>
 ファイル名：<code>keychain-2-debug.db</code></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">la ~/Library/Developer/CoreSimulator/Devices/<span class="o">(</span>シミュレーターのUUID<span class="o">)</span>/data/Library/Keychains
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">la ~/Library/Developer/CoreSimulator/Devices/<span class="o">(</span>シミュレーターのUUID<span class="o">)</span>/data/Library/Keychains
 </span></span><span class="line"><span class="cl">total <span class="m">5832</span>
 </span></span><span class="line"><span class="cl">drwxrwxrwx  <span class="m">17</span> u1  staff   544B Apr  <span class="m">8</span> 08:12 Analytics
 </span></span><span class="line"><span class="cl">-rw-------@  <span class="m">1</span> u1  staff   788K Apr <span class="m">17</span> 10:50 keychain-2-debug.db
 </span></span><span class="line"><span class="cl">-rw-------   <span class="m">1</span> u1  staff    32K Apr <span class="m">17</span> 10:49 keychain-2-debug.db-shm
-</span></span><span class="line"><span class="cl">-rw-------   <span class="m">1</span> u1  staff   1.2M Apr <span class="m">18</span> 20:50 keychain-2-debug.db-wal</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">-rw-------   <span class="m">1</span> u1  staff   1.2M Apr <span class="m">18</span> 20:50 keychain-2-debug.db-wal</span></span></pre></td></tr></table></div></figure>
 <h3 id="ファイルを開く"><a href="#%e3%83%95%e3%82%a1%e3%82%a4%e3%83%ab%e3%82%92%e9%96%8b%e3%81%8f" class="headerlink" title="ファイルを開く"></a>ファイルを開く</h3>
 <ul>
 <li>sqlite3で開く</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">sqlite3 ~/Library/Developer/CoreSimulator/Devices/<span class="o">(</span>シミュレーターのUUID<span class="o">)</span>/data/Library/Keychains/keychain-2-debug.db
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">sqlite3 ~/Library/Developer/CoreSimulator/Devices/<span class="o">(</span>シミュレーターのUUID<span class="o">)</span>/data/Library/Keychains/keychain-2-debug.db
 </span></span><span class="line"><span class="cl">SQLite version 3.37.0 2021-12-09 01:34:53
 </span></span><span class="line"><span class="cl">Enter <span class="s2">&#34;.help&#34;</span> <span class="k">for</span> usage hints.
-</span></span><span class="line"><span class="cl">sqlite&gt;</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">sqlite&gt;</span></span></pre></td></tr></table></div></figure>
 <ul>
-<li><a href="https://tableplus.com/" target="_blank" rel="noopener"><code>TablePlus</code></a>
-で開く</li>
+<li><a href="https://tableplus.com/" target="_blank" rel="noopener"><code>TablePlus</code></a>で開く</li>
 </ul>
 <blockquote>
 <p><code>TablePlus</code>のインストールは<code>brew install --cask tableplus</code></p>
 </blockquote>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">open ~/Library/Developer/CoreSimulator/Devices/<span class="o">(</span>シミュレーターのUUID<span class="o">)</span>/data/Library/Keychains/keychain-2-debug.db</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">open ~/Library/Developer/CoreSimulator/Devices/<span class="o">(</span>シミュレーターのUUID<span class="o">)</span>/data/Library/Keychains/keychain-2-debug.db</span></span></pre></td></tr></table></div></figure>
 <p><a class="fancybox" rel="gallery0"><img src="../../../images/simulator-keychain.png" style="max-width: 100%"></a></p>
 <h3 id="情報の削除"><a href="#%e6%83%85%e5%a0%b1%e3%81%ae%e5%89%8a%e9%99%a4" class="headerlink" title="情報の削除"></a>情報の削除</h3>
 <p>キーチェーン情報はテーブル<code>genp</code>に保存されて、カラム<code>agrp</code>に書き込んだアプリのバンドルIDがあるのでそこを参考に削除可能</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">rowid</span><span class="p">,</span><span class="w"> </span><span class="n">agrp</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">genp</span><span class="p">;</span></span></span></pre></td></tr></table></figure>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">genp</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">agrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;TEAMID.com.your.app.bundle.id&#39;</span><span class="p">;</span><span class="w">
+<figure class="highlight sql"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">rowid</span><span class="p">,</span><span class="w"> </span><span class="n">agrp</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">genp</span><span class="p">;</span></span></span></pre></td></tr></table></div></figure>
+<figure class="highlight sql"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">genp</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">agrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;TEAMID.com.your.app.bundle.id&#39;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="err">または</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">genp</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">agrp</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">&#39;%xxxxx%&#39;</span><span class="p">;</span></span></span></pre></td></tr></table></figure>
+</span></span></span><span class="line"><span class="cl"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">genp</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">agrp</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">&#39;%xxxxx%&#39;</span><span class="p">;</span></span></span></pre></td></tr></table></div></figure>
 <p><a class="fancybox" rel="gallery0"><img src="../../../images/simulator-keychain2.png" style="max-width: 100%"></a></p>
-<p>参考：<a href="https://stackoverflow.com/a/42564772" target="_blank" rel="noopener">https://stackoverflow.com/a/42564772</a>
-</p>
+<p>参考：<a href="https://stackoverflow.com/a/42564772" target="_blank" rel="noopener">https://stackoverflow.com/a/42564772</a></p>
 
     </article>
 
@@ -118,13 +116,13 @@ iOSシミュレーターのキーチェーン情報削除 — hmhv
       
         <a class="card" href="/2022/04/sending-push-notifications-with-cli/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">コマンドラインでiPhoneにプッシュ通知を送る方法</div>
+          <div class="pn-ttl" lang="ja">コマンドラインでiPhoneにプッシュ通知を送る方法</div>
         </a>
       
       
         <a class="card pn-right" href="/2022/04/use-asdf/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">asdfを使ってみる</div>
+          <div class="pn-ttl" lang="ja">asdfを使ってみる</div>
         </a>
       
     </div>

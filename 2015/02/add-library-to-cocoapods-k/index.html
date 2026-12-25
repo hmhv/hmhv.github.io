@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="HobjectiveRecord라는 CoreData용 라이브러리를GitHub에 공개하고 CocoaPods에도 등록한 메모 GitHub상의 파일구조">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-02-28T01:00:17.000Z">
+<meta property="article:published_time" content="2015-02-27T16:00:17.000Z">
 
 <meta property="og:title" content="자작 라이브러리를 CocoaPods에 등록">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="HobjectiveRecord라는 CoreData용 라이브러리를GitHub에 공개하고 CocoaPods에도 등록한 메모 GitHub상의 파일구조">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -68,8 +68,7 @@
     </div>
 
     <article class="prose">
-      <p><a href="https://github.com/hmhv/HobjectiveRecord" target="_blank" rel="noopener">HobjectiveRecord</a>
-라는 CoreData용 라이브러리를GitHub에 공개하고<br>
+      <p><a href="https://github.com/hmhv/HobjectiveRecord" target="_blank" rel="noopener">HobjectiveRecord</a>라는 CoreData용 라이브러리를GitHub에 공개하고<br>
 CocoaPods에도 등록한 메모</p>
 <h2 id="GitHub상의-파일구조"><a href="#GitHub%ec%83%81%ec%9d%98-%ed%8c%8c%ec%9d%bc%ea%b5%ac%ec%a1%b0" class="headerlink" title="GitHub상의 파일구조"></a>GitHub상의 파일구조</h2>
 <p><a title="folder" class="fancybox" rel="gallery0"><img src="https://qiita-image-store.s3.amazonaws.com/0/25832/47126434-e7bd-de68-7db3-16f564ae9be8.png" style="max-width: 100%"  alt="folder"></a></p>
@@ -81,19 +80,16 @@ CocoaPods에도 등록한 메모</p>
 </ul>
 <h2 id="CocoaPods에-등록-방법"><a href="#CocoaPods%ec%97%90-%eb%93%b1%eb%a1%9d-%eb%b0%a9%eb%b2%95" class="headerlink" title="CocoaPods에 등록 방법"></a>CocoaPods에 등록 방법</h2>
 <blockquote>
-<p><strong><em>예전에는 <a href="https://github.com/CocoaPods/Specs" target="_blank" rel="noopener">CocoaPodsのSpecs</a>
-에 풀리퀘스트로 했던것 같은데</em></strong><br>
+<p><strong><em>예전에는 <a href="https://github.com/CocoaPods/Specs" target="_blank" rel="noopener">CocoaPodsのSpecs</a>에 풀리퀘스트로 했던것 같은데</em></strong><br>
 <strong><em>요즘은 <code>pod trunk</code> 커멘드로 함</em></strong></p>
 </blockquote>
 <h4 id="1-podspec파일-작성"><a href="#1-podspec%ed%8c%8c%ec%9d%bc-%ec%9e%91%ec%84%b1" class="headerlink" title="1. podspec파일 작성"></a>1. <code>podspec</code>파일 작성</h4>
 <p><code>HobjectiveRecord.podspec</code>을 작성</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"> $ pod spec create HobjectiveRecord</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"> $ pod spec create HobjectiveRecord</span></span></pre></td></tr></table></div></figure>
 <h4 id="2-podspec파일-편집"><a href="#2-podspec%ed%8c%8c%ec%9d%bc-%ed%8e%b8%ec%a7%91" class="headerlink" title="2. podspec파일 편집"></a>2. <code>podspec</code>파일 편집</h4>
-<p>이것은 Fork해 온 <a href="https://github.com/supermarin/ObjectiveRecord" target="_blank" rel="noopener">ObjectiveRecord</a>
-에서 수정<br>
-상세한 내용은 <a href="http://guides.cocoapods.org/making/specs-and-specs-repo.html" target="_blank" rel="noopener">여기를 참조</a>
-</p>
-<figure class="highlight ruby"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="vi">@version</span> <span class="o">=</span> <span class="s2">&#34;0.1.4&#34;</span>
+<p>이것은 Fork해 온 <a href="https://github.com/supermarin/ObjectiveRecord" target="_blank" rel="noopener">ObjectiveRecord</a>에서 수정<br>
+상세한 내용은 <a href="http://guides.cocoapods.org/making/specs-and-specs-repo.html" target="_blank" rel="noopener">여기를 참조</a></p>
+<figure class="highlight ruby"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="vi">@version</span> <span class="o">=</span> <span class="s2">&#34;0.1.4&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="no">Pod</span><span class="o">::</span><span class="no">Spec</span><span class="o">.</span><span class="n">new</span> <span class="k">do</span> <span class="o">|</span><span class="n">s</span><span class="o">|</span>
 </span></span><span class="line"><span class="cl">  <span class="n">s</span><span class="o">.</span><span class="n">name</span>         <span class="o">=</span> <span class="s2">&#34;HobjectiveRecord&#34;</span>
 </span></span><span class="line"><span class="cl">  <span class="n">s</span><span class="o">.</span><span class="n">version</span>      <span class="o">=</span> <span class="vi">@version</span>
@@ -106,22 +102,20 @@ CocoaPods에도 등록한 메모</p>
 </span></span><span class="line"><span class="cl">  <span class="n">s</span><span class="o">.</span><span class="n">framework</span>  <span class="o">=</span> <span class="s1">&#39;CoreData&#39;</span>
 </span></span><span class="line"><span class="cl">  <span class="n">s</span><span class="o">.</span><span class="n">requires_arc</span> <span class="o">=</span> <span class="kp">true</span>
 </span></span><span class="line"><span class="cl">  <span class="n">s</span><span class="o">.</span><span class="n">ios</span><span class="o">.</span><span class="n">deployment_target</span> <span class="o">=</span> <span class="s1">&#39;6.0&#39;</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="k">end</span></span></span></pre></td></tr></table></div></figure>
 <h4 id="3-podspec파일-체크"><a href="#3-podspec%ed%8c%8c%ec%9d%bc-%ec%b2%b4%ed%81%ac" class="headerlink" title="3. podspec파일 체크"></a>3. <code>podspec</code>파일 체크</h4>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod spec lint</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod spec lint</span></span></pre></td></tr></table></div></figure>
 <h4 id="4-유저-등록-컴퓨터-등록"><a href="#4-%ec%9c%a0%ec%a0%80-%eb%93%b1%eb%a1%9d-%ec%bb%b4%ed%93%a8%ed%84%b0-%eb%93%b1%eb%a1%9d" class="headerlink" title="4. 유저 등록(컴퓨터 등록?)"></a>4. 유저 등록(컴퓨터 등록?)</h4>
-<p>상세한 내용은 <a href="http://guides.cocoapods.org/making/getting-setup-with-trunk.html" target="_blank" rel="noopener">여기를 참조</a>
-</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod trunk register your@email.com <span class="s1">&#39;your name&#39;</span> --description<span class="o">=</span><span class="s1">&#39;my macbook&#39;</span></span></span></pre></td></tr></table></figure>
+<p>상세한 내용은 <a href="http://guides.cocoapods.org/making/getting-setup-with-trunk.html" target="_blank" rel="noopener">여기를 참조</a></p>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod trunk register your@email.com <span class="s1">&#39;your name&#39;</span> --description<span class="o">=</span><span class="s1">&#39;my macbook&#39;</span></span></span></pre></td></tr></table></div></figure>
 <h4 id="5-등록-확인"><a href="#5-%eb%93%b1%eb%a1%9d-%ed%99%95%ec%9d%b8" class="headerlink" title="5. 등록 확인"></a>5. 등록 확인</h4>
 <p>등록한 멜주소로 확인 메일을 확인하여 등록을 완료<br>
 이후 아래의 커멘드로 터미널에서도 확인 가능</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod trunk me</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod trunk me</span></span></pre></td></tr></table></div></figure>
 <h4 id="6-podspec파일-푸시"><a href="#6-podspec%ed%8c%8c%ec%9d%bc-%ed%91%b8%ec%8b%9c" class="headerlink" title="6. podspec파일 푸시"></a>6. <code>podspec</code>파일 푸시</h4>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod trunk push</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">$ pod trunk push</span></span></pre></td></tr></table></div></figure>
 <p>이것으로 작성한 <code>podspec</code>파일이 <code>podspec.json</code>파일로 변화되어<br>
-<a href="https://github.com/CocoaPods/Specs" target="_blank" rel="noopener">CocoaPods의Specs</a>
-에 등록됨.</p>
+<a href="https://github.com/CocoaPods/Specs" target="_blank" rel="noopener">CocoaPods의Specs</a>에 등록됨.</p>
 <p>이제 라이브러리를 사용하고자 하는 프로젝트의 <code>Podfile</code>에 <code>pod 'HobjectiveRecord'</code>를 추가하면 이용가능하게 됨</p>
 <blockquote>
 <p><strong><em>버젼업도 위의 등록 방법과 동일</em></strong></p>
@@ -135,13 +129,13 @@ CocoaPods에도 등록한 메모</p>
       
         <a class="card" href="/2015/02/add-library-to-cocoapods/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">自作ライブラリをCocoaPodsへ登録</div>
+          <div class="pn-ttl" lang="ja">自作ライブラリをCocoaPodsへ登録</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/02/autolayout-waring-of-uitableviewcell/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">UITableViewCellのAutoLayoutの警告と回避策</div>
+          <div class="pn-ttl" lang="ja">UITableViewCellのAutoLayoutの警告と回避策</div>
         </a>
       
     </div>

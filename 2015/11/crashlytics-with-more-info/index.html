@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="Crashlyticsは入れておくだけでクラッシュ時のコールスタックが表示されるので調査に便利 また追加情報も送信できる仕組みもある。 ユーザ情報を送る">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-11-23T21:48:43.000Z">
+<meta property="article:published_time" content="2015-11-23T12:48:43.000Z">
 
 <meta property="og:title" content="Crashlyticsへの追加情報">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="Crashlyticsは入れておくだけでクラッシュ時のコールスタックが表示されるので調査に便利 また追加情報も送信できる仕組みもある。 ユーザ情報を送る">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -71,7 +71,7 @@ Crashlyticsへの追加情報 — hmhv
       <p>Crashlyticsは入れておくだけでクラッシュ時のコールスタックが表示されるので調査に便利<br>
 また追加情報も送信できる仕組みもある。</p>
 <h3 id="1-ユーザ情報を送る"><a href="#1-%e3%83%a6%e3%83%bc%e3%82%b6%e6%83%85%e5%a0%b1%e3%82%92%e9%80%81%e3%82%8b" class="headerlink" title="1. ユーザ情報を送る"></a>1. ユーザ情報を送る</h3>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="cp">#import &lt;Crashlytics/Crashlytics.h&gt;
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="cp">#import &lt;Crashlytics/Crashlytics.h&gt;
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">testMethod2</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
@@ -80,13 +80,13 @@ Crashlyticsへの追加情報 — hmhv
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="nl">setUserName</span><span class="p">:</span><span class="s">@&#34;test user&#34;</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="n">crash</span><span class="p">];</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>結果</li>
 </ul>
 <p><a class="fancybox" rel="gallery0"><img src="https://qiita-image-store.s3.amazonaws.com/0/25832/09ddd1bd-c0ab-aa93-2a8a-058bf6b42b44.png" style="max-width: 100%"></a></p>
 <h3 id="2-Key-Valueで送る"><a href="#2-Key-Value%e3%81%a7%e9%80%81%e3%82%8b" class="headerlink" title="2. Key,Valueで送る"></a>2. Key,Valueで送る</h3>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">testMethod2</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">testMethod2</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="nl">setBoolValue</span><span class="p">:</span><span class="nb">YES</span> <span class="nl">forKey</span><span class="p">:</span><span class="s">@&#34;boolLog&#34;</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="nl">setFloatValue</span><span class="p">:</span><span class="mf">0.12345</span> <span class="nl">forKey</span><span class="p">:</span><span class="s">@&#34;floatLog&#34;</span><span class="p">];</span>
@@ -94,40 +94,37 @@ Crashlyticsへの追加情報 — hmhv
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="nl">setObjectValue</span><span class="p">:</span><span class="s">@&#34;objectValue..test&#34;</span> <span class="nl">forKey</span><span class="p">:</span><span class="s">@&#34;objectLog&#34;</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="n">crash</span><span class="p">];</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>結果</li>
 </ul>
 <p><a class="fancybox" rel="gallery0"><img src="https://qiita-image-store.s3.amazonaws.com/0/25832/b71b2b63-7f7d-e11c-3e9e-b93398368ecd.png" style="max-width: 100%"></a></p>
 <h3 id="3-ログ情報を送る"><a href="#3-%e3%83%ad%e3%82%b0%e6%83%85%e5%a0%b1%e3%82%92%e9%80%81%e3%82%8b" class="headerlink" title="3. ログ情報を送る"></a>3. ログ情報を送る</h3>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">testMethod2</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">testMethod2</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">CLS_LOG</span><span class="p">(</span><span class="s">@&#34;CLS_LOG for Dict %@&#34;</span><span class="p">,</span> <span class="l">@{</span><span class="s">@&#34;key1&#34;</span><span class="o">:</span><span class="s">@&#34;value1&#34;</span><span class="p">,</span> <span class="s">@&#34;key2&#34;</span><span class="o">:</span><span class="s">@&#34;value2&#34;</span><span class="p">,</span> <span class="s">@&#34;key3&#34;</span><span class="o">:</span><span class="s">@&#34;value3&#34;</span><span class="l">}</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="n">crash</span><span class="p">];</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>結果</li>
 </ul>
 <p><a class="fancybox" rel="gallery0"><img src="https://qiita-image-store.s3.amazonaws.com/0/25832/1f18738b-f988-0f26-1f01-6810a39da456.png" style="max-width: 100%"></a></p>
 <h3 id="4-NSException以外のカスタム例外を送る"><a href="#4-NSException%e4%bb%a5%e5%a4%96%e3%81%ae%e3%82%ab%e3%82%b9%e3%82%bf%e3%83%a0%e4%be%8b%e5%a4%96%e3%82%92%e9%80%81%e3%82%8b" class="headerlink" title="4. NSException以外のカスタム例外を送る"></a>4. NSException以外のカスタム例外を送る</h3>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">testMethod2</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">testMethod2</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="nl">recordCustomExceptionName</span><span class="p">:</span><span class="s">@&#34;customEx...&#34;</span> <span class="nl">reason</span><span class="p">:</span><span class="s">@&#34;custom_reason..&#34;</span> <span class="nl">frameArray</span><span class="p">:</span><span class="l">@[</span><span class="p">[</span><span class="n">CLSStackFrame</span> <span class="nl">stackFrameWithAddress</span><span class="p">:</span><span class="mi">1234567</span><span class="p">]</span><span class="l">]</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="p">[[</span><span class="n">Crashlytics</span> <span class="n">sharedInstance</span><span class="p">]</span> <span class="n">crash</span><span class="p">];</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>結果</li>
 </ul>
 <p><a class="fancybox" rel="gallery0"><img src="https://qiita-image-store.s3.amazonaws.com/0/25832/3ffa7e4b-1878-d778-7d48-8b785015603c.png" style="max-width: 100%"></a></p>
 <p>参考：<br>
-<a href="http://support.crashlytics.com/knowledgebase/articles/92519-how-do-i-use-logging-" target="_blank" rel="noopener">http://support.crashlytics.com/knowledgebase/articles/92519-how-do-i-use-logging-</a>
-<br>
-<a href="http://support.crashlytics.com/knowledgebase/articles/92520-how-do-i-use-custom-keys-" target="_blank" rel="noopener">http://support.crashlytics.com/knowledgebase/articles/92520-how-do-i-use-custom-keys-</a>
-<br>
-<a href="http://support.crashlytics.com/knowledgebase/articles/92521-how-do-i-set-user-information-" target="_blank" rel="noopener">http://support.crashlytics.com/knowledgebase/articles/92521-how-do-i-set-user-information-</a>
-</p>
+<a href="http://support.crashlytics.com/knowledgebase/articles/92519-how-do-i-use-logging-" target="_blank" rel="noopener">http://support.crashlytics.com/knowledgebase/articles/92519-how-do-i-use-logging-</a><br>
+<a href="http://support.crashlytics.com/knowledgebase/articles/92520-how-do-i-use-custom-keys-" target="_blank" rel="noopener">http://support.crashlytics.com/knowledgebase/articles/92520-how-do-i-use-custom-keys-</a><br>
+<a href="http://support.crashlytics.com/knowledgebase/articles/92521-how-do-i-set-user-information-" target="_blank" rel="noopener">http://support.crashlytics.com/knowledgebase/articles/92521-how-do-i-set-user-information-</a></p>
 
     </article>
 
@@ -137,13 +134,13 @@ Crashlyticsへの追加情報 — hmhv
       
         <a class="card" href="/2018/01/disable-uitextvew-drag/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">UITextViewのDragを無効にする</div>
+          <div class="pn-ttl" lang="ja">UITextViewのDragを無効にする</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/11/fabric-and-crashlytics/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">Fabric、Crashlyticsでエラー</div>
+          <div class="pn-ttl" lang="ja">Fabric、Crashlyticsでエラー</div>
         </a>
       
     </div>

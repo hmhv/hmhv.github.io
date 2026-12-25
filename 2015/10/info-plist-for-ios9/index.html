@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="通信先がhttps(TLSv1.2)未対応時">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-10-07T21:14:49.000Z">
+<meta property="article:published_time" content="2015-10-07T12:14:49.000Z">
 
 <meta property="og:title" content="iOS9からのinfo.plist">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="通信先がhttps(TLSv1.2)未対応時">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -71,30 +71,29 @@ iOS9からのinfo.plist — hmhv
       <ul>
 <li>通信先がhttps(TLSv1.2)未対応時</li>
 </ul>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>NSAppTransportSecurity<span class="nt">&lt;/key&gt;</span>
+<figure class="highlight xml"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>NSAppTransportSecurity<span class="nt">&lt;/key&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;dict&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;key&gt;</span>NSAllowsArbitraryLoads<span class="nt">&lt;/key&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;true/&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/dict&gt;</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/dict&gt;</span></span></span></pre></td></tr></table></div></figure>
 <p>詳細：<br>
-<a href="https://developer.apple.com/library/prerelease/ios/technotes/App-Transport-Security-Technote/" target="_blank" rel="noopener">App-Transport-Security-Technote</a>
-</p>
+<a href="https://developer.apple.com/library/prerelease/ios/technotes/App-Transport-Security-Technote/" target="_blank" rel="noopener">App-Transport-Security-Technote</a></p>
 <ul>
 <li>canOpenURLを使うために</li>
 </ul>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>LSApplicationQueriesSchemes<span class="nt">&lt;/key&gt;</span>
+<figure class="highlight xml"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>LSApplicationQueriesSchemes<span class="nt">&lt;/key&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;array&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;string&gt;</span>scheme<span class="nt">&lt;/string&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/array&gt;</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/array&gt;</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>iPadのSplit Viewに対応しないように</li>
 </ul>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>UIRequiresFullScreen<span class="nt">&lt;/key&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;true/&gt;</span></span></span></pre></td></tr></table></figure>
+<figure class="highlight xml"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>UIRequiresFullScreen<span class="nt">&lt;/key&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;true/&gt;</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>3D Touchでホーム画面のアイコンにメニューを追加のために</li>
 </ul>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>UIApplicationShortcutItems<span class="nt">&lt;/key&gt;</span>
+<figure class="highlight xml"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nt">&lt;key&gt;</span>UIApplicationShortcutItems<span class="nt">&lt;/key&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;array&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;dict&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="nt">&lt;key&gt;</span>UIApplicationShortcutItemIconType<span class="nt">&lt;/key&gt;</span>
@@ -109,7 +108,7 @@ iOS9からのinfo.plist — hmhv
 </span></span><span class="line"><span class="cl">            <span class="nt">&lt;string&gt;</span>value1<span class="nt">&lt;/string&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="nt">&lt;/dict&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;/dict&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/array&gt;</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/array&gt;</span></span></span></pre></td></tr></table></div></figure>
 
     </article>
 
@@ -119,13 +118,13 @@ iOS9からのinfo.plist — hmhv
       
         <a class="card" href="/2015/10/3d-touch-on-ios9/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">iOS9からの3D Touch実装の簡単メモ</div>
+          <div class="pn-ttl" lang="ja">iOS9からの3D Touch実装の簡単メモ</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/10/mitmproxy-with-ios-simulator/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">mitmproxyでiOS Simulatorを覗くためのメモ</div>
+          <div class="pn-ttl" lang="ja">mitmproxyでiOS Simulatorを覗くためのメモ</div>
         </a>
       
     </div>

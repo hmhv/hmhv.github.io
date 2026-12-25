@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="App Thinningとは App Storeからダウンロードするアプリのサイズを小さくすること。">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-09-15T17:26:21.000Z">
+<meta property="article:published_time" content="2015-09-15T08:26:21.000Z">
 
 <meta property="og:title" content="iOS9のApp Thinning簡単まとめ">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="App Thinningとは App Storeからダウンロードするアプリのサイズを小さくすること。">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -93,17 +93,14 @@ iOS9のApp Thinning簡単まとめ — hmhv
 <p>端末で必要な時にリソースをダウンロードさせる。</p>
 </blockquote>
 <h4 id="slicing詳細"><a href="#slicing%e8%a9%b3%e7%b4%b0" class="headerlink" title="slicing詳細"></a>slicing詳細</h4>
-<p>例えば、image.png, <a href="mailto:image@2x.png">image@2x.png</a>
-, <a href="mailto:image@3x.png">image@3x.png</a>
-の三つのイメージファイルがアプリに含まれている場合、<br>
+<p>例えば、image.png, <a href="mailto:image@2x.png">image@2x.png</a>, <a href="mailto:image@3x.png">image@3x.png</a>の三つのイメージファイルがアプリに含まれている場合、<br>
 今までは全端末に三つのファイルすべてがダウンロードされていたが、slicingによって<br>
 iPhone4以前の非Retina端末にはimage.pngのみ、<br>
 iPhone6+端末にはimage@3x.pngのみ、<br>
 それ以外のRetina端末にはimage@2x.pngのみがダウンロードされるようになる。</p>
 <p>アプリ開発者はイメージファイルの管理をアセットで行うだけでそれ以外の面倒はApp Store側がすべて行う。</p>
 <h4 id="bitcode詳細"><a href="#bitcode%e8%a9%b3%e7%b4%b0" class="headerlink" title="bitcode詳細"></a>bitcode詳細</h4>
-<p>例えるなら<a href="https://ja.wikipedia.org/wiki/%E5%AE%9F%E8%A1%8C%E6%99%82%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%A9" target="_blank" rel="noopener">JIT（Just-In-Time Compiler、JITコンパイラ）</a>
-に似ってるかな、、<br>
+<p>例えるなら<a href="https://ja.wikipedia.org/wiki/%E5%AE%9F%E8%A1%8C%E6%99%82%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%A9" target="_blank" rel="noopener">JIT（Just-In-Time Compiler、JITコンパイラ）</a>に似ってるかな、、<br>
 今までは開発者がApp Storeに完全な実行ファイルをアップしていたが、bitcodeという中間ファイルをアップすることで<br>
 各端末(例えば、32bit, 64bit, Apple Watchなど)に最適化されたアプリをApp Store側で作ってくれる。</p>
 <p>現在(Xcode7GMseed)のiOSアプリでbitcodeはデフォルトでONだが必須ではない。(watchOSアプリは必須)<br>
@@ -125,7 +122,7 @@ iPhone6+端末にはimage@3x.pngのみ、<br>
 <a title="folder" class="fancybox" rel="gallery0"><img src="https://developer.apple.com/library/prerelease/ios/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/Art/ODR_asset_tag_completion_2x.png" style="max-width: 100%"  alt="folder"></a><br>
 <a title="folder" class="fancybox" rel="gallery0"><img src="https://developer.apple.com/library/prerelease/ios/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/Art/ODR_asset_tag_completion_file_2x.png" style="max-width: 100%"  alt="folder"></a><br>
 4.  必要になったら<code>NSBundleResourceRequest</code>クラスでダウンロード</p>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">downloadOnDemendResource</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">downloadOnDemendResource</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">__weak</span> <span class="k">typeof</span><span class="p">(</span><span class="nb">self</span><span class="p">)</span> <span class="n">wself</span> <span class="o">=</span> <span class="nb">self</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -154,11 +151,9 @@ iPhone6+端末にはimage@3x.pngのみ、<br>
 </span></span></span><span class="line"><span class="cl">            <span class="p">}];</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}];</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
-<p><a href="https://developer.apple.com/library/prerelease/ios/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/index.html" target="_blank" rel="noopener">参考：On-Demand Resources Essentials</a>
-<br>
-<a href="https://developer.apple.com/library/prerelease/ios/documentation/IDEs/Conceptual/AppDistributionGuide/AppThinning/AppThinning.html" target="_blank" rel="noopener">参考：App Thinning (iOS, watchOS)</a>
-</p>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
+<p><a href="https://developer.apple.com/library/prerelease/ios/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/index.html" target="_blank" rel="noopener">参考：On-Demand Resources Essentials</a><br>
+<a href="https://developer.apple.com/library/prerelease/ios/documentation/IDEs/Conceptual/AppDistributionGuide/AppThinning/AppThinning.html" target="_blank" rel="noopener">参考：App Thinning (iOS, watchOS)</a></p>
 
     </article>
 
@@ -168,13 +163,13 @@ iPhone6+端末にはimage@3x.pngのみ、<br>
       
         <a class="card" href="/2015/09/about-searchapis/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">iOS9のSearch APIs簡単まとめ</div>
+          <div class="pn-ttl" lang="ja">iOS9のSearch APIs簡単まとめ</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/06/objectivec-message-forward/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">Objective-Cのメッセージフォワード順</div>
+          <div class="pn-ttl" lang="ja">Objective-Cのメッセージフォワード順</div>
         </a>
       
     </div>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="&#43; (void)initializeを利用 &#43; (void)loadを利用 __attribute__((constructor))を利用 ＊こちらの説明は動的ロードなどによる挙動は考慮してないです">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-02-21T07:08:25.000Z">
+<meta property="article:published_time" content="2015-02-20T22:08:25.000Z">
 
 <meta property="og:title" content="Objective-Cのクラス初期化">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="&#43; (void)initializeを利用 &#43; (void)loadを利用 __attribute__((constructor))を利用 ＊こちらの説明は動的ロードなどによる挙動は考慮してないです">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -83,7 +83,7 @@ Objective-Cのクラス初期化 — hmhv
 <ul>
 <li>サブクラスで<code>+ (void)initialize</code>を実装しないとスーパークラスの<code>+ (void)initialize</code>が呼ばれるので複数呼ばれる前提で実装する</li>
 </ul>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@interface</span> <span class="nc">Parent</span> : <span class="nc">NSObject</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@interface</span> <span class="nc">Parent</span> : <span class="nc">NSObject</span>
 </span></span><span class="line"><span class="cl"><span class="k">@end</span>
 </span></span><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Parent</span>
 </span></span><span class="line"><span class="cl"><span class="c1">// このinitializeはParentクラスとChildクラスが最初に使われる時に
@@ -106,11 +106,11 @@ Objective-Cのクラス初期化 — hmhv
 </span></span><span class="line"><span class="cl"><span class="k">@interface</span> <span class="nc">Child</span> : <span class="nc">Parent</span>
 </span></span><span class="line"><span class="cl"><span class="k">@end</span>
 </span></span><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Child</span>
-</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li><code>+ (void)initialize</code>は各クラスで一度しか呼ばれないのでクラス本体でのみ実装してカテゴリでは実装しない</li>
 </ul>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Parent</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Parent</span>
 </span></span><span class="line"><span class="cl"><span class="p">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">initialize</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">NSLog</span><span class="p">(</span><span class="s">@&#34;initialize %@&#34;</span><span class="p">,</span> <span class="p">[</span><span class="nb">self</span> <span class="k">class</span><span class="p">]);</span>
@@ -123,30 +123,30 @@ Objective-Cのクラス初期化 — hmhv
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">NSLog</span><span class="p">(</span><span class="s">@&#34;initialize %@&#34;</span><span class="p">,</span> <span class="p">[</span><span class="nb">self</span> <span class="k">class</span><span class="p">]);</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>クラスがプログラム内で利用されなければ呼ばれない</li>
 </ul>
 <h3 id="2-void-loadを利用"><a href="#2-void-load%e3%82%92%e5%88%a9%e7%94%a8" class="headerlink" title="2. &#43; (void)loadを利用"></a>2. <code>+ (void)load</code>を利用</h3>
-<h4 id="呼ばれるタイミング"><a href="#%e5%91%bc%e3%81%b0%e3%82%8c%e3%82%8b%e3%82%bf%e3%82%a4%e3%83%9f%e3%83%b3%e3%82%b0" class="headerlink" title="呼ばれるタイミング"></a>呼ばれるタイミング</h4>
+<h4 id="呼ばれるタイミング-1"><a href="#%e5%91%bc%e3%81%b0%e3%82%8c%e3%82%8b%e3%82%bf%e3%82%a4%e3%83%9f%e3%83%b3%e3%82%b0-1" class="headerlink" title="呼ばれるタイミング"></a>呼ばれるタイミング</h4>
 <ul>
 <li>クラスがメモリにロードされた直後、main関数が呼ばれる前</li>
 </ul>
-<h4 id="注意点"><a href="#%e6%b3%a8%e6%84%8f%e7%82%b9" class="headerlink" title="注意点"></a>注意点</h4>
+<h4 id="注意点-1"><a href="#%e6%b3%a8%e6%84%8f%e7%82%b9-1" class="headerlink" title="注意点"></a>注意点</h4>
 <ul>
 <li>他のクラスはまだロードされてない可能性があるので他のクラスは利用しない</li>
 </ul>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Parent</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Parent</span>
 </span></span><span class="line"><span class="cl"><span class="p">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">load</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="c1">// NG !!
 </span></span></span><span class="line"><span class="cl">    <span class="n">OtherClass</span> <span class="o">*</span><span class="n">otherClass</span> <span class="o">=</span> <span class="p">[</span><span class="n">OtherClass</span> <span class="n">new</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></div></figure>
 <ul>
 <li>クラス本体とカテゴリで複数実装すると全て呼ばれる</li>
 </ul>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Parent</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@implementation</span> <span class="nc">Parent</span>
 </span></span><span class="line"><span class="cl"><span class="p">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">load</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">NSLog</span><span class="p">(</span><span class="s">@&#34;load&#34;</span><span class="p">);</span>
@@ -165,13 +165,13 @@ Objective-Cのクラス初期化 — hmhv
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">NSLog</span><span class="p">(</span><span class="s">@&#34;load by category2&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="k">@end</span></span></span></pre></td></tr></table></div></figure>
 <h3 id="3-attribute-constructor-を利用"><a href="#3-attribute-constructor-%e3%82%92%e5%88%a9%e7%94%a8" class="headerlink" title="3. __attribute__((constructor))を利用"></a>3. <code>__attribute__((constructor))</code>を利用</h3>
-<h4 id="呼ばれるタイミング"><a href="#%e5%91%bc%e3%81%b0%e3%82%8c%e3%82%8b%e3%82%bf%e3%82%a4%e3%83%9f%e3%83%b3%e3%82%b0" class="headerlink" title="呼ばれるタイミング"></a>呼ばれるタイミング</h4>
+<h4 id="呼ばれるタイミング-2"><a href="#%e5%91%bc%e3%81%b0%e3%82%8c%e3%82%8b%e3%82%bf%e3%82%a4%e3%83%9f%e3%83%b3%e3%82%b0-2" class="headerlink" title="呼ばれるタイミング"></a>呼ばれるタイミング</h4>
 <ul>
 <li>main関数が呼ばれる直前、全クラスがロード済み</li>
 </ul>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@interface</span> <span class="nc">Parent</span> : <span class="nc">NSObject</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="k">@interface</span> <span class="nc">Parent</span> : <span class="nc">NSObject</span>
 </span></span><span class="line"><span class="cl"><span class="k">@end</span>
 </span></span><span class="line"><span class="cl"> 
 </span></span><span class="line"><span class="cl"><span class="n">__attribute__</span><span class="p">((</span><span class="n">constructor</span><span class="p">))</span>
@@ -206,19 +206,18 @@ Objective-Cのクラス初期化 — hmhv
 </span></span></span><span class="line"><span class="cl"><span class="c1">// load
 </span></span></span><span class="line"><span class="cl"><span class="c1">// initialize_class
 </span></span></span><span class="line"><span class="cl"><span class="c1">// initialize Parent
-</span></span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="o">&lt;</span><span class="nl">Parent</span><span class="p">:</span> <span class="mi">0</span><span class="n">xXXXXXXXXXXX</span><span class="o">&gt;</span></span></span></pre></td></tr></table></figure>
-<h4 id="注意点"><a href="#%e6%b3%a8%e6%84%8f%e7%82%b9" class="headerlink" title="注意点"></a>注意点</h4>
+</span></span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="o">&lt;</span><span class="nl">Parent</span><span class="p">:</span> <span class="mi">0</span><span class="n">xXXXXXXXXXXX</span><span class="o">&gt;</span></span></span></pre></td></tr></table></div></figure>
+<h4 id="注意点-2"><a href="#%e6%b3%a8%e6%84%8f%e7%82%b9-2" class="headerlink" title="注意点"></a>注意点</h4>
 <ul>
 <li>
 <p>これは正確に言うとObjective-Cの機能ではなくGCC提供の関数属性機能です。</p>
-<p><a href="https://gcc.gnu.org/onlinedocs/gcc/Function-Attributes.html" target="_blank" rel="noopener">GCC - Declaring Attributes of Functions</a>
-</p>
+<p><a href="https://gcc.gnu.org/onlinedocs/gcc/Function-Attributes.html" target="_blank" rel="noopener">GCC - Declaring Attributes of Functions</a></p>
 </li>
 <li>
 <p>複数の<code>__attribute__((constructor))</code>は優先度を指定して呼ばれる順番を指定可能</p>
 </li>
 </ul>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="n">__attribute__</span><span class="p">((</span><span class="n">constructor</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="n">__attribute__</span><span class="p">((</span><span class="n">constructor</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
 </span></span><span class="line"><span class="cl"><span class="k">static</span> <span class="kt">void</span> <span class="n">initialize_class2</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">NSLog</span><span class="p">(</span><span class="s">@&#34;initialize_class 2&#34;</span><span class="p">);</span>
@@ -239,9 +238,8 @@ Objective-Cのクラス初期化 — hmhv
 </span></span><span class="line"><span class="cl"><span class="c1">// ログは以下のように表示される
 </span></span></span><span class="line"><span class="cl"><span class="c1">// initialize_class 1
 </span></span></span><span class="line"><span class="cl"><span class="c1">// initialize_class 2
-</span></span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">initialize_class</span> <span class="mi">3</span></span></span></pre></td></tr></table></figure>
-<p><em>＊こちらの内容は<a href="http://qiita.com/hongmhoon/items/f450e92da47b085c9e39" target="_blank" rel="noopener">Qiita</a>
-にも投稿されています。</em></p>
+</span></span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">initialize_class</span> <span class="mi">3</span></span></span></pre></td></tr></table></div></figure>
+<p><em>＊こちらの内容は<a href="http://qiita.com/hongmhoon/items/f450e92da47b085c9e39" target="_blank" rel="noopener">Qiita</a>にも投稿されています。</em></p>
 
     </article>
 
@@ -251,13 +249,13 @@ Objective-Cのクラス初期化 — hmhv
       
         <a class="card" href="/2015/02/objectivec-class-initialize-k/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">Objective-C의 클래스 초기화</div>
+          <div class="pn-ttl" lang="ko">Objective-C의 클래스 초기화</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/02/xcode-launch-arguments/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">Xcodeの有用な起動時引数</div>
+          <div class="pn-ttl" lang="ja">Xcodeの有用な起動時引数</div>
         </a>
       
     </div>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="iOSシミュレータの設定アプリには「日付と時刻」がない。タイムゾーンは、起動するプロセスに環境変数 TZ を渡して切り替える。渡し方は4つあり、効く範囲と戻し方が違う。">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2026-10-28T21:30:00.000Z">
+<meta property="article:published_time" content="2026-10-28T12:30:00.000Z">
 
 <meta property="og:title" content="iOSシミュレータのタイムゾーンを変える方法">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="iOSシミュレータの設定アプリには「日付と時刻」がない。タイムゾーンは、起動するプロセスに環境変数 TZ を渡して切り替える。渡し方は4つあり、効く範囲と戻し方が違う。">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -119,30 +119,30 @@ iOSシミュレータのタイムゾーンを変える方法 — hmhv
 </table>
 <p>Runするたびにアプリへ渡る。戻すには、行のチェックを外してRunし直す。</p>
 <p>UIテストでは、操作対象のアプリに <code>launchEnvironment</code> で渡す。</p>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">let</span> <span class="nv">app</span> <span class="p">=</span> <span class="n">XCUIApplication</span><span class="p">()</span>
+<figure class="highlight swift"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">let</span> <span class="nv">app</span> <span class="p">=</span> <span class="n">XCUIApplication</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl"><span class="n">app</span><span class="p">.</span><span class="n">launchEnvironment</span><span class="p">[</span><span class="s">&#34;TZ&#34;</span><span class="p">]</span> <span class="p">=</span> <span class="s">&#34;Pacific/Honolulu&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">app</span><span class="p">.</span><span class="n">launch</span><span class="p">()</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="n">app</span><span class="p">.</span><span class="n">launch</span><span class="p">()</span></span></span></pre></td></tr></table></div></figure>
 <h2 id="2-simctl-launch：アプリだけ変える"><a href="#2-simctl-launch%ef%bc%9a%e3%82%a2%e3%83%97%e3%83%aa%e3%81%a0%e3%81%91%e5%a4%89%e3%81%88%e3%82%8b" class="headerlink" title="2. simctl launch：アプリだけ変える"></a>2. simctl launch：アプリだけ変える</h2>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nv">SIMCTL_CHILD_TZ</span><span class="o">=</span>Pacific/Honolulu <span class="se">\
-</span></span></span><span class="line"><span class="cl">  xcrun simctl launch --terminate-running-process booted com.example.app</span></span></pre></td></tr></table></figure>
+<figure class="highlight sh"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nv">SIMCTL_CHILD_TZ</span><span class="o">=</span>Pacific/Honolulu <span class="se">\
+</span></span></span><span class="line"><span class="cl">  xcrun simctl launch --terminate-running-process booted com.example.app</span></span></pre></td></tr></table></div></figure>
 <p><code>SIMCTL_CHILD_</code> で始まる環境変数は、接頭辞を外して起動先に渡される。既存のプロセスには新しい環境変数が入らないため、<code>--terminate-running-process</code> で終了してから起動し直す。</p>
 <p>戻すには、<code>TZ</code> を付けずに同じコマンドで起動し直す。</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl launch --terminate-running-process booted com.example.app</span></span></pre></td></tr></table></figure>
+<figure class="highlight sh"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl launch --terminate-running-process booted com.example.app</span></span></pre></td></tr></table></div></figure>
 <h2 id="3-launchctl-setenv：以後に起動するアプリへ渡す"><a href="#3-launchctl-setenv%ef%bc%9a%e4%bb%a5%e5%be%8c%e3%81%ab%e8%b5%b7%e5%8b%95%e3%81%99%e3%82%8b%e3%82%a2%e3%83%97%e3%83%aa%e3%81%b8%e6%b8%a1%e3%81%99" class="headerlink" title="3. launchctl setenv：以後に起動するアプリへ渡す"></a>3. launchctl setenv：以後に起動するアプリへ渡す</h2>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl spawn booted launchctl setenv TZ Pacific/Honolulu</span></span></pre></td></tr></table></figure>
+<figure class="highlight sh"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl spawn booted launchctl setenv TZ Pacific/Honolulu</span></span></pre></td></tr></table></div></figure>
 <p>設定後に起動したアプリには、ホーム画面のアイコンから起動した場合も含めて <code>TZ</code> が渡る。設定前から動いているアプリは、終了して起動し直すまで変わらない。</p>
 <p>戻すには、<code>unsetenv</code> してからアプリを起動し直す。シミュレータをshutdownしても消える。</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl spawn booted launchctl unsetenv TZ</span></span></pre></td></tr></table></figure>
+<figure class="highlight sh"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl spawn booted launchctl unsetenv TZ</span></span></pre></td></tr></table></div></figure>
 <h2 id="4-simctl-boot：ステータスバーも変える"><a href="#4-simctl-boot%ef%bc%9a%e3%82%b9%e3%83%86%e3%83%bc%e3%82%bf%e3%82%b9%e3%83%90%e3%83%bc%e3%82%82%e5%a4%89%e3%81%88%e3%82%8b" class="headerlink" title="4. simctl boot：ステータスバーも変える"></a>4. simctl boot：ステータスバーも変える</h2>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl shutdown &lt;UDID&gt;
+<figure class="highlight sh"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">xcrun simctl shutdown &lt;UDID&gt;
 </span></span><span class="line"><span class="cl"><span class="nv">SIMCTL_CHILD_TZ</span><span class="o">=</span>Pacific/Honolulu xcrun simctl boot &lt;UDID&gt;
-</span></span><span class="line"><span class="cl">xcrun simctl bootstatus &lt;UDID&gt; -b</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">xcrun simctl bootstatus &lt;UDID&gt; -b</span></span></pre></td></tr></table></div></figure>
 <p>起動時に渡すと、SpringBoardにも <code>TZ</code> が入り、ステータスバーの時刻も変わる。停止中のシミュレータは <code>booted</code> で指定できないため、UDIDを使う（<code>xcrun simctl list devices</code> で確認できる）。</p>
 <p>このとき <code>launchctl getenv TZ</code> は空を返し、<code>unsetenv</code> しても外れない。戻すには、<code>TZ</code> を付けずに <code>shutdown</code> → <code>boot</code> する。</p>
 <h2 id="効いたかの確認"><a href="#%e5%8a%b9%e3%81%84%e3%81%9f%e3%81%8b%e3%81%ae%e7%a2%ba%e8%aa%8d" class="headerlink" title="効いたかの確認"></a>効いたかの確認</h2>
 <p>ステータスバーではなく、アプリ側の値で確認する。</p>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="bp">print</span><span class="p">(</span><span class="n">ProcessInfo</span><span class="p">.</span><span class="n">processInfo</span><span class="p">.</span><span class="n">environment</span><span class="p">[</span><span class="s">&#34;TZ&#34;</span><span class="p">]</span> <span class="p">??</span> <span class="s">&#34;&lt;unset&gt;&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="bp">print</span><span class="p">(</span><span class="n">TimeZone</span><span class="p">.</span><span class="n">current</span><span class="p">.</span><span class="n">identifier</span><span class="p">)</span></span></span></pre></td></tr></table></figure>
+<figure class="highlight swift"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="bp">print</span><span class="p">(</span><span class="n">ProcessInfo</span><span class="p">.</span><span class="n">processInfo</span><span class="p">.</span><span class="n">environment</span><span class="p">[</span><span class="s">&#34;TZ&#34;</span><span class="p">]</span> <span class="p">??</span> <span class="s">&#34;&lt;unset&gt;&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="bp">print</span><span class="p">(</span><span class="n">TimeZone</span><span class="p">.</span><span class="n">current</span><span class="p">.</span><span class="n">identifier</span><span class="p">)</span></span></span></pre></td></tr></table></div></figure>
 <h2 id="注意"><a href="#%e6%b3%a8%e6%84%8f" class="headerlink" title="注意"></a>注意</h2>
 <p>どの方法も「別のタイムゾーンで起動した」状態を作るだけで、起動中に時間帯が変わる状況は再現しない。<code>NSSystemTimeZoneDidChange</code> の受け取りなどは実機で確認する。</p>
 
@@ -155,7 +155,7 @@ iOSシミュレータのタイムゾーンを変える方法 — hmhv
       
         <a class="card pn-right" href="/2026/08/xcode26-string-catalog-symbols/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">Xcode 26のString Catalogシンボル生成の条件</div>
+          <div class="pn-ttl" lang="ja">Xcode 26のString Catalogシンボル生成の条件</div>
         </a>
       
     </div>

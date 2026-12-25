@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="Search APIsとは アプリの内容をSpotlightから検索し、検索結果からアプリに移動できる機能">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2015-09-15T18:14:25.000Z">
+<meta property="article:published_time" content="2015-09-15T09:14:25.000Z">
 
 <meta property="og:title" content="iOS9のSearch APIs簡単まとめ">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="Search APIsとは アプリの内容をSpotlightから検索し、検索結果からアプリに移動できる機能">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -91,7 +91,7 @@ iOS9のSearch APIs簡単まとめ — hmhv
 </blockquote>
 <h3 id="NSUserActivity-APIの実装例"><a href="#NSUserActivity-API%e3%81%ae%e5%ae%9f%e8%a3%85%e4%be%8b" class="headerlink" title="NSUserActivity APIの実装例"></a>NSUserActivity APIの実装例</h3>
 <p>まず検索インデックスに登録</p>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">addToSearchableIndex</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">addToSearchableIndex</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">NSClassFromString</span><span class="p">(</span><span class="s">@&#34;NSUserActivity&#34;</span><span class="p">))</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        
@@ -118,9 +118,9 @@ iOS9のSearch APIs簡単まとめ — hmhv
 </span></span><span class="line"><span class="cl">        <span class="p">[</span><span class="n">activity</span> <span class="n">becomeCurrent</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">        <span class="nb">self</span><span class="p">.</span><span class="n">userActivity</span> <span class="o">=</span> <span class="n">activity</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <p>検索結果がタップされたら<code>AppDelegate</code>で処理する</p>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">application:</span><span class="p">(</span><span class="n">UIApplication</span> <span class="o">*</span><span class="p">)</span><span class="nv">application</span> <span class="nf">continueUserActivity:</span><span class="p">(</span><span class="n">NSUserActivity</span> <span class="o">*</span><span class="p">)</span><span class="nv">userActivity</span> <span class="nf">restorationHandler:</span><span class="p">(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSArray</span> <span class="o">*</span> <span class="n">_Nullable</span><span class="p">))</span><span class="nv">restorationHandler</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">application:</span><span class="p">(</span><span class="n">UIApplication</span> <span class="o">*</span><span class="p">)</span><span class="nv">application</span> <span class="nf">continueUserActivity:</span><span class="p">(</span><span class="n">NSUserActivity</span> <span class="o">*</span><span class="p">)</span><span class="nv">userActivity</span> <span class="nf">restorationHandler:</span><span class="p">(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSArray</span> <span class="o">*</span> <span class="n">_Nullable</span><span class="p">))</span><span class="nv">restorationHandler</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">([</span><span class="n">userActivity</span><span class="p">.</span><span class="n">activityType</span> <span class="nl">isEqualToString</span><span class="p">:</span><span class="s">@&#34;info.hmhv.myapp.search&#34;</span><span class="p">])</span>
 </span></span><span class="line"><span class="cl">    <span class="p">{</span>
@@ -129,10 +129,10 @@ iOS9のSearch APIs簡単まとめ — hmhv
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">NO</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <h3 id="CoreSpotlight-APIの実装例"><a href="#CoreSpotlight-API%e3%81%ae%e5%ae%9f%e8%a3%85%e4%be%8b" class="headerlink" title="CoreSpotlight APIの実装例"></a>CoreSpotlight APIの実装例</h3>
 <p>まず検索インデックスに登録</p>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="cp">#import &lt;CoreSpotlight/CoreSpotlight.h&gt;
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="cp">#import &lt;CoreSpotlight/CoreSpotlight.h&gt;
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">...</span>
 </span></span><span class="line"><span class="cl">
@@ -155,9 +155,9 @@ iOS9のSearch APIs簡単まとめ — hmhv
 </span></span><span class="line"><span class="cl">                                                   <span class="nl">completionHandler</span><span class="p">:</span> <span class="o">^</span><span class="p">(</span><span class="n">NSError</span> <span class="o">*</span> <span class="n">__nullable</span> <span class="n">error</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="n">NSLog</span><span class="p">(</span><span class="s">@&#34;Search item indexed (%@)&#34;</span><span class="p">,</span> <span class="n">error</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}];</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
 <p>検索結果がタップされたら<code>AppDelegate</code>で処理する</p>
-<figure class="highlight objc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">application:</span><span class="p">(</span><span class="n">UIApplication</span> <span class="o">*</span><span class="p">)</span><span class="nv">application</span> <span class="nf">continueUserActivity:</span><span class="p">(</span><span class="n">NSUserActivity</span> <span class="o">*</span><span class="p">)</span><span class="nv">userActivity</span> <span class="nf">restorationHandler:</span><span class="p">(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSArray</span> <span class="o">*</span> <span class="n">_Nullable</span><span class="p">))</span><span class="nv">restorationHandler</span>
+<figure class="highlight objc"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">application:</span><span class="p">(</span><span class="n">UIApplication</span> <span class="o">*</span><span class="p">)</span><span class="nv">application</span> <span class="nf">continueUserActivity:</span><span class="p">(</span><span class="n">NSUserActivity</span> <span class="o">*</span><span class="p">)</span><span class="nv">userActivity</span> <span class="nf">restorationHandler:</span><span class="p">(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSArray</span> <span class="o">*</span> <span class="n">_Nullable</span><span class="p">))</span><span class="nv">restorationHandler</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">([</span><span class="n">userActivity</span><span class="p">.</span><span class="n">activityType</span> <span class="nl">isEqualToString</span><span class="p">:</span><span class="n">CSSearchableItemActionType</span><span class="p">])</span>
 </span></span><span class="line"><span class="cl">    <span class="p">{</span>
@@ -169,9 +169,8 @@ iOS9のSearch APIs簡単まとめ — hmhv
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">NO</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
-<p><a href="https://developer.apple.com/library/prerelease/ios/technotes/tn2416/_index.html" target="_blank" rel="noopener">参考：iOS Search API Best Practices and FAQs</a>
-</p>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
+<p><a href="https://developer.apple.com/library/prerelease/ios/technotes/tn2416/_index.html" target="_blank" rel="noopener">参考：iOS Search API Best Practices and FAQs</a></p>
 
     </article>
 
@@ -181,13 +180,13 @@ iOS9のSearch APIs簡単まとめ — hmhv
       
         <a class="card" href="/2015/09/hackcars-days-2015/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">HackCars Days 2015に参加</div>
+          <div class="pn-ttl" lang="ja">HackCars Days 2015に参加</div>
         </a>
       
       
         <a class="card pn-right" href="/2015/09/about-appthinning/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">iOS9のApp Thinning簡単まとめ</div>
+          <div class="pn-ttl" lang="ja">iOS9のApp Thinning簡単まとめ</div>
         </a>
       
     </div>

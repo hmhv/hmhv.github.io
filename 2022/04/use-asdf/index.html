@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="昨日新しいMacにrubyのインストールのためchrubyを利用したことをiOS開発環境作成のためのRuby設定で書いたけどnodejsやpythonもまた個別のバージョン管理ツールを導入しようとすると面倒くさくなり、以前聞いたことのある一 …">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2022-04-16T21:05:10.000Z">
+<meta property="article:published_time" content="2022-04-16T12:05:10.000Z">
 
 <meta property="og:title" content="asdfを使ってみる">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="昨日新しいMacにrubyのインストールのためchrubyを利用したことをiOS開発環境作成のためのRuby設定で書いたけどnodejsやpythonもまた個別のバージョン管理ツールを導入しようとすると面倒くさくなり、以前聞いたことのある一 …">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -68,87 +68,80 @@ asdfを使ってみる — hmhv
     </div>
 
     <article class="prose">
-      <p>昨日新しいMacに<code>ruby</code>のインストールのため<code>chruby</code>を利用したことを<a href="https://hmhv.info/2022/04/setup-ruby-for-ios/">iOS開発環境作成のためのRuby設定</a>
-で書いたけど<code>nodejs</code>や<code>python</code>もまた個別のバージョン管理ツールを導入しようとすると面倒くさくなり、以前聞いたことのある一つのツールで色々な言語のバージョン管理ができる<a href="https://github.com/anyenv/anyenv" target="_blank" rel="noopener">anyenv</a>
-調べてみると今は<a href="https://github.com/asdf-vm/asdf" target="_blank" rel="noopener">asdf</a>
-の方がもっと使われてるっぽいので<code>asdf</code>を使って<code>ruby</code>, <code>nodejs</code>, <code>python</code>を入れてみたのでメモ。</p>
+      <p>昨日新しいMacに<code>ruby</code>のインストールのため<code>chruby</code>を利用したことを<a href="https://hmhv.info/2022/04/setup-ruby-for-ios/">iOS開発環境作成のためのRuby設定</a>で書いたけど<code>nodejs</code>や<code>python</code>もまた個別のバージョン管理ツールを導入しようとすると面倒くさくなり、以前聞いたことのある一つのツールで色々な言語のバージョン管理ができる<a href="https://github.com/anyenv/anyenv" target="_blank" rel="noopener">anyenv</a>調べてみると今は<a href="https://github.com/asdf-vm/asdf" target="_blank" rel="noopener">asdf</a>の方がもっと使われてるっぽいので<code>asdf</code>を使って<code>ruby</code>, <code>nodejs</code>, <code>python</code>を入れてみたのでメモ。</p>
 <h2 id="asdfをインストール"><a href="#asdf%e3%82%92%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" class="headerlink" title="asdfをインストール"></a><code>asdf</code>をインストール</h2>
 <p>いつもの<code>brew</code>で行う。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">brew install asdf</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">brew install asdf</span></span></pre></td></tr></table></div></figure>
 <p><code>asdf</code>のインストール後の初期設定</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nb">echo</span> -e <span class="s2">&#34;\n. </span><span class="k">$(</span>brew --prefix asdf<span class="k">)</span><span class="s2">/libexec/asdf.sh&#34;</span> &gt;&gt; <span class="si">${</span><span class="nv">ZDOTDIR</span><span class="k">:-</span><span class="p">~</span><span class="si">}</span>/.zshrc</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nb">echo</span> -e <span class="s2">&#34;\n. </span><span class="k">$(</span>brew --prefix asdf<span class="k">)</span><span class="s2">/libexec/asdf.sh&#34;</span> &gt;&gt; <span class="si">${</span><span class="nv">ZDOTDIR</span><span class="k">:-</span><span class="p">~</span><span class="si">}</span>/.zshrc</span></span></pre></td></tr></table></div></figure>
 <p><code>asdf</code>は基本<code>.tool-versions</code>というファイルでバージョンを指定するけど、設定によっては<code>.ruby-version</code>や<code>.node-version</code>などのファイルからも可能なようなのでその設定もやっておく</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;legacy_version_file = yes&#34;</span> &gt;&gt; <span class="nv">$HOME</span>/.asdfrc</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;legacy_version_file = yes&#34;</span> &gt;&gt; <span class="nv">$HOME</span>/.asdfrc</span></span></pre></td></tr></table></div></figure>
 <h2 id="rubyをインストール"><a href="#ruby%e3%82%92%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" class="headerlink" title="rubyをインストール"></a><code>ruby</code>をインストール</h2>
-<p><code>asdf</code>はインストールしたい言語がある場合、その言語のプラグインをインストールする必要があるので<code>ruby</code>用プラグイン<a href="https://github.com/asdf-vm/asdf-ruby" target="_blank" rel="noopener">asdf-ruby</a>
-をまずインストールする</p>
+<p><code>asdf</code>はインストールしたい言語がある場合、その言語のプラグインをインストールする必要があるので<code>ruby</code>用プラグイン<a href="https://github.com/asdf-vm/asdf-ruby" target="_blank" rel="noopener">asdf-ruby</a>をまずインストールする</p>
 <blockquote>
 <p>各言語のプラグインのインストールには依存関係があって先にそれらのインストールが必要な場合があるのでREADMEの確認が必要で<code>asdf-ruby</code>の場合は以下が必要</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">brew install openssl@1.1 readline
-</span></span><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">RUBY_CONFIGURE_OPTS</span><span class="o">=</span><span class="s2">&#34;--with-openssl-dir=</span><span class="k">$(</span>brew --prefix openssl@1.1<span class="k">)</span><span class="s2">&#34;</span></span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">brew install openssl@1.1 readline
+</span></span><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">RUBY_CONFIGURE_OPTS</span><span class="o">=</span><span class="s2">&#34;--with-openssl-dir=</span><span class="k">$(</span>brew --prefix openssl@1.1<span class="k">)</span><span class="s2">&#34;</span></span></span></pre></td></tr></table></div></figure>
 </blockquote>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin add ruby</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin add ruby</span></span></pre></td></tr></table></div></figure>
 <p>その後<code>ruby</code>のバージョン<code>3.1.2</code>と<code>2.7.6</code>をインストール</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf install ruby 3.1.2
-</span></span><span class="line"><span class="cl">asdf install ruby 2.7.6</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf install ruby 3.1.2
+</span></span><span class="line"><span class="cl">asdf install ruby 2.7.6</span></span></pre></td></tr></table></div></figure>
 <p>グローバルで利用する<code>ruby</code>のバージョンを<code>3.1.2</code>で指定</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf global ruby 3.1.2</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf global ruby 3.1.2</span></span></pre></td></tr></table></div></figure>
 <p>各フォルダで利用する<code>ruby</code>のバージョンは<code>local</code>を利用して指定</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf <span class="nb">local</span> ruby 2.7.6</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf <span class="nb">local</span> ruby 2.7.6</span></span></pre></td></tr></table></div></figure>
 <h2 id="nodejsをインストール"><a href="#nodejs%e3%82%92%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" class="headerlink" title="nodejsをインストール"></a><code>nodejs</code>をインストール</h2>
-<p><code>nodejs</code>もまず<code>nodejs</code>用プラグイン<a href="https://github.com/asdf-vm/asdf-nodejs" target="_blank" rel="noopener">asdf-nodejs</a>
-をインストールする</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin add nodejs</span></span></pre></td></tr></table></figure>
+<p><code>nodejs</code>もまず<code>nodejs</code>用プラグイン<a href="https://github.com/asdf-vm/asdf-nodejs" target="_blank" rel="noopener">asdf-nodejs</a>をインストールする</p>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin add nodejs</span></span></pre></td></tr></table></div></figure>
 <p>その後<code>nodejs</code>のバージョン<code>16.4.2</code>をインストール</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf install nodejs 16.4.2</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf install nodejs 16.4.2</span></span></pre></td></tr></table></div></figure>
 <p>グローバルで利用する<code>nodejs</code>のバージョンを<code>16.4.2</code>で指定</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf global nodejs 16.4.2</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf global nodejs 16.4.2</span></span></pre></td></tr></table></div></figure>
 <h2 id="pythonをインストール"><a href="#python%e3%82%92%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" class="headerlink" title="pythonをインストール"></a><code>python</code>をインストール</h2>
-<p><code>python</code>もまず<code>python</code>用プラグイン<a href="https://github.com/danhper/asdf-python" target="_blank" rel="noopener">asdf-python</a>
-をインストールする</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin add python</span></span></pre></td></tr></table></figure>
+<p><code>python</code>もまず<code>python</code>用プラグイン<a href="https://github.com/danhper/asdf-python" target="_blank" rel="noopener">asdf-python</a>をインストールする</p>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin add python</span></span></pre></td></tr></table></div></figure>
 <p>その後<code>python</code>のバージョン<code>3.10.4</code>をインストール</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf install python 3.10.4</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf install python 3.10.4</span></span></pre></td></tr></table></div></figure>
 <p>グローバルで利用する<code>python</code>のバージョンを<code>3.10.4</code>で指定</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf global nodejs 3.10.4</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf global nodejs 3.10.4</span></span></pre></td></tr></table></div></figure>
 <h2 id="グローバル設定を確認"><a href="#%e3%82%b0%e3%83%ad%e3%83%bc%e3%83%90%e3%83%ab%e8%a8%ad%e5%ae%9a%e3%82%92%e7%a2%ba%e8%aa%8d" class="headerlink" title="グローバル設定を確認"></a>グローバル設定を確認</h2>
 <p>ホームフォルダの<code>.tool-versions</code>を確認すると各言語のバージョンが確認できる</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">cat ~/.tool-versions
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">cat ~/.tool-versions
 </span></span><span class="line"><span class="cl">ruby 3.1.2
 </span></span><span class="line"><span class="cl">python 3.10.4
-</span></span><span class="line"><span class="cl">nodejs 16.4.2</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">nodejs 16.4.2</span></span></pre></td></tr></table></div></figure>
 <p>また各言語のバージョンを直接確認</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">ruby -v
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">ruby -v
 </span></span><span class="line"><span class="cl">ruby 3.1.2p20 <span class="o">(</span>2022-04-12 revision 4491bb740a<span class="o">)</span> <span class="o">[</span>x86_64-darwin21<span class="o">]</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">node -v
 </span></span><span class="line"><span class="cl">v16.4.2
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">python -V
-</span></span><span class="line"><span class="cl">Python 3.10.4</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">Python 3.10.4</span></span></pre></td></tr></table></div></figure>
 <h2 id="asdfの他の使用例"><a href="#asdf%e3%81%ae%e4%bb%96%e3%81%ae%e4%bd%bf%e7%94%a8%e4%be%8b" class="headerlink" title="asdfの他の使用例"></a><code>asdf</code>の他の使用例</h2>
 <p>利用可能なプラグインのリストを確認</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin list all</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin list all</span></span></pre></td></tr></table></div></figure>
 <blockquote>
 <p>数が多いので確認したい言語がある場合は<code>grep</code>で絞る</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin list all <span class="p">|</span> grep ruby
-</span></span><span class="line"><span class="cl">ruby                         *https://github.com/asdf-vm/asdf-ruby.git</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin list all <span class="p">|</span> grep ruby
+</span></span><span class="line"><span class="cl">ruby                         *https://github.com/asdf-vm/asdf-ruby.git</span></span></pre></td></tr></table></div></figure>
 </blockquote>
 <p>インストール済みプラグインの更新</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin update --all</span></span></pre></td></tr></table></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf plugin update --all</span></span></pre></td></tr></table></div></figure>
 <p>インストール済み言語のバージョンの確認</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf list
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf list
 </span></span><span class="line"><span class="cl">nodejs
 </span></span><span class="line"><span class="cl">  16.4.2
 </span></span><span class="line"><span class="cl">python
 </span></span><span class="line"><span class="cl">  3.10.4
 </span></span><span class="line"><span class="cl">ruby
 </span></span><span class="line"><span class="cl">  2.7.6
-</span></span><span class="line"><span class="cl">  3.1.2</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">  3.1.2</span></span></pre></td></tr></table></div></figure>
 <p>インストール済み言語の特定バージョンの削除</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf uninstall ruby 3.1.2</span></span></pre></td></tr></table></figure>
-<p>最後に<code>asdf</code>は言語のみではなく<a href="https://github.com/MetricMike/asdf-awscli" target="_blank" rel="noopener">awscli</a>
-などのツールのバージョン管理もできるらしい、</p>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">asdf uninstall ruby 3.1.2</span></span></pre></td></tr></table></div></figure>
+<p>最後に<code>asdf</code>は言語のみではなく<a href="https://github.com/MetricMike/asdf-awscli" target="_blank" rel="noopener">awscli</a>などのツールのバージョン管理もできるらしい、</p>
 
     </article>
 
@@ -158,13 +151,13 @@ asdfを使ってみる — hmhv
       
         <a class="card" href="/2022/04/check-ios-simulator-keychain/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">iOSシミュレーターのキーチェーン情報削除</div>
+          <div class="pn-ttl" lang="ja">iOSシミュレーターのキーチェーン情報削除</div>
         </a>
       
       
         <a class="card pn-right" href="/2022/04/setup-ruby-for-ios/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">iOS開発環境作成のためのRuby設定</div>
+          <div class="pn-ttl" lang="ja">iOS開発環境作成のためのRuby設定</div>
         </a>
       
     </div>

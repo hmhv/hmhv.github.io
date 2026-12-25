@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="hmhv&#39;s blog &amp; app galary">
+<meta name="description" content="SwiftUIのViewのメソッドの.task()の中の処理はViewが表示されると非同期で実行されて、もしViewが非表示になるまでTaskが実行中ならそのTaskは自動でcancelされる。 もし自動でcancelされないようにしたい場 …">
 <meta name="author" content="hmhv">
 
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2022-06-05T11:44:48.000Z">
+<meta property="article:published_time" content="2022-06-05T02:44:48.000Z">
 
 <meta property="og:title" content="SwiftUIでビューが表示されたタイミングでasync functionを実行する">
-<meta property="og:description" content="hmhv&#39;s blog &amp; app galary">
+<meta property="og:description" content="SwiftUIのViewのメソッドの.task()の中の処理はViewが表示されると非同期で実行されて、もしViewが非表示になるまでTaskが実行中ならそのTaskは自動でcancelされる。 もし自動でcancelされないようにしたい場 …">
 <meta property="og:site_name" content="hmhv">
 
 <title>
@@ -68,11 +68,10 @@ SwiftUIでビューが表示されたタイミングでasync functionを実行�
     </div>
 
     <article class="prose">
-      <p>SwiftUIのViewのメソッドの<a href="https://developer.apple.com/documentation/swiftui/view/task%28priority:_:%29" target="_blank" rel="noopener"><code>.task()</code></a>
-の中の処理はViewが表示されると非同期で実行されて、もしViewが非表示になるまでTaskが実行中ならそのTaskは自動でcancelされる。<br>
+      <p>SwiftUIのViewのメソッドの<a href="https://developer.apple.com/documentation/swiftui/view/task%28priority:_:%29" target="_blank" rel="noopener"><code>.task()</code></a>の中の処理はViewが表示されると非同期で実行されて、もしViewが非表示になるまでTaskが実行中ならそのTaskは自動でcancelされる。<br>
 もし自動でcancelされないようにしたい場合は<code>.onAppear()</code>の中で<code>Task</code>を直接に生成する。</p>
 <p>サンプルコードのログをみるとTaskViewを表示してRequestが完了する前にビューを非表示にすると<code>.task()</code>からの<code>Task</code>はcancelされるが<code>.onAppear()</code>からの<code>Task</code>はcancelされないことがわかる。</p>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">struct</span> <span class="nc">TaskView</span><span class="p">:</span> <span class="n">View</span> <span class="p">{</span>
+<figure class="highlight swift"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl"><span class="kd">struct</span> <span class="nc">TaskView</span><span class="p">:</span> <span class="n">View</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kd">var</span> <span class="nv">body</span><span class="p">:</span> <span class="n">some</span> <span class="n">View</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">Circle</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">            <span class="p">.</span><span class="n">task</span> <span class="p">{</span>
@@ -102,15 +101,15 @@ SwiftUIでビューが表示されたタイミングでasync functionを実行�
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="bp">print</span><span class="p">(</span><span class="s">&#34;</span><span class="si">\(</span><span class="n">title</span><span class="si">)</span><span class="s"> Finished&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></figure>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">onAppear
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></pre></td></tr></table></div></figure>
+<figure class="highlight bash"><div class="code-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="cl">onAppear
 </span></span><span class="line"><span class="cl">from .task:  Started
 </span></span><span class="line"><span class="cl">from onAppear::Task:  Started
 </span></span><span class="line"><span class="cl">onDisappear
 </span></span><span class="line"><span class="cl">from .task:  Error : cancelled
 </span></span><span class="line"><span class="cl">from .task:  Finished
 </span></span><span class="line"><span class="cl">from onAppear::Task:  <span class="m">200</span>
-</span></span><span class="line"><span class="cl">from onAppear::Task:  Finished</span></span></pre></td></tr></table></figure>
+</span></span><span class="line"><span class="cl">from onAppear::Task:  Finished</span></span></pre></td></tr></table></div></figure>
 
     </article>
 
@@ -120,13 +119,13 @@ SwiftUIでビューが表示されたタイミングでasync functionを実行�
       
         <a class="card" href="/2022/07/reset-ios-simulator/">
           <div class="pn-lbl">← newer</div>
-          <div class="pn-ttl">iOSシミュレーターとコピペができなくなった時対応方法</div>
+          <div class="pn-ttl" lang="ja">iOSシミュレーターとコピペができなくなった時対応方法</div>
         </a>
       
       
         <a class="card pn-right" href="/2022/05/editor-shortcut-for-xcode-and-vscode/">
           <div class="pn-lbl">older →</div>
-          <div class="pn-ttl">XcodeとVSCodeで入力中に使いたいけどいつもわすれるショートカットキー</div>
+          <div class="pn-ttl" lang="ja">XcodeとVSCodeで入力中に使いたいけどいつもわすれるショートカットキー</div>
         </a>
       
     </div>
